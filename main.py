@@ -1,17 +1,47 @@
-from fastapi import FastAPI
-from contextlib import asynccontextmanager
 import psycopg
 from config import settings
+from fastapi import FastAPI, Depends
+from contextlib import asynccontextmanager
+import database
+from database import get_db_connection
+from pydantic import BaseModel
 
 conn = None
+
+class PlantOut(BaseModel):
+    plant_id: int
+    common_name: str
+    scientific_name: str | None = None
+    plant_type: str | None = None
+
+class SymptomOut(BaseModel):
+    symptom_id: int
+    description: str
+    location: str | None = None
+    appearance: str | None = None
+    color: str | None = None
+
+class PoDOut(BaseModel):
+    pest_disease_id: int
+    name : str
+    scientific_name: str | None = None
+    type: str
+    description: str | None = None
+    image_url: str | None = None
+
+class MeasureOut(BaseModel):
+    measure_id: int
+    title: str
+    category: str | None = None
+    details: str | None = None
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     print("Connecting with PostgreSQL...")
-    global conn
     try:
-        conn = await psycopg.AsyncConnection.connect(
-         settings.database_url
+        database.conn = await psycopg.AsyncConnection.connect(
+            settings.database_url
         )
         print("Database Connection established.")
     except Exception as e:
@@ -21,8 +51,10 @@ async def lifespan(app: FastAPI):
     yield  # start of fastapi
 
     print("Closing PostgreSQL-Connection...")
-    await conn.close()
-    print("Connection closed.")
+    if database.conn is not None:
+        await database.conn.close()
+        print("Connection closed.")
+
 
 
 app = FastAPI(
@@ -34,3 +66,101 @@ app = FastAPI(
 @app.get("/")
 def read_root():
     return {"status": "API is running", "connection_status": "OK, if startup succeeded"}
+
+@app.get("/plants", response_model=list[PlantOut])
+async def get_plants(conn = Depends(get_db_connection)):
+    async with conn.cursor() as cur:
+
+        await cur.execute(
+            """
+            SELECT plant_id, common_name, scientific_name, plant_type
+            FROM plant
+            ORDER BY common_name;
+            """
+        )
+        rows = await cur.fetchall()
+
+        return [
+            PlantOut(
+                plant_id = row[0],
+                common_name=row[1],
+                scientific_name=row[2],
+                plant_type=row[3],
+            )
+        for row in rows
+        ]
+
+@app.get ("/symptoms",response_model=list[SymptomOut])
+async def get_symptoms(conn = Depends(get_db_connection)):
+    async with conn.cursor() as cur:
+
+        await cur.execute(
+            """
+            SELECT symptom_id,description,location,appearance,color
+            FROM symptom
+            ORDER by color
+            """
+        )
+        rows = await cur.fetchall()
+
+        return [
+            SymptomOut(
+                symptom_id=row[0],
+                description=row[1],
+                location=row[2],
+                appearance=row[3],
+                color=row[4],
+            )
+            for row in rows
+        ]
+
+@app.get ("/pestordisease",response_model=list[PoDOut])
+async def get_symptoms(conn = Depends(get_db_connection)):
+    async with conn.cursor() as cur:
+
+        await cur.execute(
+            """
+            SELECT pest_disease_id,name,scientific_name,type,description,image_url
+            FROM pestordisease
+            ORDER by name
+            """
+        )
+        rows = await cur.fetchall()
+
+        return [
+            PoDOut(
+                pest_disease_id=row[0],
+                name=row[1],
+                scientific_name=row[2],
+                type=row[3],
+                description=row[4],
+                image_url=row[5],
+            )
+            for row in rows
+        ]
+
+@app.get ("/measure",response_model=list[MeasureOut])
+async def get_symptoms(conn = Depends(get_db_connection)):
+    async with conn.cursor() as cur:
+
+        await cur.execute(
+            """
+            SELECT measure_id,title,category,details
+            FROM measure
+            ORDER by category
+            """
+        )
+        rows = await cur.fetchall()
+
+        return [
+            MeasureOut(
+                measure_id=row[0],
+                title=row[1],
+                category=row[2],
+                details=row[3],
+            )
+            for row in rows
+        ]
+
+
+
