@@ -115,7 +115,7 @@ async def get_symptoms(conn = Depends(get_db_connection)):
         ]
 
 @app.get ("/pestordisease",response_model=list[PoDOut])
-async def get_symptoms(conn = Depends(get_db_connection)):
+async def get_pestordisease(conn = Depends(get_db_connection)):
     async with conn.cursor() as cur:
 
         await cur.execute(
@@ -140,7 +140,7 @@ async def get_symptoms(conn = Depends(get_db_connection)):
         ]
 
 @app.get ("/measure",response_model=list[MeasureOut])
-async def get_symptoms(conn = Depends(get_db_connection)):
+async def get_measure(conn = Depends(get_db_connection)):
     async with conn.cursor() as cur:
 
         await cur.execute(
