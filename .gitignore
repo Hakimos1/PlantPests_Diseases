@@ -209,3 +209,7 @@ __marimo__/
 # JetBrains / PyCharm
 .idea/
 *.iml
+
+#docker
+docker-compose.yml
+.yml
