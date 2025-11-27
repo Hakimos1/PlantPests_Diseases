@@ -213,3 +213,6 @@ __marimo__/
 #docker
 docker-compose.yml
 .yml
+
+#macos
+.DS_Store
