@@ -1,0 +1,42 @@
+plant,plantCommonName,plantScientificName,pod,podLabel,podScientificName,podType,podDescription
+http://www.wikidata.org/entity/Q18674606,Malus domestica,Malus domestica,http://www.wikidata.org/entity/Q657078,Callisto denticulella,Callisto denticulella,pest,species of insect
+http://www.wikidata.org/entity/Q18674606,Malus domestica,Malus domestica,http://www.wikidata.org/entity/Q618315,Eriosoma lanigerum,Eriosoma lanigerum,pest,species of insect
+http://www.wikidata.org/entity/Q18674606,Malus domestica,Malus domestica,http://www.wikidata.org/entity/Q866091,Erwinia amylovora,Erwinia amylovora,pest,species of bacterium
+http://www.wikidata.org/entity/Q18674606,Malus domestica,Malus domestica,http://www.wikidata.org/entity/Q517686,Phyllonorycter blancardella,Phyllonorycter blancardella,pest,species of insect
+http://www.wikidata.org/entity/Q18674606,Malus domestica,Malus domestica,http://www.wikidata.org/entity/Q618307,Synanthedon myopaeformis,Synanthedon myopaeformis,pest,species of insect
+http://www.wikidata.org/entity/Q47685,Coffea arabica,Coffea arabica,http://www.wikidata.org/entity/Q3417118,Radopholous similis,Radopholus similis,pest,species of worm
+http://www.wikidata.org/entity/Q30046,Vitis vinifera,Vitis vinifera,http://www.wikidata.org/entity/Q1137159,Daphnis nerii,Daphnis nerii,pest,species of moth
+http://www.wikidata.org/entity/Q30046,Vitis vinifera,Vitis vinifera,http://www.wikidata.org/entity/Q5382181,Ephestia parasitella,Ephestia parasitella,pest,species of insect
+http://www.wikidata.org/entity/Q30046,Vitis vinifera,Vitis vinifera,http://www.wikidata.org/entity/Q1303104,Hippotion celerio,Hippotion celerio,pest,species of moth
+http://www.wikidata.org/entity/Q30046,Vitis vinifera,Vitis vinifera,http://www.wikidata.org/entity/Q1530215,Hyles livornica,Hyles livornica,pest,species of moth
+http://www.wikidata.org/entity/Q30046,Vitis vinifera,Vitis vinifera,http://www.wikidata.org/entity/Q2165315,Sclerotinia sclerotiorum,Sclerotinia sclerotiorum,pest,species of fungus and common plant pathogen
+http://www.wikidata.org/entity/Q161426,Oryza sativa,Oryza sativa,http://www.wikidata.org/entity/Q292838,Achaea catocaloides,Achaea catocaloides,pest,species of insect
+http://www.wikidata.org/entity/Q161426,Oryza sativa,Oryza sativa,http://www.wikidata.org/entity/Q13224987,Achyra coelatalis,Achyra coelatalis,pest,species of insect
+http://www.wikidata.org/entity/Q161426,Oryza sativa,Oryza sativa,http://www.wikidata.org/entity/Q13226576,Acraea terpsichore,Acraea terpsichore,pest,species of insect
+http://www.wikidata.org/entity/Q161426,Oryza sativa,Oryza sativa,http://www.wikidata.org/entity/Q1377615,Actebia fennica,Actebia fennica,pest,species of insect
+http://www.wikidata.org/entity/Q161426,Oryza sativa,Oryza sativa,http://www.wikidata.org/entity/Q13229352,Adelpherupa flavescens,Adelpherupa flavescens,pest,species of insect
+http://www.wikidata.org/entity/Q161426,Oryza sativa,Oryza sativa,http://www.wikidata.org/entity/Q4688625,Aethaloessa,Aethaloessa,pest,genus of insects
+http://www.wikidata.org/entity/Q161426,Oryza sativa,Oryza sativa,http://www.wikidata.org/entity/Q310010,African armyworm,Spodoptera exempta,pest,species of moth
+http://www.wikidata.org/entity/Q161426,Oryza sativa,Oryza sativa,http://www.wikidata.org/entity/Q4692901,Aglossa dimidiatus,Aglossa dimidiatus,pest,species of insect
+http://www.wikidata.org/entity/Q161426,Oryza sativa,Oryza sativa,http://www.wikidata.org/entity/Q4694352,Agrotis longidentifera,Agrotis longidentifera,pest,species of insect
+http://www.wikidata.org/entity/Q161426,Oryza sativa,Oryza sativa,http://www.wikidata.org/entity/Q15660424,Agrotis subterranea,Agrotis subterranea,pest,species of insect
+http://www.wikidata.org/entity/Q23501,tomato plant,Solanum lycopersicum,http://www.wikidata.org/entity/Q16973906,Abutilon mosaic virus,Abutilon mosaic virus,pest,species of virus
+http://www.wikidata.org/entity/Q23501,tomato plant,Solanum lycopersicum,http://www.wikidata.org/entity/Q18968470,Ageratum yellow vein virus,Ageratum yellow vein virus,pest,species of virus
+http://www.wikidata.org/entity/Q23501,tomato plant,Solanum lycopersicum,http://www.wikidata.org/entity/Q131472,Agrobacterium tumefaciens,Agrobacterium tumefaciens,pest,species of bacterium
+http://www.wikidata.org/entity/Q23501,tomato plant,Solanum lycopersicum,http://www.wikidata.org/entity/Q2834777,Alfamovirus,Alfamovirus,pest,genus of viruses
+http://www.wikidata.org/entity/Q23501,tomato plant,Solanum lycopersicum,http://www.wikidata.org/entity/Q2715597,Alternaria solani,Alternaria solani,pest,species of fungus
+http://www.wikidata.org/entity/Q23501,tomato plant,Solanum lycopersicum,http://www.wikidata.org/entity/Q10406954,Alternaria tomato,Alternaria tomato,pest,species of fungus
+http://www.wikidata.org/entity/Q23501,tomato plant,Solanum lycopersicum,http://www.wikidata.org/entity/Q2557995,Aphis gossypii,Aphis gossypii,pest,species of insect
+http://www.wikidata.org/entity/Q23501,tomato plant,Solanum lycopersicum,http://www.wikidata.org/entity/Q2157875,Azotobacter vinelandii,Azotobacter vinelandii,pest,species of bacterium
+http://www.wikidata.org/entity/Q23501,tomato plant,Solanum lycopersicum,http://www.wikidata.org/entity/Q4838979,Bacillus pumilus,Bacillus pumilus,pest,species of bacterium
+http://www.wikidata.org/entity/Q23501,tomato plant,Solanum lycopersicum,http://www.wikidata.org/entity/Q131238,Bacillus subtilis,Bacillus subtilis,pest,catalase-positive bacterium
+http://www.wikidata.org/entity/Q161098,Triticum aestivum,Triticum aestivum,http://www.wikidata.org/entity/Q4673572,Achatodes zeae,Achatodes zeae,pest,species of insect
+http://www.wikidata.org/entity/Q161098,Triticum aestivum,Triticum aestivum,http://www.wikidata.org/entity/Q2162513,Acronicta oblinita,Acronicta oblinita,pest,species of insect
+http://www.wikidata.org/entity/Q161098,Triticum aestivum,Triticum aestivum,http://www.wikidata.org/entity/Q394303,Aglossa,Aglossa,pest,genus of insects
+http://www.wikidata.org/entity/Q161098,Triticum aestivum,Triticum aestivum,http://www.wikidata.org/entity/Q4694363,Agrotis orthogonia,Agrotis orthogonia,pest,species of insect
+http://www.wikidata.org/entity/Q161098,Triticum aestivum,Triticum aestivum,http://www.wikidata.org/entity/Q2827259,Agrotis radians,Agrotis radians,pest,species of insect
+http://www.wikidata.org/entity/Q161098,Triticum aestivum,Triticum aestivum,http://www.wikidata.org/entity/Q15660424,Agrotis subterranea,Agrotis subterranea,pest,species of insect
+http://www.wikidata.org/entity/Q161098,Triticum aestivum,Triticum aestivum,http://www.wikidata.org/entity/Q4694388,Agrotis vancouverensis,Agrotis vancouverensis,pest,species of insect
+http://www.wikidata.org/entity/Q161098,Triticum aestivum,Triticum aestivum,http://www.wikidata.org/entity/Q4749564,Amyna punctum,Amyna punctum,pest,species of insect
+http://www.wikidata.org/entity/Q161098,Triticum aestivum,Triticum aestivum,http://www.wikidata.org/entity/Q4764507,Anicla,Anicla,pest,genus of insects
+http://www.wikidata.org/entity/Q161098,Triticum aestivum,Triticum aestivum,http://www.wikidata.org/entity/Q13373281,Anicla ignicans,Anicla ignicans,pest,species of insect

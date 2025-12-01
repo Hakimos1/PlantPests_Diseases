@@ -115,7 +115,7 @@ async def get_symptoms(conn = Depends(get_db_connection)):
         ]
 
 @app.get ("/pestordisease",response_model=list[PoDOut])
-async def get_pestordisease(conn = Depends(get_db_connection)):
+async def get_pestOrDisease(conn = Depends(get_db_connection)):
     async with conn.cursor() as cur:
 
         await cur.execute(
