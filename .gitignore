@@ -216,3 +216,12 @@ docker-compose.yml
 
 #macos
 .DS_Store
+
+
+#frontend
+node_modules/
+dist/
+*.log
+
+
+
