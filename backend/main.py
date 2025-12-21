@@ -1,10 +1,12 @@
 import psycopg
 from config import settings
-from fastapi import FastAPI, Depends
+from fastapi import FastAPI, Depends, Query
 from contextlib import asynccontextmanager
 import database
 from database import get_db_connection
 from pydantic import BaseModel
+from fastapi.middleware.cors import CORSMiddleware
+from typing import Optional
 
 conn = None
 
@@ -63,32 +65,50 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 @app.get("/")
 def read_root():
     return {"status": "API is running", "connection_status": "OK, if startup succeeded"}
 
 @app.get("/plants", response_model=list[PlantOut])
-async def get_plants(conn = Depends(get_db_connection)):
-    async with conn.cursor() as cur:
+async def get_plants(
+    query: str = Query("", max_length=50),
+    limit: int = 10,
+    conn = Depends(get_db_connection),
+):
+    q = query.strip().lower()
+    like = f"%{q}%"
 
-        await cur.execute(
-            """
-            SELECT plant_id, common_name, scientific_name, plant_type
-            FROM plant
-            ORDER BY common_name;
-            """
-        )
+    sql = """
+        SELECT plant_id, common_name, scientific_name, plant_type
+        FROM plant
+        WHERE (%s = '')
+           OR (LOWER(common_name) LIKE %s)
+           OR (LOWER(COALESCE(scientific_name, '')) LIKE %s)
+        ORDER BY common_name
+        LIMIT %s;
+    """
+
+    async with conn.cursor() as cur:
+        await cur.execute(sql, (q, like, like, limit))
         rows = await cur.fetchall()
 
-        return [
-            PlantOut(
-                plant_id = row[0],
-                common_name=row[1],
-                scientific_name=row[2],
-                plant_type=row[3],
-            )
+    return [
+        PlantOut(
+            plant_id=row[0],
+            common_name=row[1],
+            scientific_name=row[2],
+            plant_type=row[3],
+        )
         for row in rows
-        ]
+    ]
 
 @app.get ("/symptoms",response_model=list[SymptomOut])
 async def get_symptoms(conn = Depends(get_db_connection)):

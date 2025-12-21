@@ -1,0 +1,39 @@
+/* Plants page enhancements (works with your existing Tailwind classes) */
+
+/* 1) Subtle background texture on the page */
+main {
+    background: radial-gradient(circle at 20% 0%, rgba(0,0,0,0.035), transparent 42%),
+    radial-gradient(circle at 85% 10%, rgba(0,0,0,0.025), transparent 38%);
+}
+
+/* 2) Make cards feel more premium */
+button.group {
+    border-color: rgba(15, 23, 42, 0.10); /* slate-ish */
+}
+
+button.group:hover {
+    border-color: rgba(15, 23, 42, 0.16);
+}
+
+/* 3) Image “floating” polish (your PNGs will pop more) */
+button.group img {
+    transform-origin: center bottom;
+}
+
+/* 4) Modal overlay: blur looks premium */
+.fixed.inset-0.z-50 {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* 5) Modal card shadow softer */
+.fixed.inset-0.z-50 > div > div {
+    box-shadow: 0 25px 60px rgba(0,0,0,0.18);
+}
+
+/* 6) Input focus ring more consistent (since index.css sets defaults) */
+input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(100, 108, 255, 0.22);
+    border-color: rgba(100, 108, 255, 0.55);
+}
