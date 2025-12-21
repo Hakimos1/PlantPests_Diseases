@@ -1,5 +1,6 @@
+import { useEffect, useState } from "react";
 import type { DiagnosisState } from "../../types/diagnosis";
-import { PLANTS } from "../../data/plants";
+import { searchPlants, type Plant } from "../../lib/plantsApi";
 
 type Props = {
     value: DiagnosisState;
@@ -10,6 +11,20 @@ export default function DiagnosisForm({ value, onChange }: Props) {
     function update<K extends keyof DiagnosisState>(key: K, nextValue: DiagnosisState[K]) {
         onChange({ ...value, [key]: nextValue });
     }
+
+    const [plants, setPlants] = useState<Plant[]>([]);
+    const [loadingPlants, setLoadingPlants] = useState(true);
+
+    useEffect(() => {
+        setLoadingPlants(true);
+        searchPlants("", 200)
+            .then(setPlants)
+            .catch((err) => {
+                console.error("Failed to load plants:", err);
+                setPlants([]);
+            })
+            .finally(() => setLoadingPlants(false));
+    }, []);
 
     function submit(e: React.FormEvent) {
         e.preventDefault();
@@ -24,14 +39,17 @@ export default function DiagnosisForm({ value, onChange }: Props) {
                 <div>
                     <label className="text-sm font-medium">Plant</label>
                     <select
-                        className="mt-2 w-full rounded-xl border px-3 py-2 text-sm outline-none focus:ring"
+                        className="mt-2 w-full rounded-xl border bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:ring"
                         value={value.plantId ?? ""}
-                        onChange={(e) => update("plantId", e.target.value || null)}
+                        onChange={(e) => update("plantId", e.target.value ? Number(e.target.value) : null)}
                     >
-                        <option value="">Select a plant...</option>
-                        {PLANTS.map((p) => (
-                            <option key={p.id} value={p.id}>
-                                {p.name}
+                        <option value="">
+                            {loadingPlants ? "Loading plants..." : "Select a plant..."}
+                        </option>
+
+                        {plants.map((p) => (
+                            <option key={p.plant_id} value={p.plant_id}>
+                                {p.common_name}
                             </option>
                         ))}
                     </select>
@@ -40,7 +58,7 @@ export default function DiagnosisForm({ value, onChange }: Props) {
                 <div>
                     <label className="text-sm font-medium">Symptoms</label>
                     <textarea
-                        className="mt-2 w-full rounded-xl border px-3 py-2 text-sm outline-none focus:ring"
+                        className="mt-2 w-full rounded-xl border bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:ring"
                         rows={4}
                         placeholder="e.g. brown spots on leaves, wilting..."
                         value={value.symptomsText}
@@ -51,7 +69,7 @@ export default function DiagnosisForm({ value, onChange }: Props) {
                 <div>
                     <label className="text-sm font-medium">Notes</label>
                     <textarea
-                        className="mt-2 w-full rounded-xl border px-3 py-2 text-sm outline-none focus:ring"
+                        className="mt-2 w-full rounded-xl border bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:ring"
                         rows={3}
                         placeholder="..."
                         value={value.notes}
