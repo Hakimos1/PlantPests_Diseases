@@ -1,5 +1,5 @@
 //import { useState } from "react";
-
+import { useNavigate } from 'react-router-dom';
 import homeImg from "../assets/pexels-mattycphoto-1113145.jpg";
 import "./homepage.css"
 
@@ -8,6 +8,7 @@ type HomePageProps = {
 };
 
 export default function HomePage({ title }: HomePageProps) {
+    const navigate = useNavigate();
     return (
         <main className="home">
             <section
@@ -24,7 +25,8 @@ export default function HomePage({ title }: HomePageProps) {
 
                     <div className="wallpaperActions">
                         <button className="btnPrimary">Explore Pests & Diseases</button>
-                        <button className="btnGhost">Browse Plants</button>
+                        <button className="btnGhost" onClick={() => navigate("/plants")}>Browse Plants</button>
+                        <button className="btnPrimary" onClick={() => navigate("/diagnosis")}>Start diagnosis</button>
                     </div>
                 </div>
             </section>

@@ -1,7 +1,18 @@
+import {BrowserRouter, Routes, Route} from "react-router-dom";
 import HomePage from "./pages/homepage";
+import Diagnosis from "./pages/diagnosis";
+import BrowsePlants from "./pages/plants";
 
-function App() {
-    return <HomePage title="Plant Pests & Diseases" />;
+
+export default function App() {
+    return(
+        <BrowserRouter>
+            <Routes>
+                <Route path="/" element={<HomePage title={"Plant Pests & Diseases"} />} />
+                <Route path="/diagnosis" element ={<Diagnosis/>} />
+                <Route path="plants" element={<BrowsePlants />} />
+                </Routes>
+            </BrowserRouter>
+    );
 }
 
-export default App;
