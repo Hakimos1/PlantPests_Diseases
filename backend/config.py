@@ -15,7 +15,7 @@ class Settings(BaseSettings):
         return f"postgresql://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@{self.POSTGRES_HOST}/{self.POSTGRES_DB}"
 
     model_config = SettingsConfigDict(
-        env_file='.env',
+        env_file='backend/.env',
         env_file_encoding='utf-8',
         case_sensitive=True
     )

@@ -1,0 +1,57 @@
+from pydantic import BaseModel
+
+class PlantOut(BaseModel):
+    plant_id: int
+    common_name: str
+    scientific_name: str | None = None
+    plant_type: str | None = None
+
+class SymptomOut(BaseModel):
+    symptom_id: int
+    description: str
+    location: str | None = None
+    appearance: str | None = None
+    color: str | None = None
+
+class PoDOut(BaseModel):
+    pest_disease_id: int
+    name : str
+    scientific_name: str | None = None
+    type: str
+    description: str | None = None
+    image_url: str | None = None
+
+class MeasureOut(BaseModel):
+    measure_id: int
+    title: str
+    category: str | None = None
+    details: str | None = None
+
+class SymptomMetaOut(BaseModel):
+    locations: list[str]
+    appearances: list[str]
+    colors: list[str]
+
+class PoDTypeOut(BaseModel):
+    types: list[str]
+
+class DiagnoseIn(BaseModel):
+    plantId: int | None = None
+    symptomsText: str = ""
+    location: str | None = None
+    appearance: str | None = None
+    color: str | None = None
+    issueType: str | None = None
+    limit: int = 5
+
+class DiagnoseMatchOut(BaseModel):
+    pest_disease_id: int
+    name: str
+    scientific_name: str | None = None
+    type: str
+    description: str | None = None
+    image_url: str | None = None
+    likelyhood: float  # 0..1
+
+class DiagnoseOut(BaseModel):
+    matches: list[DiagnoseMatchOut]
