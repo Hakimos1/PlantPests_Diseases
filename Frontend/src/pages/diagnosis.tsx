@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import DiagnosisForm from "../components/diagnosis/diagnosisform";
 import DiagnosisPreview from "../components/diagnosis/diagnosispreview";
 import type { DiagnosisState } from "../types/diagnosis";
@@ -16,6 +16,17 @@ export default function Diagnosis() {
         issueType: null,
 
     });
+
+    useEffect(() => {
+        setResult(null);
+    }, [
+        state.plantId,
+        state.symptomsText,
+        state.location,
+        state.appearance,
+        state.color,
+        state.issueType,
+    ]);
 
 
     return (
