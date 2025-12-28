@@ -6,8 +6,13 @@ import type { DiagnosisState } from "../types/diagnosis";
 export default function Diagnosis() {
     const [state, setState] = useState<DiagnosisState>({
         plantId: null,
+        plant_label:"",
         symptomsText: "",
-        notes: "",
+        location:null,
+        appearance: null,
+        color: null,
+        issueType: null,
+
     });
 
     return (

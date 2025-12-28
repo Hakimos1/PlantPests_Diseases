@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { DiagnosisState } from "../../types/diagnosis";
 import { searchPlants, type Plant } from "../../lib/plantsApi";
+import { getPoDTypes,getSymptomMeta, type SymptomMeta} from "../../lib/metaApi.ts";
 
 type Props = {
     value: DiagnosisState;
@@ -15,6 +16,10 @@ export default function DiagnosisForm({ value, onChange }: Props) {
     const [plants, setPlants] = useState<Plant[]>([]);
     const [loadingPlants, setLoadingPlants] = useState(true);
 
+    const [meta, setMeta] = useState<SymptomMeta>({ locations: [], appearances: [], colors: []});
+    const [types, setTypes] = useState<string[]>([]);
+    const [loadingMeta, setLoadingMeta] = useState(true);
+
     useEffect(() => {
         setLoadingPlants(true);
         searchPlants("", 200)
@@ -24,6 +29,21 @@ export default function DiagnosisForm({ value, onChange }: Props) {
                 setPlants([]);
             })
             .finally(() => setLoadingPlants(false));
+    }, []);
+
+    useEffect(() => {
+        setLoadingMeta(true);
+        Promise.all([getSymptomMeta(), getPoDTypes()])
+            .then(([m, t]) => {
+                setMeta(m);
+                setTypes(t);
+            })
+            .catch((err) => {
+                console.error("Failed to load meta:", err);
+                setMeta({ locations: [], appearances: [], colors: [] });
+                setTypes([]);
+            })
+            .finally(() => setLoadingMeta(false));
     }, []);
 
     function submit(e: React.FormEvent) {
@@ -66,15 +86,88 @@ export default function DiagnosisForm({ value, onChange }: Props) {
                     />
                 </div>
 
-                <div>
-                    <label className="text-sm font-medium">Notes</label>
-                    <textarea
-                        className="mt-2 w-full rounded-xl border bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:ring"
-                        rows={3}
-                        placeholder="..."
-                        value={value.notes}
-                        onChange={(e) => update("notes", e.target.value)}
-                    />
+                <div className="rounded-2xl border p-4">
+                    <div className="text-sm font-medium">Quick filters</div>
+
+                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                        <div>
+                            <label className="text-sm font-medium">Location</label>
+                            <select
+                                className="mt-2 w-full rounded-xl border bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:ring"
+                                value={value.location ?? ""}
+                                onChange={(e) => update("location", e.target.value || null)}
+                            >
+                                <option value="">{loadingMeta ? "Loading..." : "Any"} </option>
+                                {meta.locations.map ((x) => (
+                                <option key = {x} value={x}>
+                                    {x}
+                                </option>
+                                    ))}
+                            </select>
+                        </div>
+
+                        <div>
+                            <label className="text-sm font-medium">Appearance</label>
+                            <select
+                                className="mt-2 w-full rounded-xl border bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:ring"
+                                value={value.appearance ?? ""}
+                                onChange={(e) => update("appearance", e.target.value || null)}
+                            >
+                                <option value="">{loadingMeta ? "Loading..." : "Any"} </option>
+                                {meta.appearances.map ((x) => (
+                                    <option key = {x} value={x}>
+                                        {x}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <div>
+                            <label className="text-sm font-medium">Color</label>
+                            <select
+                                className="mt-2 w-full rounded-xl border bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:ring"
+                                value={value.color ?? ""}
+                                onChange={(e) => update("color", e.target.value || null)}
+                            >
+                                <option value="">{loadingMeta ? "Loading..." : "Any"} </option>
+                                {meta.colors.map ((x) => (
+                                    <option key = {x} value={x}>
+                                        {x}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <div>
+                            <label className="text-sm font-medium">Issue type</label>
+                            <select
+                                className="mt-2 w-full rounded-xl border bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:ring"
+                                value={value.issueType ?? ""}
+                                onChange={(e) => update("issueType", e.target.value || null)}
+                            >
+                                <option value="">{loadingMeta ? "Loading..." : "Any"} </option>
+                                {types.map((x) => (
+                                    <option key = {x} value={x}>
+                                        {x}
+                                    </option>
+                                ))}                            </select>
+                        </div>
+                    </div>
+
+                    <div className="mt-3">
+                        <button
+                            type="button"
+                            className="rounded-xl border bg-white px-3 py-2 text-sm"
+                            onClick={() => {
+                                update("location", null);
+                                update("appearance", null);
+                                update("color", null);
+                                update("issueType", null);
+                            }}
+                        >
+                            Clear filters
+                        </button>
+                    </div>
                 </div>
 
                 <button type="submit" className="rounded-xl bg-black px-4 py-2 text-sm font-semibold text-white">

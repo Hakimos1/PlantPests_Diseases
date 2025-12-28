@@ -182,5 +182,54 @@ async def get_measure(conn = Depends(get_db_connection)):
             for row in rows
         ]
 
+class SymptomMetaOut(BaseModel):
+    locations: list[str]
+    appearances: list[str]
+    colors: list[str]
+
+
+@app.get("/symptoms/meta", response_model=SymptomMetaOut)
+async def get_symptom_meta(conn=Depends(get_db_connection)):
+    async with conn.cursor() as cur:
+        await cur.execute(
+            "SELECT DISTINCT location FROM symptom WHERE location IS NOT NULL ORDER BY location;"
+        )
+        locations = [r[0] for r in await cur.fetchall()]
+
+        await cur.execute(
+            "SELECT DISTINCT appearance FROM symptom WHERE appearance IS NOT NULL ORDER BY appearance;"
+        )
+        appearances = [r[0] for r in await cur.fetchall()]
+
+        await cur.execute(
+            "SELECT DISTINCT color FROM symptom WHERE color IS NOT NULL ORDER BY color;"
+        )
+        colors = [r[0] for r in await cur.fetchall()]
+
+    return SymptomMetaOut(
+        locations=locations,
+        appearances=appearances,
+        colors=colors,
+    )
+
+
+class PoDTypeOut(BaseModel):
+    types: list[str]
+
+
+@app.get("/pestordisease/meta", response_model=PoDTypeOut)
+async def get_pod_meta(conn=Depends(get_db_connection)):
+    async with conn.cursor() as cur:
+        await cur.execute(
+            "SELECT DISTINCT type FROM pestordisease WHERE type IS NOT NULL ORDER BY type;"
+        )
+        types_ = [r[0] for r in await cur.fetchall()]
+
+    return PoDTypeOut(types=types_)
+
+
+
+
+
 
 
