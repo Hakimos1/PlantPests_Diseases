@@ -2,13 +2,16 @@ import { useEffect, useState } from "react";
 import type { DiagnosisState } from "../../types/diagnosis";
 import { searchPlants, type Plant } from "../../lib/plantsApi";
 import { getPoDTypes,getSymptomMeta, type SymptomMeta} from "../../lib/metaApi.ts";
+import { runDiagnosis} from "../../lib/diagnoseApi.ts";
+import type { DiagnoseOut } from "../../lib/diagnoseApi.ts";
 
 type Props = {
     value: DiagnosisState;
     onChange: (next: DiagnosisState) => void;
+    onResult: (r:DiagnoseOut) => void;
 };
 
-export default function DiagnosisForm({ value, onChange }: Props) {
+export default function DiagnosisForm({ value, onChange, onResult }: Props) {
     function update<K extends keyof DiagnosisState>(key: K, nextValue: DiagnosisState[K]) {
         onChange({ ...value, [key]: nextValue });
     }
@@ -46,9 +49,11 @@ export default function DiagnosisForm({ value, onChange }: Props) {
             .finally(() => setLoadingMeta(false));
     }, []);
 
-    function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
         e.preventDefault();
         console.log("run diagnosis payload:", value);
+        const r = await runDiagnosis(value);
+        onResult(r);
     }
 
     return (

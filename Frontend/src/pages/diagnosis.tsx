@@ -2,8 +2,10 @@ import { useState } from "react";
 import DiagnosisForm from "../components/diagnosis/diagnosisform";
 import DiagnosisPreview from "../components/diagnosis/diagnosispreview";
 import type { DiagnosisState } from "../types/diagnosis";
+import type {DiagnoseOut} from "../lib/diagnoseApi.ts";
 
 export default function Diagnosis() {
+    const [result,setResult] = useState<DiagnoseOut |null>(null);
     const [state, setState] = useState<DiagnosisState>({
         plantId: null,
         plant_label:"",
@@ -15,6 +17,7 @@ export default function Diagnosis() {
 
     });
 
+
     return (
         <main className="min-h-screen px-6 py-10">
             <div className="mx-auto max-w-6xl">
@@ -24,8 +27,8 @@ export default function Diagnosis() {
                 </p>
 
                 <div className="mt-8 grid gap-6 lg:grid-cols-2">
-                    <DiagnosisForm value={state} onChange={setState} />
-                    <DiagnosisPreview value={state} />
+                    <DiagnosisForm value={state} onChange={setState} onResult={setResult}/>
+                    <DiagnosisPreview value={state} result={result} />
                 </div>
             </div>
         </main>

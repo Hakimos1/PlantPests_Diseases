@@ -227,6 +227,73 @@ async def get_pod_meta(conn=Depends(get_db_connection)):
 
     return PoDTypeOut(types=types_)
 
+class DiagnoseIn (BaseModel):
+    plantId: int | None = None
+    symptomsText: str =""
+    location : str | None = None
+    appearance: str | None = None
+    color: str | None = None
+    issueType: str | None = None
+    limit: int = 5
+
+class DiagnoseMatchOut(BaseModel):
+    pest_disease_id: int
+    name: str
+    scientific_name: str | None = None
+    type: str
+    description: str | None = None
+    image_url: str | None = None
+
+class DiagnoseOut (BaseModel):
+    matches: list[DiagnoseMatchOut]
+
+
+@app.post("/diagnose", response_model=DiagnoseOut)
+async def diagnose(payload: DiagnoseIn, conn=Depends(get_db_connection)):
+    q = (payload.symptomsText or "").strip().lower()
+    like = f"%{q}%"
+
+    async with conn.cursor() as cur:
+        if payload.issueType:
+            await cur.execute(
+                """
+                SELECT pest_disease_id, name, scientific_name, type, description, image_url
+                FROM pestordisease
+                WHERE LOWER(type) = LOWER(%s)
+                  AND (%s = '' OR LOWER(COALESCE(name,'')) LIKE %s OR LOWER(COALESCE(scientific_name,'')) LIKE %s OR LOWER(COALESCE(description,'')) LIKE %s)
+                ORDER BY name
+                LIMIT %s;
+                """,
+                (payload.issueType, q, like, like, like, payload.limit),
+            )
+        else:
+            await cur.execute(
+                """
+                SELECT pest_disease_id, name, scientific_name, type, description, image_url
+                FROM pestordisease
+                WHERE (%s = '' OR LOWER(COALESCE(name,'')) LIKE %s OR LOWER(COALESCE(scientific_name,'')) LIKE %s OR LOWER(COALESCE(description,'')) LIKE %s)
+                ORDER BY name
+                LIMIT %s;
+                """,
+                (q, like, like, like, payload.limit),
+            )
+
+        rows = await cur.fetchall()
+
+    return DiagnoseOut(
+        matches=[
+            DiagnoseMatchOut(
+                pest_disease_id=r[0],
+                name=r[1],
+                scientific_name=r[2],
+                type=r[3],
+                description=r[4],
+                image_url=r[5],
+            )
+            for r in rows
+        ]
+    )
+
 
 
 
