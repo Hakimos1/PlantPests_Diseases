@@ -2,70 +2,168 @@ import re
 from psycopg import AsyncConnection
 from backend.models.schemas import DiagnoseIn, DiagnoseOut, DiagnoseMatchOut
 
+TOKEN_RE = re.compile(r"[a-z0-9]+")
+
+
+def _tokens(s: str) -> set[str]:
+    t = set(TOKEN_RE.findall((s or "").lower()))
+    return {x for x in t if len(x) >= 3}
+
+
 async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOut:
     q = (payload.symptomsText or "").strip().lower()
-    like = f"%{q}%"
+    q_tokens = _tokens(q)
+
+    limit = payload.limit or 5
+
+    # weights OK for now(?)
+    W_TEXT = 0.60
+    W_LOC = 0.12
+    W_APP = 0.12
+    W_COLOR = 0.10
+    W_TYPE = 0.06
+
+    patterns = [f"%{t}%" for t in q_tokens]
+    if not patterns:
+        patterns = ["%"]
+
+    candidate_limit = max(400, limit * 80)
+
+    params = {
+        "q": q,
+        "patterns": patterns,
+        "plant_id": payload.plantId,
+        "issue_type": payload.issueType,
+        "location": payload.location,
+        "appearance": payload.appearance,
+        "color": payload.color,
+        "cand_limit": candidate_limit,
+    }
+
+    sql = """
+    WITH symptom_candidates AS (
+        SELECT s.symptom_id,
+               s.description,
+               s.location,
+               s.appearance,
+               s.color
+        FROM symptom s
+        WHERE
+            (%(q)s = '' OR LOWER(s.description) ILIKE ANY(%(patterns)s::text[]))
+            AND (%(location)s::text IS NULL OR LOWER(COALESCE(s.location,'')) = LOWER(%(location)s::text))
+            AND (%(appearance)s::text IS NULL OR LOWER(COALESCE(s.appearance,'')) = LOWER(%(appearance)s::text))
+            AND (%(color)s::text IS NULL OR LOWER(COALESCE(s.color,'')) = LOWER(%(color)s::text))
+        LIMIT %(cand_limit)s
+    ),
+    pod_candidates AS (
+        SELECT DISTINCT p.pest_disease_id, p.name, p.scientific_name, p.type, p.description, p.image_url
+        FROM pestordisease p
+        JOIN podsymptomjunction psj ON psj.pest_disease_id = p.pest_disease_id
+        JOIN symptom_candidates sc ON sc.symptom_id = psj.symptom_id
+        WHERE
+            (%(issue_type)s::text IS NULL OR LOWER(p.type) = LOWER(%(issue_type)s::text))
+            AND (
+                %(plant_id)s::int IS NULL OR EXISTS (
+                    SELECT 1
+                    FROM pesthostjunction phj
+                    WHERE phj.pest_disease_id = p.pest_disease_id
+                      AND phj.plant_id = %(plant_id)s::int
+                )
+            )
+        LIMIT %(cand_limit)s
+    ),
+    pod_symptoms AS (
+        SELECT p.pest_disease_id,
+               COUNT(*)::int AS total_symptoms,
+
+               COUNT(*) FILTER (
+                   WHERE (%(q)s = '' OR LOWER(s.description) ILIKE ANY(%(patterns)s::text[]))
+               )::int AS text_hits,
+
+               -- EXACT match: if user pasted a symptom description exactly
+               COUNT(*) FILTER (
+                   WHERE (%(q)s <> '' AND LOWER(TRIM(s.description)) = LOWER(TRIM(%(q)s)))
+               )::int AS exact_hits,
+
+               COUNT(*) FILTER (
+                   WHERE (%(location)s::text IS NULL OR LOWER(COALESCE(s.location,'')) = LOWER(%(location)s::text))
+               )::int AS loc_hits,
+               COUNT(*) FILTER (
+                   WHERE (%(appearance)s::text IS NULL OR LOWER(COALESCE(s.appearance,'')) = LOWER(%(appearance)s::text))
+               )::int AS app_hits,
+               COUNT(*) FILTER (
+                   WHERE (%(color)s::text IS NULL OR LOWER(COALESCE(s.color,'')) = LOWER(%(color)s::text))
+               )::int AS color_hits
+        FROM pod_candidates p
+        JOIN podsymptomjunction psj ON psj.pest_disease_id = p.pest_disease_id
+        JOIN symptom s ON s.symptom_id = psj.symptom_id
+        GROUP BY p.pest_disease_id
+    )
+    SELECT
+        p.pest_disease_id, p.name, p.scientific_name, p.type, p.description, p.image_url,
+        COALESCE(ps.total_symptoms, 0),
+        COALESCE(ps.text_hits, 0),
+        COALESCE(ps.exact_hits, 0),
+        COALESCE(ps.loc_hits, 0),
+        COALESCE(ps.app_hits, 0),
+        COALESCE(ps.color_hits, 0)
+    FROM pod_candidates p
+    LEFT JOIN pod_symptoms ps ON ps.pest_disease_id = p.pest_disease_id
+    ;
+    """
 
     async with conn.cursor() as cur:
-        if payload.issueType:
-            await cur.execute(
-                """
-                SELECT pest_disease_id, name, scientific_name, type, description, image_url
-                FROM pestordisease
-                WHERE LOWER(type) = LOWER(%s)
-                  AND (
-                        %s = ''
-                     OR LOWER(COALESCE(name,'')) LIKE %s
-                     OR LOWER(COALESCE(scientific_name,'')) LIKE %s
-                     OR LOWER(COALESCE(description,'')) LIKE %s
-                  )
-                ORDER BY
-                  CASE WHEN %s = '' THEN random() ELSE 0 END,
-                  name
-                LIMIT %s;
-                """,
-                (payload.issueType, q, like, like, like, q, payload.limit),
-            )
-        else:
-            await cur.execute(
-                """
-                SELECT pest_disease_id, name, scientific_name, type, description, image_url
-                FROM pestordisease
-                WHERE (
-                        %s = ''
-                     OR LOWER(COALESCE(name,'')) LIKE %s
-                     OR LOWER(COALESCE(scientific_name,'')) LIKE %s
-                     OR LOWER(COALESCE(description,'')) LIKE %s
-                )
-                ORDER BY
-                  CASE WHEN %s = '' THEN random() ELSE 0 END,
-                  name
-                LIMIT %s;
-                """,
-                (q, like, like, like, q, payload.limit),
-            )
-
+        await cur.execute(sql, params)
         rows = await cur.fetchall()
 
-    # token overlap likelyhood (MVP)
-    q_tokens = set(re.findall(r"[a-z0-9]+", q))
-    q_tokens = {t for t in q_tokens if len(t) >= 3}
+    scored: list[DiagnoseMatchOut] = []
 
-    matches: list[DiagnoseMatchOut] = []
     for r in rows:
-        pest_disease_id, name, scientific_name, typ, description, image_url = r
-
-        text = f"{name or ''} {scientific_name or ''} {description or ''}".lower()
-        t_tokens = set(re.findall(r"[a-z0-9]+", text))
-        t_tokens = {t for t in t_tokens if len(t) >= 3}
+        (
+            pest_disease_id,
+            name,
+            scientific_name,
+            typ,
+            description,
+            image_url,
+            total_symptoms,
+            text_hits,
+            exact_hits,
+            loc_hits,
+            app_hits,
+            color_hits,
+        ) = r
 
         if not q_tokens:
-            likelyhood = 0.20
+            s_text = 0.0
         else:
-            overlap = len(q_tokens & t_tokens)
-            likelyhood = min(1.0, overlap / max(1, len(q_tokens)))
+            s_text = text_hits / max(1, total_symptoms)
 
-        matches.append(
+        s_loc = 0.0 if payload.location is None else (loc_hits / max(1, total_symptoms))
+        s_app = 0.0 if payload.appearance is None else (app_hits / max(1, total_symptoms))
+        s_color = 0.0 if payload.color is None else (color_hits / max(1, total_symptoms))
+
+        s_type = 0.0
+        if payload.issueType:
+            s_type = 1.0 if (typ and typ.lower() == payload.issueType.lower()) else 0.0
+
+        score = (
+            W_TEXT * s_text
+            + W_LOC * s_loc
+            + W_APP * s_app
+            + W_COLOR * s_color
+            + W_TYPE * s_type
+        )
+
+        # override: linked symptom description equals input
+        if exact_hits > 0:
+            score = 1.0
+
+        # nothing provided => baseline so UI shows something
+        if not q_tokens and not (payload.location or payload.appearance or payload.color or payload.issueType or payload.plantId):
+            score = 0.20
+
+        scored.append(
             DiagnoseMatchOut(
                 pest_disease_id=pest_disease_id,
                 name=name,
@@ -73,8 +171,9 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
                 type=typ,
                 description=description,
                 image_url=image_url,
-                likelyhood=likelyhood,
+                likelyhood=min(1.0, max(0.0, score)),
             )
         )
 
-    return DiagnoseOut(matches=matches)
+    scored.sort(key=lambda m: (-m.likelyhood, (m.name or "").lower()))
+    return DiagnoseOut(matches=scored[:limit])
