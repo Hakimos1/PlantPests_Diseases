@@ -43,8 +43,8 @@ export default function DiagnosisPreview({ value, result }: Props) {
                 <h2 className="text-base font-semibold">Live preview</h2>
                 {selectedPlant ? (
                     <span className="rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-700">
-            Plant #{value.plantId}
-          </span>
+                        Plant #{value.plantId}
+                    </span>
                 ) : null}
             </div>
 
@@ -89,8 +89,7 @@ export default function DiagnosisPreview({ value, result }: Props) {
                     <Chip label="Issue type" value={value.issueType ?? "Any"} />
                 </div>
 
-                {/* Symptoms preview (compact) */}
-                {value.symptomsText ? (
+´                {value.symptomsText ? (
                     <div className="mt-4 rounded-xl bg-slate-50 p-3">
                         <div className="text-xs font-medium text-slate-700">Symptoms (input)</div>
                         <p className="mt-1 line-clamp-4 whitespace-pre-wrap text-sm text-slate-700">
@@ -117,12 +116,18 @@ export default function DiagnosisPreview({ value, result }: Props) {
                     <p className="mt-2 text-sm text-slate-600">No matches found.</p>
                 ) : (
                     <div className="mt-3 space-y-3">
-                        {/* Top pick */}
-                        <div className="rounded-2xl border bg-white p-4">
+                        {/* Top pick maybe adjusting later*/}
+                        <div className="rounded-2xl border border-black bg-slate-50 p-4">
                             <div className="flex items-start justify-between gap-3">
                                 <div className="min-w-0">
-                                    <div className="text-xs font-medium text-slate-600">Top match</div>
-                                    <div className="mt-1 truncate text-base font-semibold text-slate-900">
+                                    <div className="inline-flex items-center gap-2">
+                                        <span className="rounded-full bg-black px-2 py-1 text-xs font-semibold text-white">
+                                            Most likely match
+                                        </span>
+                                        <span className="text-xs text-slate-600">Top match</span>
+                                    </div>
+
+                                    <div className="mt-2 truncate text-base font-semibold text-slate-900">
                                         {result.matches[0].name}
                                     </div>
                                     <div className="mt-0.5 text-xs text-slate-600">
@@ -130,6 +135,7 @@ export default function DiagnosisPreview({ value, result }: Props) {
                                         {result.matches[0].scientific_name ? ` • ${result.matches[0].scientific_name}` : ""}
                                     </div>
                                 </div>
+
                                 <div className="shrink-0 rounded-full bg-black px-3 py-1 text-xs font-semibold text-white">
                                     #1
                                 </div>
@@ -144,7 +150,7 @@ export default function DiagnosisPreview({ value, result }: Props) {
                             ) : null}
                         </div>
 
-                        {/* Rest */}
+
                         {result.matches.slice(1).map((m) => (
                             <div key={m.pest_disease_id} className="rounded-2xl border bg-white p-4">
                                 <div className="flex items-start justify-between gap-3">

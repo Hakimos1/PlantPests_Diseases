@@ -8,7 +8,7 @@ import type { DiagnoseOut } from "../../lib/diagnoseApi.ts";
 type Props = {
     value: DiagnosisState;
     onChange: (next: DiagnosisState) => void;
-    onResult: (r:DiagnoseOut) => void;
+    onResult: (r:DiagnoseOut | null) => void;
 };
 
 export default function DiagnosisForm({ value, onChange, onResult }: Props) {
@@ -22,6 +22,9 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
     const [meta, setMeta] = useState<SymptomMeta>({ locations: [], appearances: [], colors: []});
     const [types, setTypes] = useState<string[]>([]);
     const [loadingMeta, setLoadingMeta] = useState(true);
+
+    const [submitting, setSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState<string | null>(null);
 
     useEffect(() => {
         setLoadingPlants(true);
@@ -52,8 +55,29 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
   async function submit(e: React.FormEvent) {
         e.preventDefault();
         console.log("run diagnosis payload:", value);
-        const r = await runDiagnosis(value);
-        onResult(r);
+        setSubmitting(true);
+        setSubmitError(null);
+        onResult(null);
+
+        try {
+            console.log("run diagnosis payload:", value);
+            const r = await runDiagnosis({
+                plantId: value.plantId,
+                plant_label: value.plant_label,
+                symptomsText: value.symptomsText,
+                location: value.location,
+                appearance: value.appearance,
+                color: value.color,
+                issueType: value.issueType,
+            });
+            onResult(r);
+        } catch (err) {
+            console.error(err);
+            setSubmitError("Diagnosis failed.");
+        } finally {
+            setSubmitting(false);}
+
+
     }
 
     return (
@@ -175,9 +199,18 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
                     </div>
                 </div>
 
-                <button type="submit" className="rounded-xl bg-black px-4 py-2 text-sm font-semibold text-white">
-                    Run diagnosis
+                <button
+                    type="submit"
+                    disabled={submitting}
+                    className={`rounded-xl px-4 py-2 text-sm font-semibold text-white transition
+        ${submitting ? "bg-slate-400 cursor-not-allowed" : "bg-black hover:bg-slate-900"}`}
+                >
+                    {submitting ? "Diagnosing…" : "Run diagnosis"}
                 </button>
+
+                {submitError && (
+                    <p className="text-sm text-red-600">{submitError}</p>
+                )}
             </form>
         </section>
     );
