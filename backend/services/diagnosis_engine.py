@@ -98,7 +98,36 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
         JOIN podsymptomjunction psj ON psj.pest_disease_id = p.pest_disease_id
         JOIN symptom s ON s.symptom_id = psj.symptom_id
         GROUP BY p.pest_disease_id
+    ),
+
+    -- NEW: explanation snippets (top 3 symptom descriptions)
+    pod_why AS (
+        SELECT
+            p.pest_disease_id,
+            COALESCE(
+                ARRAY(
+                    SELECT s2.description
+                    FROM podsymptomjunction psj2
+                    JOIN symptom s2 ON s2.symptom_id = psj2.symptom_id
+                    WHERE psj2.pest_disease_id = p.pest_disease_id
+                      AND (
+                           (%(q)s <> '' AND LOWER(TRIM(s2.description)) = LOWER(TRIM(%(q)s)))
+                        OR (%(q)s <> '' AND LOWER(s2.description) ILIKE ANY(%(patterns)s::text[]))
+                        OR (%(location)s::text IS NOT NULL AND LOWER(COALESCE(s2.location,'')) = LOWER(%(location)s::text))
+                        OR (%(appearance)s::text IS NOT NULL AND LOWER(COALESCE(s2.appearance,'')) = LOWER(%(appearance)s::text))
+                        OR (%(color)s::text IS NOT NULL AND LOWER(COALESCE(s2.color,'')) = LOWER(%(color)s::text))
+                      )
+                    ORDER BY
+                      CASE WHEN (%(q)s <> '' AND LOWER(TRIM(s2.description)) = LOWER(TRIM(%(q)s))) THEN 0 ELSE 1 END,
+                      CASE WHEN (%(q)s <> '' AND LOWER(s2.description) ILIKE ANY(%(patterns)s::text[])) THEN 0 ELSE 1 END,
+                      LENGTH(COALESCE(s2.description,'')) DESC
+                    LIMIT 3
+                ),
+                ARRAY[]::text[]
+            ) AS why_symptoms
+        FROM pod_candidates p
     )
+
     SELECT
         p.pest_disease_id, p.name, p.scientific_name, p.type, p.description, p.image_url,
         COALESCE(ps.total_symptoms, 0),
@@ -106,9 +135,11 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
         COALESCE(ps.exact_hits, 0),
         COALESCE(ps.loc_hits, 0),
         COALESCE(ps.app_hits, 0),
-        COALESCE(ps.color_hits, 0)
+        COALESCE(ps.color_hits, 0),
+        COALESCE(pw.why_symptoms, ARRAY[]::text[])
     FROM pod_candidates p
     LEFT JOIN pod_symptoms ps ON ps.pest_disease_id = p.pest_disease_id
+    LEFT JOIN pod_why pw ON pw.pest_disease_id = p.pest_disease_id
     ;
     """
 
@@ -132,6 +163,7 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
             loc_hits,
             app_hits,
             color_hits,
+            why_symptoms,
         ) = r
 
         if not q_tokens:
@@ -155,11 +187,11 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
             + W_TYPE * s_type
         )
 
-        # override: linked symptom description equals input
+        # override linked symptom description = input
         if exact_hits > 0:
             score = 1.0
 
-        # nothing provided => baseline so UI shows something
+        # baseline so UI shows something if nth provided
         if not q_tokens and not (payload.location or payload.appearance or payload.color or payload.issueType or payload.plantId):
             score = 0.20
 
@@ -172,6 +204,7 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
                 description=description,
                 image_url=image_url,
                 likelyhood=min(1.0, max(0.0, score)),
+                why_symptoms=list(why_symptoms or []),
             )
         )
 

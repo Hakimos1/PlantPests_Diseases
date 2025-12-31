@@ -142,6 +142,18 @@ export default function DiagnosisPreview({ value, result }: Props) {
                             </div>
 
                             <LikelyhoodBar value={result.matches[0].likelyhood ?? 0} />
+                            {(result.matches[0].why_symptom?.length ?? 0) > 0 ? (
+                                <div className="mt-3">
+                                    <div className="text-xs font-medium text-slate-600">Why this match</div>
+                                    <ul className="mt-2 list-disc pl-5 text-sm text-slate-700">
+                                        {result.matches[0].why_symptom!.slice(0, 3).map((s, i) => (
+                                            <li key={i} className="line-clamp-2">
+                                                {s}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            ) : null}
 
                             {result.matches[0].description ? (
                                 <p className="mt-3 text-sm text-slate-700 line-clamp-3">
@@ -167,6 +179,18 @@ export default function DiagnosisPreview({ value, result }: Props) {
                                 </div>
 
                                 <LikelyhoodBar value={m.likelyhood ?? 0} />
+                                {(m.why_symptom?.length ?? 0) > 0 ? (
+                                    <div className="mt-3">
+                                        <div className="text-xs font-medium text-slate-600">Why</div>
+                                        <ul className="mt-2 list-disc pl-5 text-sm text-slate-700">
+                                            {m.why_symptom!.slice(0, 2).map((s, i) => (
+                                                <li key={i} className="line-clamp-2">
+                                                    {s}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                ) : null}
 
                                 {m.description ? (
                                     <p className="mt-3 text-sm text-slate-700 line-clamp-2">{m.description}</p>

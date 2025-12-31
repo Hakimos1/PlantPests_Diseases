@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 class PlantOut(BaseModel):
     plant_id: int
@@ -52,6 +52,8 @@ class DiagnoseMatchOut(BaseModel):
     description: str | None = None
     image_url: str | None = None
     likelyhood: float  # 0..1
+    why_symptom : list [str] = Field(default_factory=list)
+    
 
 class DiagnoseOut(BaseModel):
     matches: list[DiagnoseMatchOut]
