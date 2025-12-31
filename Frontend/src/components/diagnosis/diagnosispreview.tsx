@@ -34,6 +34,25 @@ function Chip({ label, value }: { label: string; value: string }) {
     );
 }
 
+function MeasureChips({ titles }: { titles: { measure_id: number; title: string }[] }) {
+    return (
+        <div className="mt-3">
+            <div className="text-xs font-medium text-slate-600">Recommended measures</div>
+            <div className="mt-2 flex flex-wrap gap-2">
+                {titles.slice(0, 6).map((meas) => (
+                    <span
+                        key={meas.measure_id}
+                        className="inline-flex items-center rounded-full border bg-white px-3 py-1 text-xs text-slate-700"
+                        title={meas.title}
+                    >
+                        {meas.title}
+                    </span>
+                ))}
+            </div>
+        </div>
+    );
+}
+
 export default function DiagnosisPreview({ value, result }: Props) {
     const selectedPlant = Boolean(value.plantId);
 
@@ -89,7 +108,7 @@ export default function DiagnosisPreview({ value, result }: Props) {
                     <Chip label="Issue type" value={value.issueType ?? "Any"} />
                 </div>
 
-´                {value.symptomsText ? (
+                {value.symptomsText ? (
                     <div className="mt-4 rounded-xl bg-slate-50 p-3">
                         <div className="text-xs font-medium text-slate-700">Symptoms (input)</div>
                         <p className="mt-1 line-clamp-4 whitespace-pre-wrap text-sm text-slate-700">
@@ -99,7 +118,6 @@ export default function DiagnosisPreview({ value, result }: Props) {
                 ) : null}
             </div>
 
-            {/* Results */}
             <div className="mt-5">
                 <div className="flex items-center justify-between">
                     <div className="text-sm font-medium">Results</div>
@@ -116,7 +134,6 @@ export default function DiagnosisPreview({ value, result }: Props) {
                     <p className="mt-2 text-sm text-slate-600">No matches found.</p>
                 ) : (
                     <div className="mt-3 space-y-3">
-                        {/* Top pick maybe adjusting later*/}
                         <div className="rounded-2xl border border-black bg-slate-50 p-4">
                             <div className="flex items-start justify-between gap-3">
                                 <div className="min-w-0">
@@ -142,6 +159,7 @@ export default function DiagnosisPreview({ value, result }: Props) {
                             </div>
 
                             <LikelyhoodBar value={result.matches[0].likelyhood ?? 0} />
+
                             {(result.matches[0].why_symptom?.length ?? 0) > 0 ? (
                                 <div className="mt-3">
                                     <div className="text-xs font-medium text-slate-600">Why this match</div>
@@ -155,13 +173,21 @@ export default function DiagnosisPreview({ value, result }: Props) {
                                 </div>
                             ) : null}
 
+                            {(result.matches[0].measures?.length ?? 0) > 0 ? (
+                                <MeasureChips
+                                    titles={result.matches[0].measures!.map((x) => ({
+                                        measure_id: x.measure_id,
+                                        title: x.title,
+                                    }))}
+                                />
+                            ) : null}
+
                             {result.matches[0].description ? (
                                 <p className="mt-3 text-sm text-slate-700 line-clamp-3">
                                     {result.matches[0].description}
                                 </p>
                             ) : null}
                         </div>
-
 
                         {result.matches.slice(1).map((m) => (
                             <div key={m.pest_disease_id} className="rounded-2xl border bg-white p-4">
@@ -179,6 +205,7 @@ export default function DiagnosisPreview({ value, result }: Props) {
                                 </div>
 
                                 <LikelyhoodBar value={m.likelyhood ?? 0} />
+
                                 {(m.why_symptom?.length ?? 0) > 0 ? (
                                     <div className="mt-3">
                                         <div className="text-xs font-medium text-slate-600">Why</div>
@@ -190,6 +217,15 @@ export default function DiagnosisPreview({ value, result }: Props) {
                                             ))}
                                         </ul>
                                     </div>
+                                ) : null}
+
+                                {(m.measures?.length ?? 0) > 0 ? (
+                                    <MeasureChips
+                                        titles={m.measures!.map((x) => ({
+                                            measure_id: x.measure_id,
+                                            title: x.title,
+                                        }))}
+                                    />
                                 ) : null}
 
                                 {m.description ? (

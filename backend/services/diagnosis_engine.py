@@ -1,6 +1,6 @@
 import re
 from psycopg import AsyncConnection
-from backend.models.schemas import DiagnoseIn, DiagnoseOut, DiagnoseMatchOut
+from backend.models.schemas import DiagnoseIn, DiagnoseOut, DiagnoseMatchOut, MeasureOut
 
 TOKEN_RE = re.compile(r"[a-z0-9]+")
 
@@ -100,7 +100,7 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
         GROUP BY p.pest_disease_id
     ),
 
-    -- NEW: explanation snippets (top 3 symptom descriptions)
+    -- explanation snippets (top 3 symptom descriptions)
     pod_why AS (
         SELECT
             p.pest_disease_id,
@@ -191,7 +191,7 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
         if exact_hits > 0:
             score = 1.0
 
-        # baseline so UI shows something if nth provided
+        # baseline so UI shows something if nothing provided
         if not q_tokens and not (payload.location or payload.appearance or payload.color or payload.issueType or payload.plantId):
             score = 0.20
 
@@ -205,8 +205,46 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
                 image_url=image_url,
                 likelyhood=min(1.0, max(0.0, score)),
                 why_symptoms=list(why_symptoms or []),
+                measures=[],  #tb filled for top results
             )
         )
 
     scored.sort(key=lambda m: (-m.likelyhood, (m.name or "").lower()))
-    return DiagnoseOut(matches=scored[:limit])
+    top = scored[:limit]
+
+    top_ids = [m.pest_disease_id for m in top]
+    measures_by_pod: dict[int, list[MeasureOut]] = {pid: [] for pid in top_ids}
+
+    if top_ids:
+        async with conn.cursor() as cur:
+            await cur.execute(
+                """
+                SELECT
+                  pmj.pest_disease_id,
+                  m.measure_id,
+                  m.title,
+                  m.category,
+                  m.details
+                FROM podmeasurejunction pmj
+                JOIN measure m ON m.measure_id = pmj.measure_id
+                WHERE pmj.pest_disease_id = ANY(%s)
+                ORDER BY pmj.pest_disease_id, m.category NULLS LAST, m.title;
+                """,
+                (top_ids,),
+            )
+            mrows = await cur.fetchall()
+
+        for pod_id, measure_id, title, category, details in mrows:
+            measures_by_pod[pod_id].append(
+                MeasureOut(
+                    measure_id=measure_id,
+                    title=title,
+                    category=category,
+                    details=details,
+                )
+            )
+
+    for m in top:
+        m.measures = measures_by_pod.get(m.pest_disease_id, [])
+
+    return DiagnoseOut(matches=top)
