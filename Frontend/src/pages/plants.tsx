@@ -1,23 +1,24 @@
 import { useState, useEffect } from "react";
-import { searchPlants, type Plant} from "../lib/plantsApi";
+import { searchPlants, type Plant } from "../lib/plantsApi";
 import "./plants.css";
 
 function plantImageUrl(id: number) {
     return `/plants/${id}.png`;
 }
 
-function PlantCard({ plant, onOpen }: { plant: Plant; onOpen: (p: Plant) => void }) {
+function PlantCard({ plant, onOpen, index }: { plant: Plant; onOpen: (p: Plant) => void; index: number }) {
     return (
         <button
             onClick={() => onOpen(plant)}
-            className="group w-full rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            className="plant-card"
+            style={{ animationDelay: `${index * 60}ms` }}
         >
-            <div className="relative flex h-44 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100">
-                <div className="absolute inset-0 opacity-60 [background:radial-gradient(circle_at_50%_40%,rgba(0,0,0,0.06),transparent_60%)]" />
+            <div className="plant-card-image-container">
+                <div className="plant-card-image-bg" />
                 <img
                     src={plantImageUrl(plant.plant_id)}
                     alt={plant.common_name}
-                    className="h-40 w-auto drop-shadow-[0_20px_25px_rgba(0,0,0,0.12)] transition group-hover:scale-[1.03]"
+                    className="plant-card-image"
                     loading="lazy"
                     onError={(e) => {
                         e.currentTarget.src = "/plants/placeholder.png";
@@ -25,65 +26,74 @@ function PlantCard({ plant, onOpen }: { plant: Plant; onOpen: (p: Plant) => void
                 />
             </div>
 
-            <div className="mt-4">
-                <div className="text-base font-semibold">{plant.common_name}</div>
-                {plant.scientific_name ? (
-                    <div className="mt-0.5 text-sm text-slate-600 italic">{plant.scientific_name}</div>
-                ) : null}
-
-                {plant.plant_type ? (
-                    <div className="mt-3 inline-flex rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-700">
-                        {plant.plant_type}
-                    </div>
-                ) : null}
+            <div className="plant-card-content">
+                <div className="plant-card-name">{plant.common_name}</div>
+                {plant.scientific_name && (
+                    <div className="plant-card-scientific">{plant.scientific_name}</div>
+                )}
+                {plant.plant_type && (
+                    <div className="plant-card-badge">{plant.plant_type}</div>
+                )}
             </div>
         </button>
     );
 }
 
 function PlantModal({ plant, onClose }: { plant: Plant; onClose: () => void }) {
+    useEffect(() => {
+        const handleEsc = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') onClose();
+        };
+        document.body.style.overflow = 'hidden';
+        window.addEventListener('keydown', handleEsc);
+        return () => {
+            document.body.style.overflow = '';
+            window.removeEventListener('keydown', handleEsc);
+        };
+    }, [onClose]);
+
     return (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center">
-            <div className="w-full max-w-2xl rounded-2xl bg-white p-5 shadow-xl">
-                <div className="flex items-start justify-between gap-4">
+        <div className="modal-overlay" onClick={onClose}>
+            <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+                <div className="modal-header">
                     <div>
-                        <div className="text-xl font-semibold">{plant.common_name}</div>
-                        {plant.scientific_name ? (
-                            <div className="text-sm text-slate-600 italic">{plant.scientific_name}</div>
-                        ) : null}
-                        {plant.plant_type ? (
-                            <div className="mt-2 text-sm text-slate-600">Type: {plant.plant_type}</div>
-                        ) : null}
+                        <h2 className="modal-title">{plant.common_name}</h2>
+                        {plant.scientific_name && (
+                            <div className="modal-scientific">{plant.scientific_name}</div>
+                        )}
+                        {plant.plant_type && (
+                            <div className="modal-badge">{plant.plant_type}</div>
+                        )}
                     </div>
 
-                    <button onClick={onClose} className="rounded-xl border px-3 py-2 text-sm">
-                        Close
+                    <button onClick={onClose} className="modal-close" aria-label="Close">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M18 6L6 18M6 6l12 12" />
+                        </svg>
                     </button>
                 </div>
 
-                <div className="mt-5 rounded-2xl bg-slate-50 p-6">
-                    <div className="flex justify-center">
-                        <img
-                            src={plantImageUrl(plant.plant_id)}
-                            alt={plant.common_name}
-                            className="h-64 w-auto drop-shadow-[0_25px_35px_rgba(0,0,0,0.15)]"
-                            onError={(e) => {
-                                e.currentTarget.src = "/plants/placeholder.png";
-                            }}
-                        />
-                    </div>
+                <div className="modal-image-container">
+                    <img
+                        src={plantImageUrl(plant.plant_id)}
+                        alt={plant.common_name}
+                        className="modal-image"
+                        onError={(e) => {
+                            e.currentTarget.src = "/plants/placeholder.png";
+                        }}
+                    />
                 </div>
 
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-2xl border p-4">
-                        <div className="text-sm font-medium">Actions</div>
-                        <div className="mt-2 text-sm text-slate-600">
-                            TBC later
-                        </div>
-                    </div>
-                    <div className="rounded-2xl border p-4">
-                        <div className="text-sm font-medium">Plant ID</div>
-                        <div className="mt-2 text-sm text-slate-600">#{plant.plant_id}</div>
+                <div className="modal-actions">
+                    <button
+                        className="modal-action-btn modal-action-primary"
+                        onClick={() => window.location.href = `/diagnosis?plant=${plant.plant_id}`}
+                    >
+                        Check plant health
+                    </button>
+                    <div className="modal-info">
+                        <span className="modal-info-label">Plant ID</span>
+                        <span className="modal-info-value">#{plant.plant_id}</span>
                     </div>
                 </div>
             </div>
@@ -94,7 +104,6 @@ function PlantModal({ plant, onClose }: { plant: Plant; onClose: () => void }) {
 export default function PlantsBrowse() {
     const [q, setQ] = useState("");
     const [selected, setSelected] = useState<Plant | null>(null);
-
     const [plants, setPlants] = useState<Plant[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -104,56 +113,105 @@ export default function PlantsBrowse() {
         setError(null);
 
         const t = setTimeout(() => {
-            searchPlants(q, 50) // 50 for mvp
+            searchPlants(q, 50)
                 .then(setPlants)
                 .catch((err) => {
                     console.error(err);
-                    setError("Could not load plants from backend.");
+                    setError("Couldn't load plants right now. Please try again.");
                 })
                 .finally(() => setLoading(false));
-        }, 250); // debounce
+        }, 250);
 
         return () => clearTimeout(t);
     }, [q]);
 
     return (
-        <main className="min-h-screen px-6 py-10">
-            <div className="mx-auto max-w-6xl">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <main className="plants-page">
+            <div className="plants-decorations" aria-hidden="true">
+                <div className="plants-blob plants-blob-1"></div>
+                <div className="plants-blob plants-blob-2"></div>
+            </div>
+
+            <div className="plants-container">
+                <header className="plants-header">
                     <div>
-                        <h1 className="text-2xl font-semibold">Plants</h1>
-                        <p className="mt-1 text-sm text-slate-600">
-                            Browse your plant library. Images are loaded from{" "}
-                            <code>/public/plants/&lt;plant_id&gt;.png</code>.
+                        <div className="plants-badge">Plant Library</div>
+                        <h1>Your plants</h1>
+                        <p className="plants-subtitle">
+                            Browse your plant collection and check up on their health anytime.
                         </p>
                     </div>
 
-                    <div className="w-full sm:w-80">
-                        <label className="text-sm font-medium">Search</label>
-                        <input
-                            className="mt-2 w-full rounded-xl border px-3 py-2 text-sm outline-none focus:ring"
-                            placeholder="Tomato, herb, Solanum..."
-                            value={q}
-                            onChange={(e) => setQ(e.target.value)}
-                        />
+                    <div className="plants-search">
+                        <label className="search-label">Find a plant</label>
+                        <div className="search-input-container">
+                            <span className="search-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                    <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
+                                </svg>
+                            </span>
+                            <input
+                                className="search-input"
+                                placeholder="Search by name..."
+                                value={q}
+                                onChange={(e) => setQ(e.target.value)}
+                            />
+                            {q && (
+                                <button
+                                    className="search-clear"
+                                    onClick={() => setQ("")}
+                                    aria-label="Clear search"
+                                >
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                                        <path d="M18 6L6 18M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            )}
+                        </div>
                     </div>
-                </div>
+                </header>
 
-                {loading ? (
-                    <p className="mt-6 text-sm text-slate-600">Loading plants…</p>
-                ) : error ? (
-                    <p className="mt-6 text-sm text-red-600">{error}</p>
-                ) : null}
+                {loading && (
+                    <div className="plants-loading">
+                        <div className="loading-spinner"></div>
+                        <span>Finding your plants...</span>
+                    </div>
+                )}
 
-                <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {plants.map((p) => (
-                        <PlantCard key={p.plant_id} plant={p} onOpen={setSelected} />
-                    ))}
-                </div>
+                {error && (
+                    <div className="plants-error">
+                        <span>{error}</span>
+                    </div>
+                )}
 
-                {selected ? (
+                {!loading && !error && (
+                    <div className="plants-grid">
+                        {plants.map((p, index) => (
+                            <PlantCard
+                                key={p.plant_id}
+                                plant={p}
+                                onOpen={setSelected}
+                                index={index}
+                            />
+                        ))}
+                    </div>
+                )}
+
+                {!loading && !error && plants.length === 0 && (
+                    <div className="plants-empty">
+                        <div className="empty-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                        </div>
+                        <h3>No plants found</h3>
+                        <p>Try a different search term or browse all plants.</p>
+                    </div>
+                )}
+
+                {selected && (
                     <PlantModal plant={selected} onClose={() => setSelected(null)} />
-                ) : null}
+                )}
             </div>
         </main>
     );

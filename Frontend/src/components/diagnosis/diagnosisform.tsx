@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import type { DiagnosisState } from "../../types/diagnosis";
 import { searchPlants, type Plant } from "../../lib/plantsApi";
-import { getPoDTypes,getSymptomMeta, type SymptomMeta} from "../../lib/metaApi.ts";
-import { runDiagnosis} from "../../lib/diagnoseApi.ts";
+import { getPoDTypes, getSymptomMeta, type SymptomMeta } from "../../lib/metaApi.ts";
+import { runDiagnosis } from "../../lib/diagnoseApi.ts";
 import type { DiagnoseOut } from "../../lib/diagnoseApi.ts";
 
 type Props = {
     value: DiagnosisState;
     onChange: (next: DiagnosisState) => void;
-    onResult: (r:DiagnoseOut | null) => void;
+    onResult: (r: DiagnoseOut | null) => void;
 };
 
 export default function DiagnosisForm({ value, onChange, onResult }: Props) {
@@ -19,7 +19,7 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
     const [plants, setPlants] = useState<Plant[]>([]);
     const [loadingPlants, setLoadingPlants] = useState(true);
 
-    const [meta, setMeta] = useState<SymptomMeta>({ locations: [], appearances: [], colors: []});
+    const [meta, setMeta] = useState<SymptomMeta>({ locations: [], appearances: [], colors: [] });
     const [types, setTypes] = useState<string[]>([]);
     const [loadingMeta, setLoadingMeta] = useState(true);
 
@@ -52,15 +52,13 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
             .finally(() => setLoadingMeta(false));
     }, []);
 
-  async function submit(e: React.FormEvent) {
+    async function submit(e: React.FormEvent) {
         e.preventDefault();
-        console.log("run diagnosis payload:", value);
         setSubmitting(true);
         setSubmitError(null);
         onResult(null);
 
         try {
-            console.log("run diagnosis payload:", value);
             const r = await runDiagnosis({
                 plantId: value.plantId,
                 plant_label: value.plant_label,
@@ -73,120 +71,115 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
             onResult(r);
         } catch (err) {
             console.error(err);
-            setSubmitError("Diagnosis failed.");
+            setSubmitError("Something went wrong. Please try again.");
         } finally {
-            setSubmitting(false);}
+            setSubmitting(false);
+        }
+    }
 
-
+    // When a plant is selected, update both plantId and plant_label
+    function handlePlantChange(e: React.ChangeEvent<HTMLSelectElement>) {
+        const selectedId = e.target.value ? Number(e.target.value) : null;
+        const selectedPlant = plants.find(p => p.plant_id === selectedId);
+        update("plantId", selectedId);
+        onChange({
+            ...value,
+            plantId: selectedId,
+            plant_label: selectedPlant?.common_name ?? ""
+        });
     }
 
     return (
-        <section className="rounded-2xl border p-5">
-            <h2 className="text-base font-semibold">Input</h2>
+        <section className="diagnosis-form-card">
+            <h2 className="section-title">Tell us what you see</h2>
 
-            <form onSubmit={submit} className="mt-5 space-y-4">
+            <form onSubmit={submit} className="space-y-5">
+                {/* Plant Selection */}
                 <div>
-                    <label className="text-sm font-medium">Plant</label>
+                    <label className="form-label">Which plant needs help?</label>
                     <select
-                        className="mt-2 w-full rounded-xl border bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:ring"
+                        className="bubbly-select"
                         value={value.plantId ?? ""}
-                        onChange={(e) => update("plantId", e.target.value ? Number(e.target.value) : null)}
+                        onChange={handlePlantChange}
                     >
                         <option value="">
-                            {loadingPlants ? "Loading plants..." : "Select a plant..."}
+                            {loadingPlants ? "Loading your plant list..." : "Choose your plant..."}
                         </option>
-
                         {plants.map((p) => (
                             <option key={p.plant_id} value={p.plant_id}>
                                 {p.common_name}
                             </option>
                         ))}
                     </select>
+                    <p className="form-hint">Don't see your plant? Start with a similar type.</p>
                 </div>
 
+                {/* Symptoms Description */}
                 <div>
-                    <label className="text-sm font-medium">Symptoms</label>
+                    <label className="form-label">Describe what you're noticing</label>
                     <textarea
-                        className="mt-2 w-full rounded-xl border bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:ring"
+                        className="bubbly-textarea"
                         rows={4}
-                        placeholder="e.g. brown spots on leaves, wilting..."
+                        placeholder="For example: The leaves have brown spots near the edges, and some are turning yellow..."
                         value={value.symptomsText}
                         onChange={(e) => update("symptomsText", e.target.value)}
                     />
+                    <p className="form-hint">The more detail you share, the better we can help!</p>
                 </div>
 
-                <div className="rounded-2xl border p-4">
-                    <div className="text-sm font-medium">Quick filters</div>
+                {/* Quick Filters - simplified, removed appearance */}
+                <div className="quick-filters">
+                    <div className="quick-filters-title">Quick filters (optional)</div>
+                    <p className="quick-filters-subtitle">These help narrow down the possibilities</p>
 
-                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                    <div className="quick-filters-grid">
                         <div>
-                            <label className="text-sm font-medium">Location</label>
+                            <label className="form-label">Where on the plant?</label>
                             <select
-                                className="mt-2 w-full rounded-xl border bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:ring"
+                                className="bubbly-select"
                                 value={value.location ?? ""}
                                 onChange={(e) => update("location", e.target.value || null)}
                             >
-                                <option value="">{loadingMeta ? "Loading..." : "Any"} </option>
-                                {meta.locations.map ((x) => (
-                                <option key = {x} value={x}>
-                                    {x}
-                                </option>
-                                    ))}
-                            </select>
-                        </div>
-
-                        <div>
-                            <label className="text-sm font-medium">Appearance</label>
-                            <select
-                                className="mt-2 w-full rounded-xl border bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:ring"
-                                value={value.appearance ?? ""}
-                                onChange={(e) => update("appearance", e.target.value || null)}
-                            >
-                                <option value="">{loadingMeta ? "Loading..." : "Any"} </option>
-                                {meta.appearances.map ((x) => (
-                                    <option key = {x} value={x}>
-                                        {x}
-                                    </option>
+                                <option value="">{loadingMeta ? "Loading..." : "Any location"}</option>
+                                {meta.locations.map((x) => (
+                                    <option key={x} value={x}>{x}</option>
                                 ))}
                             </select>
                         </div>
 
                         <div>
-                            <label className="text-sm font-medium">Color</label>
+                            <label className="form-label">What color changes?</label>
                             <select
-                                className="mt-2 w-full rounded-xl border bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:ring"
+                                className="bubbly-select"
                                 value={value.color ?? ""}
                                 onChange={(e) => update("color", e.target.value || null)}
                             >
-                                <option value="">{loadingMeta ? "Loading..." : "Any"} </option>
-                                {meta.colors.map ((x) => (
-                                    <option key = {x} value={x}>
-                                        {x}
-                                    </option>
+                                <option value="">{loadingMeta ? "Loading..." : "Any color"}</option>
+                                {meta.colors.map((x) => (
+                                    <option key={x} value={x}>{x}</option>
                                 ))}
                             </select>
                         </div>
 
                         <div>
-                            <label className="text-sm font-medium">Issue type</label>
+                            <label className="form-label">Type of issue?</label>
                             <select
-                                className="mt-2 w-full rounded-xl border bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:ring"
+                                className="bubbly-select"
                                 value={value.issueType ?? ""}
                                 onChange={(e) => update("issueType", e.target.value || null)}
                             >
-                                <option value="">{loadingMeta ? "Loading..." : "Any"} </option>
+                                <option value="">{loadingMeta ? "Loading..." : "Any type"}</option>
                                 {types.map((x) => (
-                                    <option key = {x} value={x}>
-                                        {x}
-                                    </option>
-                                ))}                            </select>
+                                    <option key={x} value={x}>{x}</option>
+                                ))}
+                            </select>
                         </div>
                     </div>
 
                     <div className="mt-3">
                         <button
                             type="button"
-                            className="rounded-xl border bg-white px-3 py-2 text-sm"
+                            className="btn-clear"
                             onClick={() => {
                                 update("location", null);
                                 update("appearance", null);
@@ -199,17 +192,17 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
                     </div>
                 </div>
 
+                {/* Submit Button */}
                 <button
                     type="submit"
                     disabled={submitting}
-                    className={`rounded-xl px-4 py-2 text-sm font-semibold text-white transition
-        ${submitting ? "bg-slate-400 cursor-not-allowed" : "bg-black hover:bg-slate-900"}`}
+                    className="btn-diagnose"
                 >
-                    {submitting ? "Diagnosing…" : "Run diagnosis"}
+                    {submitting ? "Analyzing symptoms..." : "Find possible causes"}
                 </button>
 
                 {submitError && (
-                    <p className="text-sm text-red-600">{submitError}</p>
+                    <div className="error-message">{submitError}</div>
                 )}
             </form>
         </section>
