@@ -16,12 +16,14 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
 
     limit = payload.limit or 5
 
-    # weights OK for now(?)
-    W_TEXT = 0.60
-    W_LOC = 0.12
     W_APP = 0.12
-    W_COLOR = 0.10
+    # Optimized weights
+    W_TEXT = 0.55
+    W_LOC = 0.15
+    W_APP = 0.10
+    W_COLOR = 0.14
     W_TYPE = 0.06
+    W_COMBO_BONUS = 0.05  # Bonus when location + color both match
 
     patterns = [f"%{t}%" for t in q_tokens]
     if not patterns:
@@ -186,6 +188,10 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
             + W_COLOR * s_color
             + W_TYPE * s_type
         )
+
+        # Combo bonus: reward matching multiple attributes together
+        if s_loc > 0 and s_color > 0:
+            score += W_COMBO_BONUS * min(s_loc, s_color)
 
         # override linked symptom description = input
         if exact_hits > 0:

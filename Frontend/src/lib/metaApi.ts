@@ -30,3 +30,19 @@ export async function getPoDFilterMeta(): Promise<PoDFilterMeta> {
     if (!res.ok) throw new Error(res.statusText);
     return (await res.json()) as PoDFilterMeta;
 }
+
+export async function getCascadingFilterMeta(
+    plantId?: number | null,
+    location?: string | null,
+    color?: string | null
+): Promise<PoDFilterMeta> {
+    const params = new URLSearchParams();
+    if (plantId) params.append("plant_id", plantId.toString());
+    if (location) params.append("location", location);
+    if (color) params.append("color", color);
+    const query = params.toString();
+    const url = `${API_BASE}/pestordisease/filter-meta/cascading${query ? `?${query}` : ""}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(res.statusText);
+    return (await res.json()) as PoDFilterMeta;
+}

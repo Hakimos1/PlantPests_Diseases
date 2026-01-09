@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { DiagnosisState } from "../../types/diagnosis";
 import { searchPlants, type Plant } from "../../lib/plantsApi";
-import { getPoDFilterMeta, type PoDFilterMeta } from "../../lib/metaApi.ts";
+import { getPoDFilterMeta, getCascadingFilterMeta, type PoDFilterMeta } from "../../lib/metaApi.ts";
 import { runDiagnosis } from "../../lib/diagnoseApi.ts";
 import type { DiagnoseOut } from "../../lib/diagnoseApi.ts";
 
@@ -46,6 +46,22 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
             })
             .finally(() => setLoadingMeta(false));
     }, []);
+
+    // Cascading: refetch filter options when plant or location changes
+    useEffect(() => {
+        if (value.plantId || value.location) {
+            getCascadingFilterMeta(value.plantId, value.location, null)
+                .then((meta) => {
+                    setFilterMeta((prev) => ({
+                        ...prev,
+                        types: meta.types.length > 0 ? meta.types : prev.types,
+                        locations: meta.locations.length > 0 ? meta.locations : prev.locations,
+                        colors: meta.colors.length > 0 ? meta.colors : prev.colors,
+                    }));
+                })
+                .catch((err) => console.error("Failed to load cascading meta:", err));
+        }
+    }, [value.plantId, value.location]);
 
     async function submit(e: React.FormEvent) {
         e.preventDefault();
