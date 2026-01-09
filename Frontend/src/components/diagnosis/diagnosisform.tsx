@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { DiagnosisState } from "../../types/diagnosis";
 import { searchPlants, type Plant } from "../../lib/plantsApi";
-import { getPoDTypes, getSymptomMeta, type SymptomMeta } from "../../lib/metaApi.ts";
+import { getPoDFilterMeta, type PoDFilterMeta } from "../../lib/metaApi.ts";
 import { runDiagnosis } from "../../lib/diagnoseApi.ts";
 import type { DiagnoseOut } from "../../lib/diagnoseApi.ts";
 
@@ -19,8 +19,7 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
     const [plants, setPlants] = useState<Plant[]>([]);
     const [loadingPlants, setLoadingPlants] = useState(true);
 
-    const [meta, setMeta] = useState<SymptomMeta>({ locations: [], appearances: [], colors: [] });
-    const [types, setTypes] = useState<string[]>([]);
+    const [filterMeta, setFilterMeta] = useState<PoDFilterMeta>({ types: [], locations: [], colors: [] });
     const [loadingMeta, setLoadingMeta] = useState(true);
 
     const [submitting, setSubmitting] = useState(false);
@@ -39,15 +38,11 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
 
     useEffect(() => {
         setLoadingMeta(true);
-        Promise.all([getSymptomMeta(), getPoDTypes()])
-            .then(([m, t]) => {
-                setMeta(m);
-                setTypes(t);
-            })
+        getPoDFilterMeta()
+            .then(setFilterMeta)
             .catch((err) => {
-                console.error("Failed to load meta:", err);
-                setMeta({ locations: [], appearances: [], colors: [] });
-                setTypes([]);
+                console.error("Failed to load filter meta:", err);
+                setFilterMeta({ types: [], locations: [], colors: [] });
             })
             .finally(() => setLoadingMeta(false));
     }, []);
@@ -141,7 +136,7 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
                                 onChange={(e) => update("location", e.target.value || null)}
                             >
                                 <option value="">{loadingMeta ? "Loading..." : "Any location"}</option>
-                                {meta.locations.map((x) => (
+                                {filterMeta.locations.map((x) => (
                                     <option key={x} value={x}>{x}</option>
                                 ))}
                             </select>
@@ -155,7 +150,7 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
                                 onChange={(e) => update("color", e.target.value || null)}
                             >
                                 <option value="">{loadingMeta ? "Loading..." : "Any color"}</option>
-                                {meta.colors.map((x) => (
+                                {filterMeta.colors.map((x) => (
                                     <option key={x} value={x}>{x}</option>
                                 ))}
                             </select>
@@ -169,7 +164,7 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
                                 onChange={(e) => update("issueType", e.target.value || null)}
                             >
                                 <option value="">{loadingMeta ? "Loading..." : "Any type"}</option>
-                                {types.map((x) => (
+                                {filterMeta.types.map((x) => (
                                     <option key={x} value={x}>{x}</option>
                                 ))}
                             </select>

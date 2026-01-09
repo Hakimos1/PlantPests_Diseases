@@ -36,6 +36,11 @@ class SymptomMetaOut(BaseModel):
 class PoDTypeOut(BaseModel):
     types: list[str]
 
+class PoDFilterMetaOut(BaseModel):
+    types: list[str]
+    locations: list[str]
+    colors: list[str]
+
 class DiagnoseIn(BaseModel):
     plantId: int | None = None
     symptomsText: str = ""
