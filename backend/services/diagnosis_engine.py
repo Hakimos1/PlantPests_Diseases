@@ -16,7 +16,6 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
 
     limit = payload.limit or 5
 
-    W_APP = 0.12
     # Optimized weights
     W_TEXT = 0.55
     W_LOC = 0.15
