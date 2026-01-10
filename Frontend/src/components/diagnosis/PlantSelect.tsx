@@ -15,6 +15,7 @@ function plantImgSrc(plantId: number | null): string {
 export default function PlantSelect({ plants, loading, selectedId, onSelect }: Props) {
     const [open, setOpen] = useState(false);
     const [search, setSearch] = useState("");
+    const [highlightedIndex, setHighlightedIndex] = useState(-1);
     const wrapperRef = useRef<HTMLDivElement>(null);
 
     const selectedPlant = plants.find((p) => p.plant_id === selectedId) ?? null;
@@ -26,6 +27,11 @@ export default function PlantSelect({ plants, loading, selectedId, onSelect }: P
         )
         : plants;
 
+    // Reset highlight when filter changes
+    useEffect(() => {
+        setHighlightedIndex(-1);
+    }, [search, open]);
+
     // Close on outside click
     useEffect(() => {
         function handleClickOutside(e: MouseEvent) {
@@ -36,6 +42,25 @@ export default function PlantSelect({ plants, loading, selectedId, onSelect }: P
         document.addEventListener("mousedown", handleClickOutside);
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
+
+    // Keyboard navigation
+    function handleKeyDown(e: React.KeyboardEvent) {
+        if (!open) return;
+
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            setHighlightedIndex((prev) => Math.min(prev + 1, filtered.length - 1));
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            setHighlightedIndex((prev) => Math.max(prev - 1, 0));
+        } else if (e.key === "Enter" && highlightedIndex >= 0) {
+            e.preventDefault();
+            handleSelect(filtered[highlightedIndex]);
+        } else if (e.key === "Escape") {
+            e.preventDefault();
+            setOpen(false);
+        }
+    }
 
     function handleSelect(plant: Plant) {
         onSelect(plant);
@@ -95,6 +120,7 @@ export default function PlantSelect({ plants, loading, selectedId, onSelect }: P
                             placeholder="Search plants..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
+                            onKeyDown={handleKeyDown}
                             autoFocus
                         />
 
@@ -113,10 +139,10 @@ export default function PlantSelect({ plants, loading, selectedId, onSelect }: P
                                 No plants found
                             </div>
                         ) : (
-                            filtered.map((plant) => (
+                            filtered.map((plant, index) => (
                                 <div
                                     key={plant.plant_id}
-                                    className={`plant-select-option ${plant.plant_id === selectedId ? "selected" : ""}`}
+                                    className={`plant-select-option ${plant.plant_id === selectedId ? "selected" : ""} ${index === highlightedIndex ? "highlighted" : ""}`}
                                     onClick={() => handleSelect(plant)}
                                     role="option"
                                     aria-selected={plant.plant_id === selectedId}

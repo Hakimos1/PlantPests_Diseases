@@ -127,6 +127,7 @@
     display: grid;
     gap: 1.75rem;
     grid-template-columns: 1fr;
+    align-items: start;
 }
 
 @media (min-width: 1024px) {
@@ -268,8 +269,34 @@ section.diagnosis-preview-card {
     box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.12), 0 2px 8px rgba(34, 197, 94, 0.08), inset 0 2px 4px rgba(0, 0, 0, 0.02);
 }
 
+/* form action buttons container */
+.form-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+/* reset button */
+.btn-reset {
+    padding: 1.1rem 1.5rem;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-secondary);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition-fast), transform var(--transition-bounce);
+}
+
+.btn-reset:hover {
+    background: rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+
 /* submit button */
 .btn-diagnose {
+    flex: 1;
     width: 100%;
     padding: 1.1rem 1.75rem;
     background: linear-gradient(135deg, #22c55e 0%, #16a34a 50%, #15803d 100%);
@@ -871,6 +898,12 @@ section.diagnosis-preview-card {
     background: rgba(34, 197, 94, 0.15);
 }
 
+.plant-select-option.highlighted {
+    background: rgba(34, 197, 94, 0.1);
+    outline: 2px solid rgba(34, 197, 94, 0.4);
+    outline-offset: -2px;
+}
+
 .plant-select-option-icon {
     width: 36px;
     height: 36px;
@@ -1400,6 +1433,27 @@ section.diagnosis-preview-card {
 .disease-modal-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(34, 197, 94, 0.3);
+}
+
+.disease-modal-btn.secondary {
+    background: white;
+    color: var(--color-text-secondary);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.disease-modal-btn.secondary:hover {
+    background: rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.disease-modal-footer {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
 }
 
 /* View Details button on result cards */

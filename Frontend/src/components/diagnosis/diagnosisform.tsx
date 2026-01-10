@@ -190,21 +190,41 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
                     </div>
                 </div>
 
-                {/* Submit Button */}
-                <button
-                    type="submit"
-                    disabled={submitting}
-                    className="btn-diagnose"
-                >
-                    {submitting ? (
-                        <>
-                            <span className="spinner"></span>
-                            Analyzing symptoms...
-                        </>
-                    ) : (
-                        "Find possible causes"
-                    )}
-                </button>
+                {/* Action Buttons */}
+                <div className="form-actions">
+                    <button
+                        type="button"
+                        className="btn-reset"
+                        onClick={() => {
+                            onChange({
+                                plantId: null,
+                                plant_label: "",
+                                symptomsText: "",
+                                location: null,
+                                appearance: null,
+                                color: null,
+                                issueType: null,
+                            });
+                            onResult(null);
+                        }}
+                    >
+                        Reset
+                    </button>
+                    <button
+                        type="submit"
+                        disabled={submitting}
+                        className="btn-diagnose"
+                    >
+                        {submitting ? (
+                            <>
+                                <span className="spinner"></span>
+                                Analyzing...
+                            </>
+                        ) : (
+                            "Find possible causes"
+                        )}
+                    </button>
+                </div>
 
                 {submitError && (
                     <div className="error-message">{submitError}</div>
