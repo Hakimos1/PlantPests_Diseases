@@ -50,6 +50,19 @@ class DiagnoseIn(BaseModel):
     issueType: str | None = None
     limit: int = 5
 
+class ScoreBreakdown(BaseModel):
+    text_match: float = 0.0
+    location_match: float = 0.0
+    color_match: float = 0.0
+    appearance_match: float = 0.0
+    type_match: float = 0.0
+    combo_bonus: float = 0.0
+    # User inputs for highlighting
+    user_text: str | None = None
+    user_location: str | None = None
+    user_color: str | None = None
+    user_type: str | None = None
+
 class DiagnoseMatchOut(BaseModel):
     pest_disease_id: int
     name: str
@@ -58,8 +71,10 @@ class DiagnoseMatchOut(BaseModel):
     description: str | None = None
     image_url: str | None = None
     likelyhood: float  # 0..1
-    why_symptom : list [str] = Field(default_factory=list)
+    why_symptom: list[str] = Field(default_factory=list)
+    all_symptoms: list[str] = Field(default_factory=list)
     measures: List[MeasureOut] = []
+    score_breakdown: Optional["ScoreBreakdown"] = None
 
 class MeasureOut(BaseModel):
     measure_id: int

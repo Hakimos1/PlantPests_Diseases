@@ -1,5 +1,7 @@
+import { useState } from "react";
 import type { DiagnosisState } from "../../types/diagnosis";
-import type { DiagnoseOut } from "../../lib/diagnoseApi";
+import type { DiagnoseOut, DiagnoseMatch } from "../../lib/diagnoseApi";
+import DiseaseDetailModal from "./DiseaseDetailModal";
 
 type Props = {
     value: DiagnosisState;
@@ -51,6 +53,7 @@ function MeasureChips({ titles }: { titles: { measure_id: number; title: string 
 
 export default function DiagnosisPreview({ value, result }: Props) {
     const selectedPlant = Boolean(value.plantId);
+    const [selectedDisease, setSelectedDisease] = useState<DiagnoseMatch | null>(null);
 
     return (
         <section className="diagnosis-preview-card">
@@ -163,6 +166,18 @@ export default function DiagnosisPreview({ value, result }: Props) {
                             {result.matches[0].description && (
                                 <p className="result-description">{result.matches[0].description}</p>
                             )}
+
+                            <button
+                                type="button"
+                                className="btn-view-details"
+                                onClick={() => setSelectedDisease(result.matches[0])}
+                            >
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M12 16v-4M12 8h.01" />
+                                </svg>
+                                View Details
+                            </button>
                         </div>
 
                         {/* Other Matches */}
@@ -206,11 +221,30 @@ export default function DiagnosisPreview({ value, result }: Props) {
                                         }))}
                                     />
                                 )}
+
+                                <button
+                                    type="button"
+                                    className="btn-view-details"
+                                    onClick={() => setSelectedDisease(m)}
+                                >
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <path d="M12 16v-4M12 8h.01" />
+                                    </svg>
+                                    View Details
+                                </button>
                             </div>
                         ))}
                     </div>
                 )}
             </div>
+
+            {selectedDisease && (
+                <DiseaseDetailModal
+                    match={selectedDisease}
+                    onClose={() => setSelectedDisease(null)}
+                />
+            )}
         </section>
     );
 }

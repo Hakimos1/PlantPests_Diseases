@@ -10,6 +10,19 @@ export type DiagnoseIn = {
     issueType: string | null;
 };
 
+export type ScoreBreakdown = {
+    text_match: number;
+    location_match: number;
+    color_match: number;
+    appearance_match: number;
+    type_match: number;
+    combo_bonus: number;
+    user_text?: string | null;
+    user_location?: string | null;
+    user_color?: string | null;
+    user_type?: string | null;
+};
+
 export type DiagnoseMatch = {
     pest_disease_id: number;
     name: string;
@@ -19,7 +32,9 @@ export type DiagnoseMatch = {
     image_url?: string | null;
     likelyhood: number;
     why_symptom?: string[];
+    all_symptoms?: string[];
     measures?: Measure[];
+    score_breakdown?: ScoreBreakdown;
 };
 
 export type Measure = {

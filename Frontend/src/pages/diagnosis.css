@@ -1029,3 +1029,518 @@ section.diagnosis-preview-card {
         text-align: center;
     }
 }
+
+/* Disease Detail Modal */
+.disease-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(12px);
+    z-index: 99999;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 1rem;
+    animation: fadeIn 0.2s ease-out;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.disease-modal {
+    background: white;
+    border-radius: var(--radius-bubble);
+    max-width: 900px;
+    width: 100%;
+    min-height: min-content;
+    max-height: none;
+    overflow: visible;
+    position: relative;
+    margin: 0 auto;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+    animation: modalSlideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.disease-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-secondary);
+    transition: background var(--transition-fast), color var(--transition-fast);
+    z-index: 1;
+}
+
+.disease-modal-close:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: var(--color-text-primary);
+}
+
+.disease-modal-header {
+    display: flex;
+    gap: 1.5rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(240, 253, 244, 0.95), rgba(220, 252, 231, 0.8));
+    border-bottom: 1px solid rgba(34, 197, 94, 0.15);
+}
+
+.disease-modal-image {
+    width: 180px;
+    height: 180px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: white;
+    flex-shrink: 0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.disease-modal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.disease-modal-title-section {
+    flex: 1;
+    min-width: 0;
+    padding-right: 2rem;
+}
+
+.disease-type-badge {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.disease-type-badge.disease {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    color: #92400e;
+}
+
+.disease-type-badge.pest {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #991b1b;
+}
+
+.disease-modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0 0 0.25rem;
+    line-height: 1.2;
+}
+
+.disease-modal-scientific {
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+    margin: 0 0 0.75rem;
+}
+
+.disease-modal-description {
+    font-size: 0.875rem;
+    color: var(--color-text-primary);
+    line-height: 1.6;
+    margin: 0;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(34, 197, 94, 0.15);
+}
+
+.disease-modal-confidence {
+    padding: 1rem 1.5rem;
+    background: rgba(34, 197, 94, 0.05);
+    border-bottom: 1px solid rgba(34, 197, 94, 0.1);
+}
+
+.disease-modal-confidence-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-text-secondary);
+}
+
+.disease-modal-confidence-value {
+    font-weight: 700;
+    color: var(--color-leaf-dark);
+}
+
+.disease-modal-confidence-bar {
+    height: 10px;
+    background: rgba(34, 197, 94, 0.15);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+}
+
+.disease-modal-confidence-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4ade80, #22c55e, #16a34a);
+    border-radius: var(--radius-pill);
+    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.disease-modal-body {
+    padding: 1.5rem;
+}
+
+.disease-modal-body h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0 0 1rem;
+}
+
+.disease-modal-body h4 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    margin: 1.5rem 0 0.75rem;
+}
+
+.disease-modal-explanation {
+    font-size: 0.9375rem;
+    color: var(--color-text-primary);
+    line-height: 1.7;
+    margin: 0;
+}
+
+.disease-modal-about {
+    margin-top: 1.25rem;
+    padding: 1rem;
+    background: rgba(34, 197, 94, 0.05);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--color-leaf);
+}
+
+.disease-modal-about h4 {
+    margin: 0 0 0.5rem;
+}
+
+.disease-modal-about p {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+.symptoms-intro {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin: 0 0 0.75rem;
+    line-height: 1.5;
+}
+
+.disease-modal-symptoms ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.disease-modal-symptoms li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 0.625rem 0;
+    border-bottom: 1px solid rgba(34, 197, 94, 0.1);
+    font-size: 0.9375rem;
+    color: var(--color-text-primary);
+}
+
+.disease-modal-symptoms li:last-child {
+    border-bottom: none;
+}
+
+.disease-modal-symptoms li svg {
+    color: var(--color-leaf);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* Keyword highlighting in matched symptoms */
+.keyword-highlight {
+    background: linear-gradient(135deg, #fef08a, #fde047);
+    color: #854d0e;
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+    font-weight: 600;
+}
+
+/* Matched symptoms section */
+.disease-modal-symptoms.matched {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.08), rgba(22, 163, 74, 0.05));
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.disease-modal-symptoms.matched h4 {
+    color: var(--color-leaf-dark);
+    margin: 0 0 0.5rem;
+}
+
+/* All symptoms section */
+.disease-modal-all-symptoms {
+    margin-top: 1.5rem;
+}
+
+.disease-modal-all-symptoms h4 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    margin: 0 0 0.5rem;
+}
+
+.disease-modal-all-symptoms ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.disease-modal-all-symptoms li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 0.5rem 0;
+    font-size: 0.875rem;
+    color: var(--color-text-primary);
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+}
+
+.disease-modal-all-symptoms li:last-child {
+    border-bottom: none;
+}
+
+.disease-modal-all-symptoms li svg {
+    color: var(--color-text-secondary);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.disease-modal-treatment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.disease-modal-treatment {
+    padding: 1rem;
+    background: linear-gradient(135deg, rgba(243, 232, 255, 0.5), rgba(233, 213, 255, 0.3));
+    border: 1px solid rgba(168, 85, 247, 0.15);
+    border-radius: var(--radius-md);
+}
+
+.treatment-category {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    background: rgba(168, 85, 247, 0.15);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-purple-dark);
+    margin-bottom: 0.375rem;
+}
+
+.treatment-title {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.treatment-details {
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+    margin: 0.375rem 0 0;
+    line-height: 1.5;
+}
+
+.disease-modal-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: flex-end;
+}
+
+.disease-modal-btn {
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    border: none;
+    border-radius: var(--radius-md);
+    color: white;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform var(--transition-bounce), box-shadow var(--transition-smooth);
+}
+
+.disease-modal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(34, 197, 94, 0.3);
+}
+
+/* View Details button on result cards */
+.btn-view-details {
+    margin-top: 1rem;
+    padding: 0.625rem 1rem;
+    background: transparent;
+    border: 2px solid rgba(34, 197, 94, 0.3);
+    border-radius: var(--radius-md);
+    color: var(--color-leaf-dark);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-bounce);
+}
+
+.btn-view-details:hover {
+    background: rgba(34, 197, 94, 0.08);
+    border-color: rgba(34, 197, 94, 0.5);
+    transform: translateY(-2px);
+}
+
+.btn-view-details svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Mobile modal adjustments */
+@media (max-width: 768px) {
+    .disease-modal {
+        max-height: 85vh;
+        margin: auto 0.5rem;
+    }
+
+    .disease-modal-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding-right: 1.5rem;
+    }
+
+    .disease-modal-title-section {
+        padding-right: 0;
+    }
+
+    .disease-modal-title {
+        font-size: 1.25rem;
+    }
+}
+
+/* Score Breakdown Visual */
+.score-breakdown {
+    margin-top: 1rem;
+    padding: 1.25rem;
+    background: linear-gradient(135deg, rgba(243, 244, 246, 0.8), rgba(249, 250, 251, 0.9));
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.score-breakdown-intro {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 1rem;
+}
+
+.score-factors {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+}
+
+.score-factor {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: white;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.score-factor.combo {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(245, 158, 11, 0.1));
+    border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.score-factor-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.score-factor-text {
+    flex: 1;
+    font-size: 0.875rem;
+    color: var(--color-text-primary);
+}
+
+.score-factor-text strong {
+    font-weight: 600;
+}
+
+.score-factor-text .highlight {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(16, 185, 129, 0.15));
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    color: var(--color-leaf-dark);
+}
+
+.score-factor-value {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-leaf-dark);
+    padding: 0.25rem 0.5rem;
+    background: rgba(34, 197, 94, 0.1);
+    border-radius: var(--radius-sm);
+    min-width: 45px;
+    text-align: center;
+}
+
+.score-factor.combo .score-factor-value {
+    background: rgba(245, 158, 11, 0.15);
+    color: #b45309;
+}
+
+.score-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid rgba(34, 197, 94, 0.2);
+    font-weight: 600;
+}
+
+.score-total-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-leaf-dark);
+}

@@ -1,6 +1,6 @@
 import re
 from psycopg import AsyncConnection
-from backend.models.schemas import DiagnoseIn, DiagnoseOut, DiagnoseMatchOut, MeasureOut
+from backend.models.schemas import DiagnoseIn, DiagnoseOut, DiagnoseMatchOut, MeasureOut, ScoreBreakdown
 
 TOKEN_RE = re.compile(r"[a-z0-9]+")
 
@@ -101,7 +101,7 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
         GROUP BY p.pest_disease_id
     ),
 
-    -- explanation snippets (top 3 symptom descriptions)
+    -- explanation snippets (matched symptom descriptions)
     pod_why AS (
         SELECT
             p.pest_disease_id,
@@ -122,10 +122,28 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
                       CASE WHEN (%(q)s <> '' AND LOWER(TRIM(s2.description)) = LOWER(TRIM(%(q)s))) THEN 0 ELSE 1 END,
                       CASE WHEN (%(q)s <> '' AND LOWER(s2.description) ILIKE ANY(%(patterns)s::text[])) THEN 0 ELSE 1 END,
                       LENGTH(COALESCE(s2.description,'')) DESC
-                    LIMIT 3
+                    LIMIT 5
                 ),
                 ARRAY[]::text[]
             ) AS why_symptoms
+        FROM pod_candidates p
+    ),
+
+    -- ALL symptoms linked to this disease (for description)
+    pod_all_symptoms AS (
+        SELECT
+            p.pest_disease_id,
+            COALESCE(
+                ARRAY(
+                    SELECT DISTINCT s2.description
+                    FROM podsymptomjunction psj2
+                    JOIN symptom s2 ON s2.symptom_id = psj2.symptom_id
+                    WHERE psj2.pest_disease_id = p.pest_disease_id
+                    ORDER BY s2.description
+                    LIMIT 10
+                ),
+                ARRAY[]::text[]
+            ) AS all_symptoms
         FROM pod_candidates p
     )
 
@@ -137,10 +155,12 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
         COALESCE(ps.loc_hits, 0),
         COALESCE(ps.app_hits, 0),
         COALESCE(ps.color_hits, 0),
-        COALESCE(pw.why_symptoms, ARRAY[]::text[])
+        COALESCE(pw.why_symptoms, ARRAY[]::text[]),
+        COALESCE(pas.all_symptoms, ARRAY[]::text[])
     FROM pod_candidates p
     LEFT JOIN pod_symptoms ps ON ps.pest_disease_id = p.pest_disease_id
     LEFT JOIN pod_why pw ON pw.pest_disease_id = p.pest_disease_id
+    LEFT JOIN pod_all_symptoms pas ON pas.pest_disease_id = p.pest_disease_id
     ;
     """
 
@@ -165,6 +185,7 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
             app_hits,
             color_hits,
             why_symptoms,
+            all_symptoms,
         ) = r
 
         if not q_tokens:
@@ -192,13 +213,18 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
         if s_loc > 0 and s_color > 0:
             score += W_COMBO_BONUS * min(s_loc, s_color)
 
-        # override linked symptom description = input
+        # Exact match override
         if exact_hits > 0:
             score = 1.0
 
-        # baseline so UI shows something if nothing provided
+        # No input = 0% confidence
         if not q_tokens and not (payload.location or payload.appearance or payload.color or payload.issueType or payload.plantId):
-            score = 0.20
+            score = 0.0
+
+        # Calculate combo bonus separately for display
+        combo = 0.0
+        if s_loc > 0 and s_color > 0:
+            combo = W_COMBO_BONUS * min(s_loc, s_color)
 
         scored.append(
             DiagnoseMatchOut(
@@ -210,7 +236,20 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
                 image_url=image_url,
                 likelyhood=min(1.0, max(0.0, score)),
                 why_symptoms=list(why_symptoms or []),
-                measures=[],  #tb filled for top results
+                all_symptoms=list(all_symptoms or []),
+                measures=[],
+                score_breakdown=ScoreBreakdown(
+                    text_match=round(s_text * W_TEXT, 3),
+                    location_match=round(s_loc * W_LOC, 3),
+                    color_match=round(s_color * W_COLOR, 3),
+                    appearance_match=round(s_app * W_APP, 3),
+                    type_match=round(s_type * W_TYPE, 3),
+                    combo_bonus=round(combo, 3),
+                    user_text=payload.symptomsText.strip() if payload.symptomsText else None,
+                    user_location=payload.location,
+                    user_color=payload.color,
+                    user_type=payload.issueType,
+                ),
             )
         )
 
