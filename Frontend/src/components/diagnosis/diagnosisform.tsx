@@ -4,6 +4,7 @@ import { searchPlants, type Plant } from "../../lib/plantsApi";
 import { getPoDFilterMeta, getCascadingFilterMeta, type PoDFilterMeta } from "../../lib/metaApi.ts";
 import { runDiagnosis } from "../../lib/diagnoseApi.ts";
 import type { DiagnoseOut } from "../../lib/diagnoseApi.ts";
+import PlantSelect from "./PlantSelect";
 
 type Props = {
     value: DiagnosisState;
@@ -88,18 +89,6 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
         }
     }
 
-    // When a plant is selected, update both plantId and plant_label
-    function handlePlantChange(e: React.ChangeEvent<HTMLSelectElement>) {
-        const selectedId = e.target.value ? Number(e.target.value) : null;
-        const selectedPlant = plants.find(p => p.plant_id === selectedId);
-        update("plantId", selectedId);
-        onChange({
-            ...value,
-            plantId: selectedId,
-            plant_label: selectedPlant?.common_name ?? ""
-        });
-    }
-
     return (
         <section className="diagnosis-form-card">
             <h2 className="section-title">Tell us what you see</h2>
@@ -108,20 +97,18 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
                 {/* Plant Selection */}
                 <div>
                     <label className="form-label">Which plant needs help?</label>
-                    <select
-                        className="bubbly-select"
-                        value={value.plantId ?? ""}
-                        onChange={handlePlantChange}
-                    >
-                        <option value="">
-                            {loadingPlants ? "Loading your plant list..." : "Choose your plant..."}
-                        </option>
-                        {plants.map((p) => (
-                            <option key={p.plant_id} value={p.plant_id}>
-                                {p.common_name}
-                            </option>
-                        ))}
-                    </select>
+                    <PlantSelect
+                        plants={plants}
+                        loading={loadingPlants}
+                        selectedId={value.plantId}
+                        onSelect={(plant) => {
+                            onChange({
+                                ...value,
+                                plantId: plant?.plant_id ?? null,
+                                plant_label: plant?.common_name ?? ""
+                            });
+                        }}
+                    />
                     <p className="form-hint">Don't see your plant? Start with a similar type.</p>
                 </div>
 
@@ -209,7 +196,14 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
                     disabled={submitting}
                     className="btn-diagnose"
                 >
-                    {submitting ? "Analyzing symptoms..." : "Find possible causes"}
+                    {submitting ? (
+                        <>
+                            <span className="spinner"></span>
+                            Analyzing symptoms...
+                        </>
+                    ) : (
+                        "Find possible causes"
+                    )}
                 </button>
 
                 {submitError && (

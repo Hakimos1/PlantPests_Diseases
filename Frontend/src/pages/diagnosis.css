@@ -753,3 +753,279 @@ section.diagnosis-preview-card {
         padding: 1.5rem;
     }
 }
+
+/* Loading Spinner */
+.spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 0.8s ease-in-out infinite;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.btn-diagnose .spinner {
+    width: 18px;
+    height: 18px;
+    border-width: 2.5px;
+}
+
+/* Plant Select with Icons */
+.plant-select-wrapper {
+    position: relative;
+}
+
+.plant-select-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 2.75rem 0.75rem 0.875rem;
+    border: 2px solid rgba(34, 197, 94, 0.2);
+    border-radius: var(--radius-md);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.97)) no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2315803d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-smooth);
+}
+
+.plant-select-trigger:hover {
+    border-color: rgba(34, 197, 94, 0.35);
+}
+
+.plant-select-trigger:focus {
+    outline: none;
+    border-color: var(--color-leaf);
+    box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.15), 0 2px 8px rgba(34, 197, 94, 0.1);
+}
+
+.plant-select-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, rgba(187, 247, 208, 0.7), rgba(167, 243, 208, 0.5));
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.plant-select-placeholder {
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+.plant-select-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 280px;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(16px);
+    border: 2px solid rgba(34, 197, 94, 0.25);
+    border-radius: var(--radius-md);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(34, 197, 94, 0.1);
+    z-index: 100;
+    animation: dropdownFade 0.2s ease-out;
+}
+
+@keyframes dropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.plant-select-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.plant-select-option:hover {
+    background: rgba(34, 197, 94, 0.08);
+}
+
+.plant-select-option.selected {
+    background: rgba(34, 197, 94, 0.15);
+}
+
+.plant-select-option-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, rgba(187, 247, 208, 0.7), rgba(167, 243, 208, 0.5));
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.plant-select-option-name {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.plant-select-search {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-bottom: 1px solid rgba(34, 197, 94, 0.15);
+    font-size: 0.9375rem;
+    background: transparent;
+    outline: none;
+}
+
+.plant-select-search::placeholder {
+    color: var(--color-text-muted);
+}
+
+/* Backdrop - hidden on desktop, visible on mobile */
+.plant-select-backdrop {
+    display: none;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+
+    /* Backdrop for focus */
+    .plant-select-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 99;
+        animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    /* Larger touch targets - minimum 44px */
+    .plant-select-trigger {
+        min-height: 52px;
+        padding: 0.875rem 2.75rem 0.875rem 1rem;
+    }
+
+    .plant-select-option {
+        min-height: 52px;
+        padding: 0.75rem 1rem;
+    }
+
+    .plant-select-option-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .plant-select-search {
+        min-height: 48px;
+        padding: 0.875rem 1rem;
+        font-size: 16px;
+        /* Prevents iOS zoom on focus */
+    }
+
+    /* Fullscreen-ish dropdown on mobile */
+    .plant-select-dropdown {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        max-height: 70vh;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        animation: slideUpMobile 0.25s ease-out;
+    }
+
+    @keyframes slideUpMobile {
+        from {
+            opacity: 0;
+            transform: translateY(100%);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Larger buttons */
+    .btn-diagnose {
+        min-height: 52px;
+        font-size: 1rem;
+    }
+
+    .btn-clear {
+        min-height: 44px;
+        padding: 0.75rem 1.25rem;
+    }
+
+    /* Better select dropdowns */
+    .bubbly-select {
+        min-height: 48px;
+        font-size: 16px;
+        /* Prevents iOS zoom */
+    }
+
+    /* Larger textarea */
+    .bubbly-textarea {
+        min-height: 120px;
+        font-size: 16px;
+        /* Prevents iOS zoom */
+    }
+
+    /* Filter chips - easier to tap */
+    .filter-chip {
+        padding: 0.625rem 1rem;
+        min-height: 40px;
+    }
+
+    .measure-chip {
+        padding: 0.625rem 1rem;
+        min-height: 40px;
+    }
+
+    /* Quick filters - full width on mobile */
+    .quick-filters-grid {
+        gap: 0.875rem;
+    }
+
+    /* Results cards - more padding */
+    .result-card,
+    .result-card-top {
+        padding: 1.25rem;
+    }
+
+    /* Plant hero - stack on very small screens */
+    .plant-hero {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
