@@ -4,25 +4,139 @@ from backend.models.schemas import DiagnoseIn, DiagnoseOut, DiagnoseMatchOut, Me
 
 TOKEN_RE = re.compile(r"[a-z0-9]+")
 
+# Synonym mapping for improved text matching
+SYNONYMS = {
+    "wilting": ["drooping", "limp", "sagging", "withering"],
+    "drooping": ["wilting", "limp", "sagging"],
+    "spots": ["patches", "marks", "lesions", "blotches"],
+    "yellow": ["yellowing", "chlorosis", "pale", "chlorotic"],
+    "brown": ["browning", "tan", "rusty", "necrotic"],
+    "black": ["blackening", "dark", "necrosis"],
+    "white": ["whitish", "powdery", "mold", "mildew"],
+    "leaves": ["leaf", "foliage"],
+    "curling": ["curled", "twisted", "distorted"],
+    "holes": ["perforations", "damage", "eaten"],
+    "sticky": ["honeydew", "sap"],
+    "insects": ["bugs", "pests", "aphids"],
+}
+
+# Stemming: normalize word forms to base form
+STEMS = {
+    "leaves": "leaf",
+    "stems": "stem",
+    "roots": "root",
+    "flowers": "flower",
+    "fruits": "fruit",
+    "browning": "brown",
+    "yellowing": "yellow",
+    "blackening": "black",
+    "wilting": "wilt",
+    "drooping": "droop",
+    "curling": "curl",
+    "spotted": "spot",
+    "spots": "spot",
+    "patches": "patch",
+    "rotting": "rot",
+    "dying": "die",
+    "infected": "infect",
+    "damaged": "damage",
+}
+
+# Vocabulary for fuzzy matching (Levenshtein)
+VOCABULARY = {
+    "brown", "yellow", "black", "white", "green", "red", "orange",
+    "leaves", "leaf", "stem", "stems", "root", "roots", "flower", "fruit",
+    "spots", "spot", "patches", "lesions", "holes", "damage",
+    "wilting", "drooping", "curling", "yellowing", "browning",
+    "mold", "mildew", "fungus", "rot", "blight", "rust",
+    "insects", "pests", "aphids", "bugs", "worms", "larvae",
+    "sticky", "powdery", "fuzzy", "slimy",
+}
+
+
+def _levenshtein(s1: str, s2: str) -> int:
+    """Calculate Levenshtein edit distance between two strings."""
+    if len(s1) < len(s2):
+        return _levenshtein(s2, s1)
+    if len(s2) == 0:
+        return len(s1)
+    
+    prev_row = range(len(s2) + 1)
+    for i, c1 in enumerate(s1):
+        curr_row = [i + 1]
+        for j, c2 in enumerate(s2):
+            insertions = prev_row[j + 1] + 1
+            deletions = curr_row[j] + 1
+            substitutions = prev_row[j] + (c1 != c2)
+            curr_row.append(min(insertions, deletions, substitutions))
+        prev_row = curr_row
+    return prev_row[-1]
+
 
 def _tokens(s: str) -> set[str]:
     t = set(TOKEN_RE.findall((s or "").lower()))
     return {x for x in t if len(x) >= 3}
 
 
+def _fix_typos(tokens: set[str]) -> set[str]:
+    """Fix typos using Levenshtein distance against vocabulary."""
+    corrected = set()
+    for token in tokens:
+        if token in VOCABULARY:
+            corrected.add(token)
+        else:
+            # Find closest match in vocabulary (max 2 edits)
+            best_match = None
+            best_dist = 3  # Threshold: max 2 edits
+            for word in VOCABULARY:
+                if abs(len(word) - len(token)) < 3:  # Quick length check
+                    dist = _levenshtein(token, word)
+                    if dist < best_dist:
+                        best_dist = dist
+                        best_match = word
+            corrected.add(best_match if best_match else token)
+    return corrected
+
+
+def _apply_stemming(tokens: set[str]) -> set[str]:
+    """Normalize words to their base forms."""
+    stemmed = set()
+    for t in tokens:
+        stemmed.add(STEMS.get(t, t))
+        stemmed.add(t)  # Keep original too
+    return stemmed
+
+
+def _expand_with_synonyms(tokens: set[str]) -> set[str]:
+    """Expand token set with synonyms for better matching."""
+    expanded = set(tokens)
+    for token in tokens:
+        if token in SYNONYMS:
+            expanded.update(SYNONYMS[token])
+    return expanded
+
+
 async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOut:
+    """
+    Keyword-based diagnosis engine with fuzzy matching.
+    Features: typo correction, stemming, synonym expansion.
+    Architecture supports future AI integration.
+    """
     q = (payload.symptomsText or "").strip().lower()
     q_tokens = _tokens(q)
+    q_tokens = _fix_typos(q_tokens)
+    q_tokens = _apply_stemming(q_tokens)
+    q_tokens = _expand_with_synonyms(q_tokens)
 
     limit = payload.limit or 5
 
-    # Optimized weights
+    # Scoring weights
     W_TEXT = 0.55
     W_LOC = 0.15
     W_APP = 0.10
     W_COLOR = 0.14
     W_TYPE = 0.06
-    W_COMBO_BONUS = 0.05  # Bonus when location + color both match
+    W_COMBO_BONUS = 0.05
 
     patterns = [f"%{t}%" for t in q_tokens]
     if not patterns:
@@ -292,3 +406,41 @@ async def run_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOu
         m.measures = measures_by_pod.get(m.pest_disease_id, [])
 
     return DiagnoseOut(matches=top)
+
+
+# =============================================================================
+# AI ENHANCEMENT PLACEHOLDER
+# =============================================================================
+# The architecture below demonstrates how AI can be integrated in the future.
+# The current keyword-based engine serves as a reliable baseline.
+
+async def _ai_enhanced_diagnose(payload: DiagnoseIn, conn: AsyncConnection) -> DiagnoseOut:
+    """
+    Placeholder for future AI-powered diagnosis.
+    
+    Potential implementations:
+    1. LLM API (OpenAI GPT, Anthropic Claude):
+       - Send symptom description to API
+       - Parse structured response for disease matches
+       - Combine with database lookup for treatment info
+    
+    2. Custom ML Model:
+       - Train classifier on symptom-disease pairs
+       - Use embeddings for semantic similarity
+       - Host via FastAPI endpoint or cloud function
+    
+    3. Hybrid Approach:
+       - Use AI for initial classification
+       - Validate against database entries
+       - Fall back to keyword matching if AI uncertain
+    
+    Integration would require:
+    - API keys stored in environment variables
+    - Rate limiting and caching
+    - Error handling for API failures
+    - Cost monitoring for API usage
+    """
+    raise NotImplementedError(
+        "AI-enhanced diagnosis not yet implemented. "
+        "Current system uses keyword-based matching with synonym expansion."
+    )
