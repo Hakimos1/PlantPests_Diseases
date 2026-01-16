@@ -33,7 +33,7 @@
 
 ---
 
-## Tester 2: Jake (College Student, 21)
+## Tester 2:  (College Student, 21)
 **Background:** Non-technical, uses apps daily
 **Browser:** Safari on MacBook
 
@@ -60,7 +60,7 @@
 
 ---
 
-## Tester 3: Patricia (Retired Teacher, 62)
+## Tester 3: (Retired Teacher, 62)
 **Background:** Basic computer skills, uses email and Facebook
 **Browser:** Firefox on MacBook
 
@@ -90,7 +90,7 @@
 
 ## Overall Ratings Summary
 
-| Area | Marcus | Jake | Patricia | **Average** |
+| Area | Tester1 | Tester2 | Tester3 | **Average** |
 |------|--------|------|----------|-------------|
 | Navigation | 5 | 5 | 4 | **4.7** |
 | Diagnosis Form | 5 | 4 | 4 | **4.3** |
@@ -104,8 +104,8 @@
 
 | ID | Severity | Description | Reporter |
 |----|----------|-------------|----------|
-| B1 | Low | Empty form submission shows 0% results instead of validation message | Jake |
-| B2 | Low | Left form box extends unnecessarily when submitting, leaving empty space | Marcus |
+| B1 | Low | Empty form submission shows 0% results instead of validation message | T2 |
+| B2 | Low | Left form box extends unnecessarily when submitting, leaving empty space | T1 |
 
 ---
 
