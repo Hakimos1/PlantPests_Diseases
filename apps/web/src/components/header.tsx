@@ -13,10 +13,18 @@ export default function Header() {
             <div className="header-inner">
                 <Link to="/" className="header-brand" aria-label="Go to homepage">
                     <span className="brand-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                            <path d="M12 8v6" />
-                            <path d="M9 12l3 3 3-3" />
+                        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+                            {/* a leaf with a bite taken out of it */}
+                            <mask id="leaf-bite">
+                                <rect width="24" height="24" fill="white" />
+                                <circle cx="7.4" cy="9.6" r="2.3" fill="black" />
+                            </mask>
+                            <path
+                                mask="url(#leaf-bite)"
+                                fill="currentColor"
+                                d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16Z"
+                            />
+                            <path d="M5 19 14 10" stroke="white" strokeWidth="1.6" strokeLinecap="round" />
                         </svg>
                     </span>
                     <span className="brand-text">PlantCare</span>
