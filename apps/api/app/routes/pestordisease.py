@@ -7,14 +7,27 @@ router = APIRouter(tags=["PestOrDisease"])
 
 
 @router.get("/pestordisease", response_model=list[PoDOut])
-async def get_pestOrDisease(conn: DbConn):
+async def get_pestOrDisease(
+    conn: DbConn,
+    plant_id: int | None = Query(None, description="only pests/diseases of this plant"),
+    type: str | None = Query(None, pattern="^(pest|disease)$"),
+):
+    params = {"plant_id": plant_id, "type": type}
     async with conn.cursor() as cur:
         await cur.execute(
             """
-            SELECT pest_disease_id,name,scientific_name,type,description,image_url
-            FROM pestordisease
-            ORDER by name
-            """
+            SELECT p.pest_disease_id, p.name, p.scientific_name, p.type, p.description,
+                   p.image_url, p.name_de, p.organism_group, p.eppo_code, p.eppo_url,
+                   p.source, phj.host_class
+            FROM pestordisease p
+            LEFT JOIN pesthostjunction phj
+                   ON phj.pest_disease_id = p.pest_disease_id
+                  AND phj.plant_id = %(plant_id)s
+            WHERE (%(plant_id)s::int IS NULL OR phj.plant_id IS NOT NULL)
+              AND (%(type)s::text IS NULL OR p.type = %(type)s)
+            ORDER BY (phj.host_class = 'Major host') DESC NULLS LAST, p.name
+            """,
+            params,
         )
         rows = await cur.fetchall()
 
@@ -26,6 +39,12 @@ async def get_pestOrDisease(conn: DbConn):
             type=row[3],
             description=row[4],
             image_url=row[5],
+            name_de=row[6],
+            organism_group=row[7],
+            eppo_code=row[8],
+            eppo_url=row[9],
+            source=row[10],
+            host_class=row[11],
         )
         for row in rows
     ]

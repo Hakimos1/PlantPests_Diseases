@@ -1,0 +1,53 @@
+common_name,scientific_name,eppo_code
+Maize,Zea mays,ZEAMX
+Rice,Oryza sativa,ORYSA
+Wheat,Triticum aestivum,TRZAX
+Barley,Hordeum vulgare,HORVX
+Oat,Avena sativa,AVESA
+Rye,Secale cereale,SECCE
+Sorghum,Sorghum bicolor,SORVU
+Quinoa,Chenopodium quinoa,CHEQU
+Potato,Solanum tuberosum,SOLTU
+Sweet potato,Ipomoea batatas,IPOBA
+Cassava,Manihot esculenta,MANES
+Carrot,Daucus carota subsp. sativus,DAUCS
+Onion,Allium cepa,ALLCE
+Garlic,Allium sativum,ALLSA
+Tomato,Solanum lycopersicum,LYPES
+Cucumber,Cucumis sativus,CUMSA
+Bell pepper,Capsicum annuum,CPSAN
+Eggplant,Solanum melongena,SOLME
+Pumpkin,Cucurbita pepo,CUUPE
+Zucchini,Cucurbita pepo subsp. pepo,CUUPE
+Lettuce,Lactuca sativa,LACSA
+Spinach,Spinacia oleracea,SPQOL
+Cabbage,Brassica oleracea var. capitata,BRSOL
+Broccoli,Brassica oleracea var. italica,BRSOK
+Cauliflower,Brassica oleracea var. botrytis,BRSOB
+Apple,Malus domestica,MABSD
+Pear,Pyrus communis,PYUCO
+Peach,Prunus persica,PRNPS
+Cherry,Prunus avium,PRNAV
+Plum,Prunus domestica,PRNDO
+Strawberry,Fragaria × ananassa,FRAAN
+Raspberry,Rubus idaeus,RUBID
+Blueberry,Vaccinium corymbosum,VACCO
+Grape,Vitis vinifera,VITVI
+Orange,Citrus × sinensis,CIDSI
+Lemon,Citrus × limon,CIDLI
+Banana,Musa acuminata,MUBAC
+Mango,Mangifera indica,MNGIN
+Pineapple,Ananas comosus,ANHCO
+Avocado,Persea americana,PEBAM
+Pomegranate,Punica granatum,PUNGR
+Soybean,Glycine max,GLXMA
+Pea,Pisum sativum,PIBSX
+Chickpea,Cicer arietinum,CIEAR
+Lentil,Lens culinaris,LENCU
+Peanut,Arachis hypogaea,ARHHY
+Sunflower,Helianthus annuus,HELAN
+Rapeseed,Brassica napus,BRSNN
+Olive,Olea europaea,OLVEU
+Coffee,Coffea arabica,COFAR
+Tea,Camellia sinensis,CAHSI
+Cocoa,Theobroma cacao,THOCA

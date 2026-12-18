@@ -1,0 +1,1239 @@
+eppo_code,name,name_de,scientific_name,type,organism_group
+ACAMTO,Spiny brown bug,,Clavigralla tomentosicollis,pest,insect
+ACEISH,Citrus bud mite,Citrusknospenmilbe,Aceria sheldoni,pest,mite
+ACHAFU,Giant African snail,Afrikanische Riesenschnecke,Lissachatina fulica,pest,mollusc
+ACLRMI,Lesser apple leaf folder,,Acleris minuta,pest,insect
+ACLRNI,Acleris nishidai,,Acleris nishidai,pest,insect
+ACLRNV,Apple leaf twister,,Acleris nivisellana,pest,insect
+ACLRSE,Acleris senescens,,Acleris senescens,pest,insect
+ACLSV0,Chlorotic leaf spot,Ringfleckenvirus,Trichovirus mali,disease,virus
+ACMV00,Cassava latent,Cassavamosaikvirus,Begomovirus manihotis,disease,virus
+ACNLCO,Green cone-headed planthopper,,Acanalonia conica,pest,insect
+ACRGCI,Acrogonia citrina,,Acrogonia citrina,pest,insect
+ACROAS,Leek moth,Lauchmotte,Acrolepiopsis assectella,pest,insect
+ADORSI,Chinese rose beetle,,Adoretus sinicus,pest,insect
+AECICT,Deforming rust,,Aecidium cantense,disease,fungus
+AELSSA,Sart longhorn beetle,,Trirachys sartus,pest,insect
+AFCVD0,Apple blister bark,,Apple fruit crinkle viroid,disease,viroid
+AGMYOR,Rice leaf miner,Reisminierfliege,Agromyza oryzae,pest,insect
+AGRBRH,Hairy root,,Rhizobium rhizogenes,disease,bacterium
+AGRBTU,Bacterial gall,Wurzelkropf,Agrobacterium tumefaciens,disease,bacterium
+AGRLMA,Apple buprestid,,Agrilus mali,pest,insect
+AGROSE,Common cutworm,Saateule,Agrotis segetum,pest,insect
+AHVD00,Pelamoviroid malleusmali,,Pelamoviroid malleusmali,disease,viroid
+AILV00,Nepovirus italiaense,,Nepovirus italiaense,disease,virus
+ALCIDE,Striped sweet potato weevil,,Alcidodes dentipes,pest,insect
+ALCIER,Sweet potato weevil,,Alcidodes erroneus,pest,insect
+ALECCA,Camellia spiny whitefly,,Aleurocanthus camelliae,pest,insect
+ALECCT,Aleurocanthus citriperdus,,Aleurocanthus citriperdus,pest,insect
+ALECSN,Citrus mealywing,,Aleurocanthus spiniferus,pest,insect
+ALECWO,Citrus blackfly,Schwarze Citrusmottenschildlaus,Aleurocanthus woglumi,pest,insect
+ALEDDI,Spiralling whitefly,,Aleurodicus dispersus,pest,insect
+ALEDDU,Giant whitefly,,Aleurodicus dugesii,pest,insect
+ALEUPR,Cabbage whitefly,Kohlmottenschildlaus,Aleyrodes proletella,pest,insect
+ALTECI,Black rot,Schwarzfäule,Alternaria citri,disease,fungus
+ALTEMA,Leaf spot,Blattfleckenkrankheit,Alternaria mali,disease,fungus
+ALTESO,Early blight,Blattfleckenkrankheit,Alternaria solani,disease,fungus
+ALTESP,Alternaria sp.,,Alternaria sp.,disease,fungus
+ALTHFL,Flocculent whitefly,,Aleurothrixus floccosus,pest,insect
+ALTRTR,Chilli whitefly,,Aleurothrixus trachoides,pest,insect
+AMAZMA,Chrysanthemum leaf miner,Amerikanischer Blattminierer,Nemorimyza maculosa,pest,insect
+AMBPCO,Coconut bug,,Amblypelta cocophaga,pest,insect
+AMBPLU,Banana spotting bug,,Amblypelta lutescens,pest,insect
+AMV000,Mosaic,Paprikabuntblättrigkeit,Alfamovirus AMV,disease,virus
+ANARLI,Peach twig borer,Pfirsichmotte,Anarsia lineatella,pest,insect
+ANGUTR,Bunted wheat,Gichtkörner des Weizens,Anguina tritici,pest,nematode
+ANHOLE,White coffee borer,Weißer Kaffeebohrer,Anthores leuconotus,pest,insect
+ANIDMA,Anisandrus maiche,,Anisandrus maiche,pest,insect
+ANMLOR,Oriental beetle,,Exomala orientalis,pest,insect
+ANOLCN,Black and white longhorn,Citrusbockkäfer,Anoplophora chinensis,pest,insect
+ANOLGL,Basicosta white-spotted longicorn beetle,Asiatischer Laubholzkäfer,Anoplophora glabripennis,pest,insect
+ANOLHO,Chinaberry yellow-banded longhorn beetle,,Anoplophora horsfieldii,pest,insect
+ANSTBA,Anastrepha bahiensis,,Anastrepha bahiensis,pest,insect
+ANSTFR,South American fruit fly,Südamerikanische Fruchtfliege,Anastrepha fraterculus,pest,insect
+ANSTGR,South American fruit fly,,Anastrepha grandis,pest,insect
+ANSTLU,Mexican fruit fly,Mexikanische Fruchtfliege,Anastrepha ludens,pest,insect
+ANSTOB,Antillean fruit fly,Westindische Fruchtfliege,Anastrepha obliqua,pest,insect
+ANSTSE,Sapodilla fruit fly,,Anastrepha serpentina,pest,insect
+ANSTST,Guava fruit fly,,Anastrepha striata,pest,insect
+ANSTSU,Greater Antillean fruit fly,,Anastrepha suspensa,pest,insect
+ANSTTU,Anastrepha turpiniae,,Anastrepha turpiniae,pest,insect
+ANTEIN,Antestia bug,Westafrikanische Kaffeewanze,Antestiopsis intricata,pest,insect
+ANTEOR,Antestia bug,Braune Kaffeewanze,Antestiopsis thunbergii,pest,insect
+ANTHBI,Japanese strawberry blossom weevil,,Anthonomus bisignifer,pest,insect
+ANTHEU,Pepper weevil,Pfefferkäfer,Anthonomus eugenii,pest,insect
+ANTHPO,Apple blossom weevil,Brenner,Anthonomus pomorum,pest,insect
+ANTHPU,Eggplant bud weevil,,Anthonomus pulicarius,pest,insect
+ANTHPY,Apple bud weevil,Birnenknospenstecher,Anthonomus piri,pest,insect
+ANTHSI,Strawberry clipper,,Anthonomus signatus,pest,insect
+ANTSOI,American grapevine leafminer,,Aspilanta oinophylla,pest,insect
+AONDCI,Yellow scale,,Aonidiella citrina,pest,insect
+AONDOR,Oriental scale,,Aonidiella orientalis,pest,insect
+AONMAL,Cassava scale,,Aonidomytilus albus,pest,insect
+APCF00,Chat fruit,,Apple chat fruit agent,disease,virus
+APCLSV,Trichovirus armeniacae,,Trichovirus armeniacae,disease,virus
+APHIGY,Soybean aphid,Sojabohnenblattlaus,Aphis glycines,pest,insect
+APHIIL,Grapevine aphid,,Aphis illinoisensis,pest,insect
+APHRPE,Rhubarb spittlebug,,Aphrophora permutata,pest,insect
+APLOBE,White-tip nematode,,Aphelenchoides besseyi,pest,nematode
+APLOFR,Strawberry crimp nematode,Erdbeerälchen,Aphelenchoides fragariae,pest,nematode
+APLORI,Chrysanthemum eelworm,Älchenkrankheit der Chrysanthemen,Aphelenchoides ritzemabosi,pest,nematode
+APLPV0,Banded chlorosis,Amerikanisches Pflaumenbandmosaikvirus,Ilarvirus APLPV,disease,virus
+APLV00,Tymovirus latandigenum,,Tymovirus latandigenum,disease,virus
+APMMV0,Tymovirus mosandigenum,,Tymovirus mosandigenum,disease,virus
+APMOV0,Andean mottle,,Comovirus andesense,disease,virus
+APMV00,Mosaic,Apfelmosaikvirus,Ilarvirus ApMV,disease,virus
+APNMV0,Ilarvirus ApNMV,,Ilarvirus ApNMV,disease,virus
+APOGCR,Apogonia cribricollis,,Apogonia cribricollis,pest,insect
+APOMBI,Pumpkin stem borer,,Apomecyna binubila,pest,insect
+APRICI,Apple stem borer,,Apriona cinerea,pest,insect
+APRIGE,Longhorn stem borer,,Apriona germari,pest,insect
+APRIJA,Mulberry borer,,Apriona rugicollis,pest,insect
+APRSK0,Rough skin,,Apple rough skin agent,disease,virus
+ARBOKA,Japanese grape leafhopper,,Arboridia kakogawana,pest,insect
+ARGPLE,Citrus codling moth,,Thaumatotibia leucotreta,pest,insect
+ARMV00,Mosaic,Mosaikvirus,Nepovirus arabis,disease,virus
+AROCCR,Javanese cocoa moth,Javanische Kakaomotte,Conopomorpha cramerella,pest,insect
+AROMBU,Red neck longhorned beetle,Asiatischer Moschusbock,Aromia bungii,pest,insect
+ARSEPH,'Candidatus Arsenophonus phytopathogenicus',,'Candidatus Arsenophonus phytopathogenicus',disease,bacterium
+ARW000,Rubbery wood,Gummiholzkrankheit des Apfels,Apple rubbery wood agent,disease,virus
+ASBVD0,Sun blotch,,Avsunviroid albamaculaperseae,disease,viroid
+ASDV00,African soybean dwarf virus,,African soybean dwarf virus,disease,virus
+ASGV00,Capillovirus mali,,Capillovirus mali,disease,virus
+ASPV00,Stem pitting,,Foveavirus mali,disease,virus
+ASTLCF,Coffee fringed scale,,Asterolecanium coffeae,pest,insect
+ATALCO,Beet sawfly,Kohlrübenblattwespe,Athalia rosae,pest,insect
+ATHEOR,Pepper fruit fly,,Atherigona orientalis,pest,insect
+ATHEOZ,Rice shoot fly,,Atherigona oryzae,pest,insect
+ATHERE,Bermudagrass stem maggot,,Atherigona reversura,pest,insect
+AUACAB,Northern pumpkin beetle,Orangenroter Melonenkäfer,Aulacophora abdominalis,pest,insect
+AUACHI,Pumpkin flea beetle,,Aulacophora hilaris,pest,insect
+AVBO00,Cheravirus arracaciae oca strain,,Cheravirus arracaciae oca strain,disease,virus
+BAGRHI,Bagrada bug,,Bagrada hilaris,pest,insect
+BALAOS,Black choke,,Balansia oryzae-sativae,disease,fungus
+BARABR,Cabbage armyworm,Herzwurm,Mamestra brassicae,pest,insect
+BARIGR,Melon weevil,,Baris granulipennis,pest,insect
+BATCRB,Rubber root borer,Asiatischer Kautschukbaumbohrer,Batocera rubus,pest,insect
+BATHTA,African cocoa shield bug,,Bathycoelia thalassina,pest,insect
+BAYMV0,Barley yellow mosaic,,Bymovirus hordeiluteum,disease,virus
+BBTV00,Abaca bunchy top,,Babuvirus musae,disease,virus
+BCMV00,Bean common mosaic,Gewöhnliches Bohnenmosaikvirus,Potyvirus phaseovulgaris,disease,virus
+BCTRCB,Carambola fruit fly,,Bactrocera carambolae,pest,insect
+BCTRCO,Guava fruit fly,,Bactrocera correcta,pest,insect
+BCTRCR,Bactrocera caryeae,,Bactrocera caryeae,pest,insect
+BCTRJA,Jarvis's fruit fly,,Bactrocera jarvisi,pest,insect
+BCTRKA,Bactrocera kandiensis,,Bactrocera kandiensis,pest,insect
+BCTROC,Bactrocera occipitalis,,Bactrocera occipitalis,pest,insect
+BCTRPA,Fijian fruit fly,,Bactrocera passiflorae,pest,insect
+BCTRPY,Bactrocera pyrifoliae,,Bactrocera pyrifoliae,pest,insect
+BCTV00,Curly top,Kräuselschopfkrankheit,Curtovirus betae,disease,virus
+BEMITA,Cotton whitefly,Baumwollmottenschildlaus,Bemisia tabaci,pest,insect
+BGMV00,Golden mosaic,,Begomovirus costai,disease,virus
+BISCRO,Charcoal canker,,Biscogniauxia rosacearum,disease,fungus
+BIXASI,Coffee stem borer,Westafrikanischer Kaffeebohrer,Bixadus sierricola,pest,insect
+BLMOV0,Nepovirus myrtilli,,Nepovirus myrtilli,disease,virus
+BLOSIP,Sweet potato leaf weevil,,Blosyrus ipomoeae,pest,insect
+BLSCV0,Scorch,,Carlavirus vaccinii,disease,virus
+BNRBV0,Blunervirus vaccinii,,Blunervirus vaccinii,disease,virus
+BNYVV0,Necrotic yellow vein,Rizomania,Benyvirus necrobetae,disease,virus
+BOTRBY,Mycelial neck rot,,Ciborinia allii,disease,fungus
+BRABSI,Asian tramp snail,,Bradybaena similaris,pest,mollusc
+BRAPSU,Black bean bug,,Brachyplatys subaeneus,pest,insect
+BRAYNO,Barley aphid,Russische Getreideblattlaus,Diuraphis noxia,pest,insect
+BRCCAB,Onion weevil,,Brachycerus albidentatus,pest,insect
+BRCCAL,Garlic weevil,,Brachycerus muricatus,pest,insect
+BRCCUN,Garlic weevil,,Brachycerus undatus,pest,insect
+BRCHPI,Pea beetle,Gemeiner Erbsenkäfer,Bruchus pisorum,pest,insect
+BRVPAU,Bunch mite,Scharlachrote Teemilbe,Brevipalpus californicus,pest,mite
+BRVPAZ,Brevipalpus azores,,Brevipalpus azores,pest,mite
+BRVPFE,Brevipalpus feresi,,Brevipalpus feresi,pest,mite
+BRVPLE,Citrus flat mite,,Brevipalpus lewisi,pest,mite
+BRVPPA,Brevipalpus papayensis,,Brevipalpus papayensis,pest,mite
+BRVPST,Brevipalpus phoenicis sensu stricto,,Brevipalpus phoenicis sensu stricto,pest,mite
+BRVPTU,Brevipalpus tucuman,,Brevipalpus tucuman,pest,mite
+BRVPYO,Citrus leprosis mite,,Brevipalpus yothersi,pest,mite
+BRYPLA,Bryocoropsis laticollis,,Bryocoropsis laticollis,pest,insect
+BSMV00,Stripe mosaic,Streifenmosaikvirus,Hordeivirus hordei,disease,virus
+BUCLXA,Bucephalogonia xanthophis,,Bucephalogonia xanthophis,pest,insect
+BUSSFU,Maize stalk borer,Maisstengelbohrer,Busseola fusca,pest,insect
+BYDVM0,Luteovirus mavhordei,,Luteovirus mavhordei,disease,virus
+BYDVP0,Luteovirus pavhordei,,Luteovirus pavhordei,disease,virus
+BYSMV0,Betacytorhabdovirus hordei,,Betacytorhabdovirus hordei,disease,virus
+BYTUFU,Raspberry beetle,Nelkenwurzkäfer,Byturus ochraceus,pest,insect
+BYTUTO,Loganberry beetle,Himbeermade,Byturus tomentosus,pest,insect
+CALGMA,Smaller brown planthopper,Getreidezikade,Laodelphax striatellus,pest,insect
+CALHMA,Caliothrips masculinus,,Caliothrips masculinus,pest,insect
+CAPNTE,Peach capnodis,Pfirsichprachtkäfer,Capnodis tenebrionis,pest,insect
+CAPURE,Smaller tea tortrix,Apfelschalenwickler,Adoxophyes orana,pest,insect
+CARNFL,Yellow-headed leafhopper,,Xyphon flaviceps,pest,insect
+CARNFU,Red-headed sharpshooter,,Xyphon fulgidum,pest,insect
+CARPPO,Codling moth,Obstmade,Cydia pomonella,pest,insect
+CARSSA,Peach fruit moth,,Carposina sasakii,pest,insect
+CARYPA,Melon fruit fly,Vorderasiatische Melonenfliege,Myiopardalis pardalina,pest,insect
+CASSBI,Striped sweet potato beetle,,Cassida bivittata,pest,insect
+CBCVD0,Cocadviroid rimocitri,,Cocadviroid rimocitri,disease,viroid
+CBSAV0,Ipomovirus brunusmanihotis,,Ipomovirus brunusmanihotis,disease,virus
+CCDAV0,Citlodavirus citri,,Citlodavirus citri,disease,virus
+CCPSCH,Cacopsylla chinensis,,Cacopsylla chinensis,pest,insect
+CCRMO0,Red mottle,,Cacao red mottle agent,disease,virus
+CCVC00,Vein-clearing,,Cacao vein-clearing agent,disease,virus
+CCYV00,Cucurbit chlorotic yellows virus,,Cucurbit chlorotic yellows virus,disease,virus
+CCYVB0,Cacao yellow vein banding agent,,Cacao yellow vein banding agent,disease,virus
+CDV000,Potyvirus trompetae,,Potyvirus trompetae,disease,virus
+CEPOHY,Larger pellucid hawk moth,Gemeiner Kaffeeschwärmer,Cephonodes hylas,pest,insect
+CERAFI,Black rot,Welke,Ceratocystis fimbriata,disease,fungus
+CERCAN,Leaf spot,Blattfleckenkrankheit,Pseudocercospora angolensis,disease,fungus
+CERCCB,White leaf spot,,Passalora manihotis,disease,fungus
+CERCKI,Purple blotch,Purpurfleckenkrankheit,Cercospora kikuchii,disease,fungus
+CERCOR,Glume spot,Streifenkrankheit,Cercospora janseana,disease,fungus
+CERPCE,Indian wax scale,Indische Wachsschildlaus,Ceroplastes ceriferus,pest,insect
+CERPDE,White wax scale,Weiße Wachsschildlaus,Ceroplastes destructor,pest,insect
+CERPFL,Florida wax scale,Florida-Schildlaus,Ceroplastes floridensis,pest,insect
+CERTAN,Annona fruit fly,,Ceratitis anonae,pest,insect
+CERTCA,Medfly,Orangenfliege,Ceratitis capitata,pest,insect
+CERTCO,Mango fruit fly,Natal-Fruchtfliege,Ceratitis cosyra,pest,insect
+CERTCY,Tomato fruit fly,,Neoceratitis cyanescens,pest,insect
+CERTFA,Ceratitis fasciventris,,Ceratitis fasciventris,pest,insect
+CERTMA,Ceratitis malgassa,Madagassische Fruchtfliege,Ceratitis malgassa,pest,insect
+CERTQI,Ceratitis quilicii,,Ceratitis quilicii,pest,insect
+CERTQU,Five-spotted fruit fly,Rhodesien-Fruchtfliege,Ceratitis quinaria,pest,insect
+CERTRO,Natal fly,,Ceratitis rosa,pest,insect
+CEUTPL,Cabbage gall weevil,Kohlgallenrüssler,Ceutorhynchus assimilis,pest,insect
+CEUTSL,Turnip gall weevil,Blauer Triebrüssler,Ceutorhynchus sulcicollis,pest,insect
+CEVD00,Citrus scaly butt,,Pospiviroid exocortiscitri,disease,viroid
+CFBS00,Blister spot,,Coffee blister spot agent,disease,virus
+CFOS00,Oil spot,,Coffee oil spot agent,disease,virus
+CHCMST,Cacao pod borer,Kakaoschotenbohrer,Characoma stictigrapta,pest,insect
+CHEIBR,Common winter moth,Gemeiner Frostspanner,Operophtera brumata,pest,insect
+CHEMCA,Argus tortoise beetle,,Chelymorpha cassidea,pest,insect
+CHILAG,Oriental corn borer,Gestreifter Maisbohrer,Chilo agamemnon,pest,insect
+CHILCU,Begomovirus chillicapsici,,Begomovirus chillicapsici,disease,virus
+CHILSU,Purple-lined borer,Gestreifter Reisbohrer,Chilo suppressalis,pest,insect
+CHILZO,Durra stem borer,Blaßroter Stengelbohrer,Chilo partellus,pest,insect
+CHIVMV,Veinal mottle,,Potyvirus capsivenamaculae,disease,virus
+CHONRO,Oblique-banded leaf roller,,Choristoneura rosaceana,pest,insect
+CHRBFE,Flat-headed apple tree borer,,Chrysobothris femorata,pest,insect
+CHRBMA,Pacific flat-headed borer,,Chrysobothris mali,pest,insect
+CHRXER,Cabbage semi-looper,,Chrysodeixis eriosoma,pest,insect
+CHRYFI,Circular scale,Rote Florida-Schildlaus,Chrysomphalus aonidum,pest,insect
+CIBSV0,Dichorhavirus australis,,Dichorhavirus australis,disease,virus
+CICDMB,Maize leafhopper,,Cicadulina mbila,pest,insect
+CICSV0,Dichorhavirus citri,,Dichorhavirus citri,disease,virus
+CILV00,Leprosis,,Citrus leprosis disease,disease,virus
+CILVC0,Citrus leprosis,,Cilevirus leprosis,disease,virus
+CILVC2,Citrus leprosis,,Cilevirus colombiaense,disease,virus
+CILVN0,Citrus leprosis,,Dichorhavirus leprosis,disease,virus
+CINSV0,Citrus leprosis,,Citrus necrotic spot virus,disease,virus
+CIRCTE,Beet leafhopper,,Circulifer tenellus,pest,insect
+CLAVGI,Ergot,Mutterkorn,Claviceps gigantea,disease,fungus
+CLAVPU,Ergot,Mutterkorn,Claviceps purpurea,disease,fungus
+CLBV00,Citrivirus citri,,Citrivirus citri,disease,virus
+CLCUGV,Begomovirus gossypigeziraense,,Begomovirus gossypigeziraense,disease,virus
+CLCUMV,Begomovirus gossypimultanense,,Begomovirus gossypimultanense,disease,virus
+CLEOPU,Beet root weevil,Derbrüssler,Asproparthenis punctiventris,pest,insect
+CLRV00,Leaf roll,Kirschenblattroll-Virus,Nepovirus avii,disease,virus
+CLVD00,Pospiviroid latenscolumneae,,Pospiviroid latenscolumneae,disease,viroid
+CLYSAM,Grape berry moth,Heuwurm,Eupoecilia ambiguella,pest,insect
+CMBV00,Mosaic,,Badnavirus tessellocitri,disease,virus
+CMLV00,Mottle leaf,,Trichovirus maculavii,disease,virus
+CMV000,Cucumber mosaic,Gurkenmosaikvirus,Cucumovirus CMV,disease,virus
+CNIDFL,Oriental moth,Asselspinner,Monema flavescens,pest,insect
+COCCVI,Green coffee scale,Grüne Kaffeeschildlaus,Coccus viridis,pest,insect
+COCHCA,Leaf blight,Schwarzfleckigkeit,Bipolaris zeicola,disease,fungus
+COCHVI,Seedling blight,,Bipolaris victoriae,disease,fungus
+COGUEB,Concave gum,,Coguvirus eburi,disease,virus
+COLAHY,Bean colaspis,,Colaspis hypochlora,pest,insect
+COLLAC,Black spot,,Colletotrichum acutatum sensu lato,disease,fungus
+COLLCC,Anthracnose,Blattdürre,Colletotrichum coccodes,disease,fungus
+COLLCO,Brown blight,Blattfallkrankheit,Colletotrichum coffeanum,disease,fungus
+COLLFC,Colletotrichum fructicola,,Colletotrichum fructicola,disease,fungus
+COLLTH,Colletotrichum theobromicola,,Colletotrichum theobromicola,disease,fungus
+CONHAG,Avocado weevil,,Conotrachelus aguacatae,pest,insect
+CONHNE,Plum curculio,Nordamerikanischer Pflaumenrüssler,Conotrachelus nenuphar,pest,insect
+CONHPE,Avocado weevil,,Conotrachelus perseae,pest,insect
+CONLDI,White rot,Fleckennekrose,Coniella diplodiella,disease,fungus
+CONLGR,Leaf blotch,,Coniella granati,disease,fungus
+CONORU,Conoderus rufangulus,,Conoderus rufangulus,pest,insect
+CONTNA,Cabbage gall midge,Kohlgallmücke,Contarinia nasturtii,pest,insect
+CONTSO,Durra gall midge,Amerikanische Hirsegallmücke,Stenodiplosis sorghicola,pest,insect
+CONTTR,Lemon wheat blossom midge,Gelbe Weizengallmücke,Contarinia tritici,pest,insect
+CONV00,Nepovirus theobromatis,,Nepovirus theobromatis,disease,virus
+COPSCR,Bean plataspid,,Megacopta cribraria,pest,insect
+COPUAG,Avocado branch borer,,Macrocopturus aguacatae,pest,insect
+CORBFA,Cauliflower disease,Blattgallen,Rhodococcus fascians,disease,bacterium
+CORBFL,Bacterial wilt,Bakterielle Welke,Curtobacterium flaccumfaciens pv. flaccumfaciens,disease,bacterium
+CORBMI,Bacterial canker,Bakterienkrebs,Clavibacter michiganensis,disease,bacterium
+CORBNE,Leaf freckles,,Clavibacter nebraskensis,disease,bacterium
+CORBRA,Gumming disease,,Rathayibacter rathayi,disease,bacterium
+CORBSE,Bacterial ring rot,Bakterienringfäule,Clavibacter sepedonicus,disease,bacterium
+CORSV0,Ring spot,,Dichorhavirus coffeae,disease,virus
+CORTSA,Pink disease,,Necator salmonicolor,disease,fungus
+COSPFL,Cotton looper,,Anomis flava,pest,insect
+COTMAY,Jasmine lace bug,,Corythauma ayyari,pest,insect
+CPMMV0,Angular mosaic,,Carlavirus vignae,disease,virus
+CPSV00,Citrus scaly bark,,Ophiovirus citri,disease,virus
+CRERMO,European rusty mottle,,Cherry European rusty mottle agent,disease,virus
+CRLV00,Rasp leaf,Rauhblättrigkeit der Kirsche,Cheravirus avii,disease,virus
+CRMAV0,Cherry rusty mottle,,Robigovirus robigomaculae,disease,virus
+CRNPPE,Witches' broom,Hexenbesenkrankheit,Moniliophthora perniciosa,disease,fungus
+CRNRM0,Necrotic rusty mottle,Nekrotische Rostscheckung der Süsskirsche,Robigovirus necroavii,disease,virus
+CRTHAR,Oak lace bug,Eichennetzwanze,Corythucha arcuata,pest,insect
+CRTHMA,Aster tingid,,Corythucha marmorata,pest,insect
+CRTZBR,Tomato thrips,,Ceratothripoides brunneus,pest,insect
+CRTZCL,Oriental tomato thrips,,Ceratothripoides claratris,pest,insect
+CRV000,Cherry rosette virus,,Cherry rosette virus,disease,virus
+CRYBGN,Rind-boring orange moth,,Cryptoblabes gnidiella,pest,insect
+CRYHDI,Spurred bark beetle,,Cryphalus dilutus,pest,insect
+CRYPGR,Northern mango weevil,,Sternochetus frigidus,pest,insect
+CRYPMA,Mango seed weevil,Mangokernrüssler,Sternochetus mangiferae,pest,insect
+CSB000,Blight,,Citrus blight agent,disease,virus
+CSCMV0,Mosaic,,Potexvirus marmormanihotis,disease,virus
+CSI000,Impietratura,,Citrus impietratura agent,disease,virus
+CSNV00,Orthotospovirus chrysanthinecrocaulis,,Orthotospovirus chrysanthinecrocaulis,disease,virus
+CSSD00,Marafivirus citri,,Marafivirus citri,disease,virus
+CSSV00,Swollen shoot,,Cacao swollen shoot disease,disease,virus
+CSVD00,Stunt,Stauche der Chrysanthemen,Pospiviroid impedichrysanthemi,disease,viroid
+CSYV00,Yellow vein,,Potexvirus citriflavivenae,disease,virus
+CTLAV0,Apricot ring pox,,Robigovirus tortifoliae,disease,virus
+CTV000,Tristeza,Tristeza-Krankheit,Closterovirus tristezae,disease,virus
+CUERCO,Cuerna costalis,,Cuerna costalis,pest,insect
+CVEV00,Woody gall,,Enamovirus CVEV,disease,virus
+CVFS00,Frogskin,,Cassava frogskin agent,disease,virus
+CVWB00,Witches' broom,,Cassava witches' broom agent,disease,virus
+CVYV00,Ipomovirus cucumisvenaflavi,,Ipomovirus cucumisvenaflavi,disease,virus
+CYDIIN,Manchurian fruit moth,,Grapholita inopinata,pest,insect
+CYLAFM,Sweet-potato weevil,,Cylas femoralis,pest,insect
+CYLAFO,Sweet-potato weevil,Zweifarbiger Käfer,Cylas formicarius,pest,insect
+CYLAPU,African sweet potato weevil,Schwarzer Batatenkäfer,Cylas puncticollis,pest,insect
+CYMV00,Tymovirus theobromatis,,Tymovirus theobromatis,disease,virus
+CYPTCI,Cryptosporiopsis citri,,Cryptosporiopsis citri,disease,fungus
+CYPTCP,Target spot,,Pseudofabraea citricarpa,disease,fungus
+CYSDV0,Crinivirus cucurbitae,,Crinivirus cucurbitae,disease,virus
+DACUBI,Pumpkin fruit fly,,Dacus bivittatus,pest,insect
+DACUCI,Lesser pumpkin fly,,Dacus ciliatus,pest,insect
+DACUCM,Cucumber fly,,Zeugodacus cucumis,pest,insect
+DACUCR,Banana fruit fly,,Bactrocera curvipennis,pest,insect
+DACUCT,Chinese citrus fly,,Bactrocera minax,pest,insect
+DACUCU,Melon fly,Tropische Melonenfliege,Zeugodacus cucurbitae,pest,insect
+DACUDO,Oriental fruit fly,Orientalische Fruchtfliege,Bactrocera dorsalis,pest,insect
+DACUFR,Greater melon fly,,Dacus frontalis,pest,insect
+DACULA,Solanum fruit fly,,Bactrocera latifrons,pest,insect
+DACUOL,Olive fruit fly,Olivenfliege,Bactrocera oleae,pest,insect
+DACUTR,Queensland fruit fly,Queenslandfruchtfliege,Bactrocera tryoni,pest,insect
+DACUTS,Japanese orange fly,Japanische Citrusfruchtfliege,Bactrocera tsuneonis,pest,insect
+DACUZO,Peach fruit fly,,Bactrocera zonata,pest,insect
+DASYVA,Cranberry tipworm,,Dasineura oxycoccana,pest,insect
+DELIHI,Onion fly,,Delia hirticrura,pest,insect
+DELOGU,Mottled tortoise beetle,,Deloyala guttata,pest,insect
+DEUTTR,Dieback,Welke,Plenodomus tracheiphilus,disease,fungus
+DIAACI,Citrus psylla,Südostasiatischer Citrusblattfloh,Diaphorina citri,pest,insect
+DIABLO,Northern corn rootworm,,Diabrotica barberi,pest,insect
+DIABSC,Diabrotica speciosa,,Diabrotica speciosa,pest,insect
+DIABUH,Southern corn rootworm,,Diabrotica undecimpunctata howardi,pest,insect
+DIABUN,Corn budworm,,Diabrotica undecimpunctata undecimpunctata,pest,insect
+DIABVI,Western corn rootworm,Westliche Maiswurzelbohrer,Diabrotica virgifera virgifera,pest,insect
+DIABVZ,Mexican corn rootworm,,Diabrotica virgifera zeae,pest,insect
+DIALCI,Citrus whitefly,Zitrusmottenschildlaus,Dialeurodes citri,pest,insect
+DIAPCI,Gummosis,Fruchtfäule,Diaporthe citri,disease,fungus
+DIAPHE,Stem canker,,Diaporthe helianthi,disease,fungus
+DIAPPC,Stem blight,,Diaporthe caulivora,disease,fungus
+DIAPPS,Pod blight,,Diaporthe sojae,disease,fungus
+DIAPVA,Phomopsis canker and dieback,,Diaporthe vaccinii,disease,fungus
+DIATAU,Gold-fringed moth,,Chilo auricilius,pest,insect
+DIATIN,Shoot borer,Gelber Zuckerrohrbohrer,Chilo infuscatellus,pest,insect
+DIATSA,Sugarcane borer,Amerikanischer Zuckerrohrbohrer,Diatraea saccharalis,pest,insect
+DIBOMO,Black knot,,Apiosporina morbosa,disease,fungus
+DICHCR,Coffee pyralid,Afrikanischer Kaffeezünsler,Dichocrocis crocodora,pest,insect
+DICHPU,Castor seed caterpillar,Zünsler,Dichocrocis punctiferalis,pest,insect
+DICKSP,Dickeya sp.,,Dickeya sp.,disease,bacterium
+DIMOPI,Pacific rice chinch bug,,Dimorphopterus pilosus,pest,insect
+DIOPTH,Stalk-eyed borer,Reisstielaugenfliege,Diopsis thoracica,pest,insect
+DIPBBU,Diplodia bulgarica,,Diplodia bulgarica,disease,fungus
+DIPCML,Sooty blotch,Marssonina Blattfleckenkrankheit,Diplocarpon coronariae,disease,fungus
+DIPDAF,Diplodia africana,,Diplodia africana,disease,fungus
+DIPDMA,White ear rot,Trockenfäule,Stenocarpella maydis,disease,fungus
+DIPDMC,Dry rot,,Stenocarpella macrospora,disease,fungus
+DISTTH,Distantiella theobroma,,Distantiella theobroma,pest,insect
+DITYAN,Akhet-pet,,Ditylenchus angustus,pest,nematode
+DITYDE,Potato root nematode,Kartoffelkrätzeälchen,Ditylenchus destructor,pest,nematode
+DITYDI,Brown ring disease,Rübenkopfälchen,Ditylenchus dipsaci,pest,nematode
+DLBPCO,Dilobopterus costalimai,,Dilobopterus costalimai,pest,insect
+DPHNIN,Cucumber moth,,Diaphania indica,pest,insect
+DPHNNI,Cucumber worm,,Diaphania nitidalis,pest,insect
+DPREAB,Sugarcane root and stalk borer weevil,,Diaprepes abbreviatus,pest,insect
+DRAEMI,Grass sharpshooter,,Draeculacephala minerva,pest,insect
+DROCST,Giant mealybug,Riesenschmierlaus,Drosicha stebbingii,pest,insect
+DROSSU,Cherry drosophila,Kirschessigfliege,Drosophila suzukii,pest,insect
+DTHOCO,Coffee thrips,Kaffeeblasenfuß,Diarthrothrips coffeae,pest,insect
+DUMV00,Tymovirus dulcamarae,,Tymovirus dulcamarae,disease,virus
+DYSPUL,Garlic moth,Lauchbohrer,Dyspessa ulula,pest,insect
+EARIBI,Spiny bollworm,,Earias biplaga,pest,insect
+EARIIN,Spiny bollworm,Ägyptischer Baumwollkapselwurm,Earias insulana,pest,insect
+ECDYAU,Citrus fruit borer,,Gymnandrosoma aurantianum,pest,insect
+ELASLI,Lesser cornstalk borer,Kleiner Maisstengelbohrer,Elasmopalpus lignosellus,pest,insect
+ELDASA,Eldana sugarcane borer,Zuckerrohrstengelbohrer,Eldana saccharina,pest,insect
+ELSIAU,Scab,,Elsinoë australis,disease,fungus
+ELSIBA,Scab,,Elsinoë batatas,disease,fungus
+ELSIFA,Common scab,Schorf,Elsinoë fawcettii,disease,fungus
+EMDV00,Alphanucleorhabdovirus melongenae,,Alphanucleorhabdovirus melongenae,disease,virus
+EMPOBI,Cotton leafhopper,Formosanische Baumwollzikade,Amrasca biguttula,pest,insect
+EMPOLY,Cotton jassid,Afrikanische Baumwollzikade,Jacobiasca lybica,pest,insect
+ENTYOR,Leaf smut,Blattbrand,Eballistra oryzae,disease,fungus
+EORELO,Mexican rice borer,,Eoreuma loftini,pest,insect
+EOTELE,Lewis spider mite,,Eotetranychus lewisi,pest,mite
+EPHEVA,Citrus rootstock stub moth,Citrusstammmotte,Euzopherodes vapidella,pest,insect
+EPIECO,Mexican potato weevil,,Epicaerus cognatus,pest,insect
+EPILCH,Melon ladybird,Gefleckter Gurkenkäfer,Epilachna elaterii,pest,insect
+EPILSI,Cereal ladybird,,Epilachna similis similis,pest,insect
+EPILVI,Large 28-spotted lady beetle,,Epilachna vigintioctomaculata,pest,insect
+EPIMMA,Tailed caterpillar,,Epicampoptera marantica,pest,insect
+EPIOIO,Carnation worm,Südafrikanischer Nelkenwickler,Epichoristodes acerbella,pest,insect
+EPIXCU,Potato flea beetle,Amerikanischer Kartoffelerdfloh,Epitrix cucumeris,pest,insect
+EPIXPA,Tobacco flea beetle,Tabakerdfloh,Epitrix hirtipennis,pest,insect
+EPIXPP,Epitrix papa,,Epitrix papa,pest,insect
+EPIXSI,Potato flea beetle,Amerikanische Kartoffelerdflöhe,Epitrix similaris,pest,insect
+EPIXSU,Western potato flea beetle,,Epitrix subcrinita,pest,insect
+EPIXTU,Tuber flea beetle,,Epitrix tuberis,pest,insect
+ERISLA,Apple woolly aphid,Wollige Apfelblutlaus,Eriosoma lanigerum,pest,insect
+ERPHZE,Corn eriophyid mite,,Eriophyes zealus,pest,mite
+ERTNFU,Yellow spotted stink bug,,Erthesina fullo,pest,insect
+ERWIAM,Fireblight,Feuerbrand,Erwinia amylovora,disease,bacterium
+ERWIAN,Fruitlet rot,,Pantoea ananatis,disease,bacterium
+ERWICD,Slow wilt,Bakterienwelke,Dickeya dianthicola,disease,bacterium
+ERWICH,Bacterial wilt,,Erwinia chrysanthemi,disease,bacterium
+ERWIPY,Erwinia pyrifoliae,,Erwinia pyrifoliae,disease,bacterium
+ERWIRH,Crown rot,Wurzelhalsfäule,Erwinia rhapontici,disease,bacterium
+ERWIST,Stewart's wilt,Stewart'sche Krankheit,Pantoea stewartii subsp. stewartii,disease,bacterium
+ERYTVU,Grapevine leafhopper,,Erasmoneura vulnerata,pest,insect
+EUPRCH,Brown-tail moth,Braunschwänziger Goldafter,Euproctis chrysorrhoea,pest,insect
+EURDOL,Brassica bug,Kohlwanze,Eurydema oleraceum,pest,insect
+EURDOR,Cabbage bug,Gemeine Schmuckwanze,Eurydema ornata,pest,insect
+EURHBR,Eurhizococcus brasiliensis,,Eurhizococcus brasiliensis,pest,insect
+EURHCO,Eurhizococcus colombianus,,Eurhizococcus colombianus,pest,insect
+EURTMA,Apricot seed wasp,,Eurytoma maslovskii,pest,insect
+EURYIN,Sunn pest,Asiatische Breitbauchwanze,Eurygaster integriceps,pest,insect
+EUSPPO,Sweet potato weevil,,Euscepes postfasciatus,pest,insect
+EUTEBA,Texas citrus mite,,Eutetranychus banksi,pest,mite
+EUTEOR,Oriental mite,Orientalische Spinnmilbe,Eutetranychus orientalis,pest,mite
+EUTYLA,Dead-arm disease,Absterben,Eutypa lata,disease,fungus
+EUWAFO,Euwallacea fornicatior,,Euwallacea fornicatior,pest,insect
+EUWAKU,Kuroshio shothole borer,,Euwallacea kuroshio,pest,insect
+EUWAPE,Tea shot-hole borer,Teezweigbohrer,Euwallacea perbrevis,pest,insect
+EUWAWH,Polyphagous shot-hole borer,,Euwallacea fornicatus sensu stricto,pest,insect
+EUZOOS,Eggplant stem borer,Mediterraner Auberginenstengelbohrer,Euzophera osseatella,pest,insect
+EUZOSE,American plum borer,,Euzophera semifuneralis,pest,insect
+EWSMV0,Tenuivirus eurotritici,,Tenuivirus eurotritici,disease,virus
+EXOBRE,Net blister blight,,Exobasidium reticulatum,disease,fungus
+EXOBVA,Leaf gall,Ohrläppchenkrankheit,Exobasidium vaccinii,disease,fungus
+EXOBVE,Blister blight,Blasenkrankheit,Exobasidium vexans,disease,fungus
+FIORCO,Fiorinia phantasma,,Fiorinia phantasma,pest,insect
+FRANCS,Black flower thrips,,Frankliniella australis,pest,insect
+FRANOC,Alfalfa thrips,Blütenthrips,Frankliniella occidentalis,pest,insect
+FUSAAM,Fusarium ambrosium,,Fusarium ambrosium,disease,fungus
+FUSAC4,Foc TR4,,Fusarium oxysporum f. sp. cubense Tropical race 4,disease,fungus
+FUSACB,Vascular wilt,Panama-Krankheit,Fusarium oxysporum f. sp. cubense,disease,fungus
+FUSAEW,Fusarium dieback,,Fusarium euwallaceae,disease,fungus
+FUSAFO,Fusarium wilt,,Fusarium foetens,disease,fungus
+FUSALC,Fusarium wilt,Welke,Fusarium oxysporum f. sp. lactucae,disease,fungus
+FUSARL,Fusarium oxysporum f. sp. radicis-lycopersici,,Fusarium oxysporum f. sp. radicis-lycopersici,disease,fungus
+FUSASP,Fusarium sp.,,Fusarium sp.,disease,fungus
+GAMAV0,Asteroid mosaic,,Marafivirus asteroides,disease,virus
+GARGTO,Cotton lace bug,,Gargaphia torresi,pest,insect
+GASDBR,White waxy scale,,Gascardia brevicauda,pest,insect
+GBLV00,Nepovirus bulgariense,,Nepovirus bulgariense,disease,virus
+GBNV00,Orthotospovirus arachinecrosis,,Orthotospovirus arachinecrosis,disease,virus
+GCBAV0,Corky bark,,Grapevine corky bark-associated virus,disease,virus
+GCMV00,Chrome mosaic,,Nepovirus chromusivum,disease,virus
+GCSV00,Groundnut chlorotic spot virus,,Groundnut chlorotic spot virus,disease,virus
+GEOTCA,Sour rot,Sauerfäule,Geotrichum candidum,disease,fungus
+GFKV00,Fleck,Marmorierung der Rebe,Maculavirus vitis,disease,virus
+GFLV00,Grapevine fanleaf,Reisigkrankheit der Rebe,Nepovirus foliumflabelli,disease,virus
+GIBBCI,Pitch canker,,Fusarium circinatum,disease,fungus
+GIBBFU,Bakanae disease,Bakanä-Krankheit,Fusarium fujikuroi,disease,fungus
+GIBBXY,Sudden death,Tracheomykose,Fusarium xylarioides,disease,fungus
+GINV00,Trichovirus necroacini,,Trichovirus necroacini,disease,virus
+GLOMCC,Mancha mantecosa disease,,Glomerella cingulata Central American coffee strains,disease,fungus
+GLOMGO,Anthracnose,Anthraknose,Colletotrichum gossypii,disease,fungus
+GLRAV1,Ampelovirus univitis,,Ampelovirus univitis,disease,virus
+GLRAV2,Closterovirus vitis,,Closterovirus vitis,disease,virus
+GLRAV3,Ampelovirus trivitis,,Ampelovirus trivitis,disease,virus
+GLRAV4,Ampelovirus tetravitis,,Ampelovirus tetravitis,disease,virus
+GLRAV7,Velarivirus septemvitis,,Velarivirus septemvitis,disease,virus
+GLRV13,Ampelovirus tredecimvitis,,Ampelovirus tredecimvitis,disease,virus
+GNORAB,Tomato leafminer,Tomatenminiermotte,Phthorimaea absoluta,pest,insect
+GNORLY,Tomato pinworm,,Keiferia lycopersicella,pest,insect
+GODRCA,End rot,Fruchtfäule,Godronia cassandrae,disease,fungus
+GONAAC,Gonocephalum acutangulum,,Gonocephalum acutangulum,pest,insect
+GONADE,Gonocephalum depressum,,Gonocephalum depressum,pest,insect
+GONASI,Common ground beetle,,Gonocephalum simplex,pest,insect
+GPGV00,Trichovirus pinovitis,,Trichovirus pinovitis,disease,virus
+GRAGLE,White-fringed beetle,,Naupactus leucoloma,pest,insect
+GRAV00,Polerovirus GRAV,,Polerovirus GRAV,disease,virus
+GRBAV0,Grablovirus vitis,,Grablovirus vitis,disease,virus
+GRCPAT,Blue-green sharpshooter,,Graphocephala atropunctata,pest,insect
+GRCPCF,Willow leafhopper,,Graphocephala confluens,pest,insect
+GRGV00,Grapevine red globe virus,,Grapevine red globe virus,disease,virus
+GRIDAV,Badnavirus decoloratiovitis,,Badnavirus decoloratiovitis,disease,virus
+GRSV00,Orthotospovirus arachianuli,,Orthotospovirus arachianuli,disease,virus
+GRV000,Groundnut rosette,,Umbravirus arachidis,disease,virus
+GUIGBI,Black rot,Schwarzfäule,Phyllosticta ampelicida,disease,fungus
+GUIGCI,Black spot,Fruchtfleckigkeit,Phyllosticta citricarpa,disease,fungus
+GVA000,Stem pitting,,Vitivirus alphavitis,disease,virus
+GVB000,Vitivirus betavitis,,Vitivirus betavitis,disease,virus
+GVCV00,Badnavirus venavitis,,Badnavirus venavitis,disease,virus
+GVIN00,Grapevine infectious necrosis agent,,Grapevine infectious necrosis agent,disease,bacterium
+GVVM00,Vein mosaic,,Grapevine vein mosaic agent,disease,virus
+GVVN00,Vein necrosis,,Grapevine vein necrosis agent,disease,virus
+GYMNAS,Leaf rust,,Gymnosporangium asiaticum,disease,fungus
+GYMNCL,Rust,Rost,Gymnosporangium clavipes,disease,fungus
+GYMNFU,Trellis rust,Birnengitterrost,Gymnosporangium sabinae,disease,fungus
+GYMNGL,Rust,Rost,Gymnosporangium globosum,disease,fungus
+GYMNJV,Rust,,Gymnosporangium juniperi-virginianae,disease,fungus
+GYMNYA,Japanese rust,,Gymnosporangium yamadae,disease,fungus
+GYSVD2,Apscaviroid betaflavivitis,,Apscaviroid betaflavivitis,disease,viroid
+HABRGH,Coffee lace bug,,Habrochila ghesquierei,pest,insect
+HABRPL,Coffea robusta lace bug,Afrikanische Kaffeenetzwanze,Habrochila placida,pest,insect
+HALYHA,Brown marmorated stink bug,Marmorierte Baumwanze,Halyomorpha halys,pest,insect
+HAPLTR,Wheat thrips,Europäischer Weizenblasenfuß,Haplothrips tritici,pest,insect
+HEDYOC,Banana scab moth,Bananenschorfmotte,Nacoleia octasema,pest,insect
+HEILLA,Avocado seed weevil,Avocadorüssler,Heilipus lauri,pest,insect
+HELIAR,Corn earworm,Altweltlicher Baumwollkapselwurm,Helicoverpa armigera,pest,insect
+HELIVI,Tobacco budworm,Amerikanische Tabakknospeneule,Chloridea virescens,pest,insect
+HELIZE,Corn earworm,Amerikanischer Baumwollkapselwurm,Helicoverpa zea,pest,insect
+HELMSO,Silver scurf,Silberfleckenkrankheit,Helminthosporium solani,disease,fungus
+HELOAN,Tea mosquito bug,Schwarze Teewanze,Helopeltis antonii,pest,insect
+HELOBE,Cacao mosquito,Afrikanische Teewanze,Helopeltis bergrothi,pest,insect
+HELOBR,Tea mosquito bug,,Helopeltis bradyi,pest,insect
+HELOSC,Cotton helopeltis,,Helopeltis schoutedeni,pest,insect
+HELOTH,Mosquito blight,,Helopeltis theivora,pest,insect
+HELPRU,Turnip mud beetle,,Helophorus rufipes,pest,insect
+HELYBU,Spiral nematode,,Rotylenchus buxophilus,pest,nematode
+HEMELE,White-marked tussock moth,,Orgyia leucostigma,pest,insect
+HEMICO,Powdery rust,Rost,Hemileia coffeicola,disease,fungus
+HEMIVA,Leaf rust,Rost,Hemileia vastatrix,disease,fungus
+HERCBI,Banana silvering thrips,,Hercinothrips bicinctus,pest,insect
+HERSCO,Palaearctic sweet potato hornworm,Windenschwärmer,Agrius convolvuli,pest,insect
+HESOCA,Mulberry longhorn beetle,,Trichoferus campestris,pest,insect
+HETBAE,Kapok borer,,Heterobostrychus aequalis,pest,insect
+HETDEL,Japanese cyst nematode,,Heterodera elachista,pest,nematode
+HETDGL,Soybean cyst nematode,Sojabohnenzystenälchen,Heterodera glycines,pest,nematode
+HETDHO,Heterodera hordecalis,,Heterodera hordecalis,pest,nematode
+HETDLA,Cereal cyst nematode,,Heterodera latipons,pest,nematode
+HETDOR,Rice cyst eelworm,Reiszystenälchen,Heterodera oryzae,pest,nematode
+HETDPA,Pale potato cyst nematode,Cremefarbenes Kartoffelzystenälchen,Globodera pallida,pest,nematode
+HETDRO,Golden nematode,Goldfarbenes Kartoffelzystenälchen,Globodera rostochiensis,pest,nematode
+HETDSC,Beet cyst nematode,Rübenälchen,Heterodera schachtii,pest,nematode
+HETDZE,Corn cyst nematode,,Heterodera zeae,pest,nematode
+HETRAR,Black maize beetle,Schwarzer Maiskäfer,Heteronychus arator,pest,insect
+HGSV20,Citrus leprosis,,Higrevirus waimanalo,disease,virus
+HIRSIM,Hirschmanniella imamuri,,Hirschmanniella imamuri,pest,nematode
+HIRSMU,Hirschmanniella mucronata,,Hirschmanniella mucronata,pest,nematode
+HIRSOR,Rice root nematode,Reiswurzelälchen,Hirschmanniella oryzae,pest,nematode
+HIRSSC,Root lesion nematode,,Hirschmanniella spinicaudata,pest,nematode
+HISHHA,Hishimonus hamatus,,Hishimonus hamatus,pest,insect
+HISHPH,Hishimonus phycitis,,Hishimonus phycitis,pest,insect
+HISPAR,Armour weevil,Asiatisches Reisigelkäferchen,Dicladispa armigera,pest,insect
+HLCBBR,Root rot,Wurzelfäule,Helicobasidium brebissonii,disease,fungus
+HOLPAN,Ananas thrips,,Holopothrips ananasi,pest,insect
+HOMLIN,Johnson grass sharpshooter,,Homalodisca insolita,pest,insect
+HOMLTR,Glassy-winged sharpshooter,,Homalodisca vitripennis,pest,insect
+HOMOCO,Tea tortricid,Teewickler,Homona coffearia,pest,insect
+HSVD00,Stem pitting,,Hostuviroid impedihumuli,disease,viroid
+HYAEOB,Hyalesthes obsoletus,,Hyalesthes obsoletus,pest,insect
+HYLEAN,Onion fly,Zwiebelfliege,Delia antiqua,pest,insect
+HYLEAR,Barley fly,,Delia arambourgi,pest,insect
+HYLECO,Wheat bulb fly,Getreideblumenfliege,Delia coarctata,pest,insect
+HYLEFG,Turnip maggot,Lupinenfliege,Delia florilega,pest,insect
+HYLEFL,Turnip maggot,Rettichfliege,Delia floralis,pest,insect
+HYLEPL,Bean seed fly,Bohnenfliege,Delia platura,pest,insect
+HYPHCU,Fall webworm,Amerikanischer Webebär,Hyphantria cunea,pest,insect
+HYROBO,Wheat stem weevil,,Listronotus bonariensis,pest,insect
+HYROVU,Carrot weevil,,Hyperodes vulgaris,pest,insect
+ICERAE,Egyptian fluted scale,,Icerya aegyptiaca,pest,insect
+ICERPU,Fluted scale,Australische Wollschildlaus,Icerya purchasi,pest,insect
+ICERSE,Yellow cottony cushion scale,,Icerya seychellarum,pest,insect
+IDIOCL,Mango hopper,,Idioscopus clypealis,pest,insect
+INESLE,Castilloa borer,Castilloa-Bohrer,Phryneta leprosa,pest,insect
+INSV00,Necrotic spot,,Orthotospovirus impatiensnecromaculae,disease,virus
+IPCV00,Pecluvirus indicum,,Pecluvirus indicum,disease,virus
+ISDV00,Indonesian soybean dwarf virus,,Indonesian soybean dwarf virus,disease,virus
+IYSV00,Orthotospovirus iridimaculaflavi,,Orthotospovirus iridimaculaflavi,disease,virus
+JONTNI,Black-legged tortoise beetle,,Jonthonota nigripes,pest,insect
+KGMMV0,Green mottle mosaic,,Tobamovirus kyuri,disease,virus
+LACPCA,Banana fruit-scarring beetle,,Lachnopus campechianus,pest,insect
+LAGRVL,Darkling beetle,,Lagria villosa,pest,insect
+LAPHEX,Mystery armyworm,Heerwurm,Spodoptera exempta,pest,insect
+LAPHFR,Fall armyworm,Heerwurm,Spodoptera frugiperda,pest,insect
+LASPFA,Bean moth,,Cydia fabivora,pest,insect
+LASPFU,Plum fruit moth,Pflaumenmade,Grapholita funebrana,pest,insect
+LASPMO,Oriental fruit moth,Pfirsichtriebbohrer,Grapholita molesta,pest,insect
+LASPPA,Cherry fruit worm,,Grapholita packardi,pest,insect
+LASPPR,Lesser apple worm,,Grapholita prunivora,pest,insect
+LCHV10,Little cherry,Kleinfrüchtigkeit der Kirsche,Velarivirus nanoavii,disease,virus
+LCV000,Crinivirus lactucachlorosi,,Crinivirus lactucachlorosi,disease,virus
+LEMAME,Cereal leaf beetle,Rothalsiges Getreidehähnchen,Oulema melanopus,pest,insect
+LEMAOR,Rice leaf beetle,Reishähnchen,Lema oryzae,pest,insect
+LEPLAU,Australian leaf-footed bug,,Leptoglossus australis,pest,insect
+LEPOQU,Diamond-backed spittlebug,,Lepyronia quadrangularis,pest,insect
+LEPRAC,Paddy bug,Gemeine Reiswanze,Leptocorisa acuta,pest,insect
+LEPROR,Rice bug,Braune Reiswanze,Leptocorisa oratorius,pest,insect
+LEPSUS,Ussuri oystershell scale,,Lepidosaphes ussuriensis,pest,insect
+LEPTMA,Black leg,Trockenfäule,Plenodomus lingam,disease,fungus
+LEUCCA,Coffee leaf miner,Weiße Kaffeeminiermotte,Leucoptera caffeina,pest,insect
+LEUCCM,Coffee leaf miner,,Leucoptera coma,pest,insect
+LEUCCO,White coffee leaf miner,Gebänderte Kaffeeminiermotte,Perileucoptera coffeella,pest,insect
+LEUCME,Coffee leaf miner,Ostafrikanische Kaffeeminiermotte,Leucoptera meyricki,pest,insect
+LEUCSC,Pear leaf blister moth,Kernobstglattkopfmotte,Leucoptera malifoliella,pest,insect
+LEUIAF,Leucinodes africensis,,Leucinodes africensis,pest,insect
+LEUILA,Leucinodes laisalis,,Leucinodes laisalis,pest,insect
+LEUIOR,Brinjal fruit borer,Auberginenfruchtbohrer,Leucinodes orbonalis,pest,insect
+LEUIPS,Leucinodes pseudorbonalis,,Leucinodes pseudorbonalis,pest,insect
+LEUIRI,Leucinodes rimavallis,,Leucinodes rimavallis,pest,insect
+LEUIUG,Leucinodes ugandensis,,Leucinodes ugandensis,pest,insect
+LEV000,Lucerne enation virus,,Lucerne enation virus,disease,virus
+LIBEAF,Greening,,'Candidatus Liberibacter africanus',disease,bacterium
+LIBEAM,Brazilian citrus greening,,'Candidatus Liberibacter americanus',disease,bacterium
+LIBEAS,Yellow branch,,'Candidatus Liberibacter asiaticus',disease,bacterium
+LIBEEU,'Candidatus Liberibacter europaeus',,'Candidatus Liberibacter europaeus',disease,bacterium
+LIBEPS,Zebra chip disease,Bakteriose an Doldenblütlern,'Candidatus Liberibacter solanacearum',disease,bacterium
+LIMOCF,Sugarbeet wireworm,,Limonius californicus,pest,insect
+LIRIBO,Tomato leaf miner,Kartoffelminierfliege,Liriomyza bryoniae,pest,insect
+LIRIHU,Pea leaf miner,,Liriomyza huidobrensis,pest,insect
+LIRISA,Cabbage leaf miner,,Liriomyza sativae,pest,insect
+LIRITR,Chrysanthemum leaf miner,Floridaminierfliege,Liriomyza trifolii,pest,insect
+LISSOR,Rice water weevil,Amerikanischer Reisrüsselkäfer,Lissorhoptrus oryzophilus,pest,insect
+LISTCO,Sugarbeet webworm,,Listroderes costirostris,pest,insect
+LISTDI,Vegetable weevil,,Listroderes difficilis,pest,insect
+LIXUJU,Beet lixus,,Lixus juncii,pest,insect
+LIYV00,Infectious yellows,,Crinivirus lactucaflavi,disease,virus
+LMV000,Lettuce mosaic,Mosaikvirus,Potyvirus lactucae,disease,virus
+LNLCV0,Torradovirus lactucae,,Torradovirus lactucae,disease,virus
+LONGDI,Longidorus diadecturus,,Longidorus diadecturus,pest,nematode
+LOPLJA,Japanese long scale,,Lopholeucaspis japonica,pest,insect
+LPTNDE,Colorado beetle,Kartoffelkäfer,Leptinotarsa decemlineata,pest,insect
+LUPMXA,Rose flea beetle,,Luperomorpha xanthodera,pest,insect
+LYCMDE,Chinese blistering cicada,,Lycorma delicatula,pest,insect
+LYGUCO,Coffee capsid bug,,Lamprocapsidea coffeae,pest,insect
+LYMADI,Gypsy moth,Gemeiner Schwammspinner,Lymantria dispar,pest,insect
+LYMAMA,Rosy gypsy moth,,Lymantria mathura,pest,insect
+LYSV00,Potyvirus ampeloprasi,,Potyvirus ampeloprasi,disease,virus
+MAGOCA,Macugonalia cavifrons,,Macugonalia cavifrons,pest,insect
+MAGOLE,Macugonalia leucomelas,,Macugonalia leucomelas,pest,insect
+MALAAM,Apple tent caterpillar,Amerikanischer Ringelspinner,Malacosoma americanum,pest,insect
+MALADI,Forest tent caterpillar,,Malacosoma disstria,pest,insect
+MALAPA,Mountain ring silk moth,,Malacosoma parallela,pest,insect
+MALNDO,Cacao stem borer,,Mallodon downesi,pest,insect
+MARGCA,Vine margarodes,,Margarodes capensis,pest,insect
+MARGGR,Margarodes greeni,,Margarodes greeni,pest,insect
+MARGME,Dimargarodes meridionalis,,Dimargarodes meridionalis,pest,insect
+MARGPR,Ground pearls,,Margarodes prieskaensis,pest,insect
+MARGTR,Margarodes trimeni,,Margarodes trimeni,pest,insect
+MARGVI,Ground pearls,,Margarodes vitis,pest,insect
+MARGVR,Ground pearls,,Margarodes vredendalensis,pest,insect
+MAYEDE,Hessian fly,Hessenfliege,Mayetiola destructor,pest,insect
+MCCTAB,Composite thrips,,Microcephalothrips abdominalis,pest,insect
+MEGEGR,Sweet potato moth borer,,Megastes grandalis,pest,insect
+MEGEPU,Sweet potato moth borer,,Megastes pusialis,pest,insect
+MEGTUS,Asian bean thrips,,Megalurothrips usitatus,pest,insect
+MELGCH,Columbia root-knot nematode,,Meloidogyne chitwoodi,pest,nematode
+MELGCO,Coffee root rot nematode,,Meloidogyne coffeicola,pest,nematode
+MELGET,Root-knot nematode,,Meloidogyne ethiopica,pest,nematode
+MELGEX,Coffee root nematode,,Meloidogyne exigua,pest,nematode
+MELGFA,False Columbia root-knot nematode,,Meloidogyne fallax,pest,nematode
+MELGFL,Meloidogyne floridensis,,Meloidogyne floridensis,pest,nematode
+MELGGC,Rice root‐knot nematode,,Meloidogyne graminicola,pest,nematode
+MELGLC,Meloidogyne luci,,Meloidogyne luci,pest,nematode
+MELGMA,Apple root-knot nematode,,Meloidogyne mali,pest,nematode
+MELGMI,Meloidogyne minor,,Meloidogyne minor,pest,nematode
+MELGMY,Guava root-knot nematode,,Meloidogyne enterolobii,pest,nematode
+MELGNA,Barley root-knot nematode,,Meloidogyne naasi,pest,nematode
+MELGVI,Meloidogyne vitis,,Meloidogyne vitis,pest,nematode
+MELNCO,Common wireworm,,Melanotus communis,pest,insect
+METAHE,West Indian cane weevil,,Metamasius hemipterus,pest,insect
+METRBI,Golden tortoise beetle,,Charidotella bicolor,pest,insect
+METRCI,Green tortoise beetle,,Cassida circumdata,pest,insect
+MIRMV0,Alphanucleorhabdovirus zeairanense,,Alphanucleorhabdovirus zeairanense,disease,virus
+MLNMGM,Glume blotch,,Melanomma glumarum,disease,fungus
+MMCSV0,Maize mottle/chlorotic stunt virus,,Maize mottle/chlorotic stunt virus,disease,virus
+MNLCIN,Scurf,Schorf,Monilochaetes infuscans,disease,fungus
+MOLMCO,Molomea consolida,,Molomea consolida,pest,insect
+MONAAN,Monalonion annulipes,,Monalonion annulipes,pest,insect
+MONAAT,Leaf bug,,Monalonion  atratum,pest,insect
+MONABO,Monalonion bondari,,Monalonion bondari,pest,insect
+MONIFC,Brown rot,Braunfäule,Monilinia fructicola,disease,fungus
+MONIFG,Blossom blight,Blütendürre,Monilinia fructigena,disease,fungus
+MONIPO,Japanese brown rot,,Monilinia polystroma,disease,fungus
+MONNTA,Cassava mite,,Mononychellus tanajoa,pest,mite
+MONPRO,Pod rot,,Moniliophthora roreri,disease,fungus
+MRCV00,Mal de Río Cuarto,,Fijivirus cuartoense,disease,virus
+MRDV00,Fijivirus zeae,,Fijivirus zeae,disease,virus
+MSPV00,Stripe,,Tenuivirus zeae,disease,virus
+MSV000,Streak,,Mastrevirus storeyi,disease,virus
+MUSSNV,Yam bean borer,,Mussidia nigrivenella,pest,insect
+MYAV00,Carlavirus melonis,,Carlavirus melonis,disease,virus
+MYCECI,Eye spot,Schwarzblättrigkeit,Mycena citricolor,disease,fungus
+MYCOFI,Black leaf streak,Schwarze Sigatoka,Pseudocercospora fijiensis,disease,fungus
+MYCOLG,Flower blight,Ascochyta-Krankheit,Stagonosporopsis chrysanthemi,disease,fungus
+MYCOZM,Yellow leaf blight,Anthraknose,Didymella maydis,disease,fungus
+MYNDCR,Pallid cane leafhopper,,Haplaxius crudus,pest,insect
+MYSVV0,Orthotospovirus meloflavi,,Orthotospovirus meloflavi,disease,virus
+NACOBA,False root-knot nematode,,Nacobbus aberrans sensu lato,pest,nematode
+NAPOGY,Onion leaf miner,,Phytomyza gymnostoma,pest,insect
+NAUPXA,South American fruit tree weevil,,Naupactus xanthographus,pest,insect
+NECTGA,Eye rot,Krebs,Neonectria ditissima,disease,fungus
+NEOAHA,Neoaliturus haematoceps,,Neoaliturus haematoceps,pest,insect
+NEOLEL,Small tomato borer,,Neoleucinodes elegantalis,pest,insect
+NEOTFO,Onion aphid,,Neotoxoptera formosana,pest,insect
+NEOVIN,Karnal bunt,Indischer Brand,Tilletia indica,disease,fungus
+NEPHCI,Green rice leafhopper,Grüne japanische Reiszikade,Nephotettix cincticeps,pest,insect
+NEPHIM,Oriental green rice leafhopper,Zwergzikade,Nephotettix virescens,pest,insect
+NEPHNI,Rice leafhopper,,Nephotettix nigropictus,pest,insect
+NEPHPA,Nephotettix parvus,,Nephotettix parvus,pest,insect
+NILALU,Brown planthopper,Stirnhöckerzirpe,Nilaparvata lugens,pest,insect
+NPESRS,Neopestalotiopsis rosae,,Neopestalotiopsis rosae,disease,fungus
+NSILGL,Neosilba glaberrima,,Neosilba glaberrima,pest,insect
+NSILZA,Neosilba zadolicha,,Neosilba zadolicha,pest,insect
+NUMOPI,Pear driller,,Acrobasis pirivorella,pest,insect
+NYSIHU,Wheat bug,,Nysius huttoni,pest,insect
+ODOILO,Banana stem-borer weevil,,Odoiporus longicollis,pest,insect
+OEMOHI,Lemon tree borer,,Oemona hirta,pest,insect
+OFV000,Dichorhavirus orchidaceae,,Dichorhavirus orchidaceae,disease,virus
+OLIGCO,Red coffee mite,Rote Kaffeemilbe,Oligonychus coffeae,pest,mite
+OLIGPA,Persea mite,,Oligonychus perseae,pest,mite
+OLIGPE,Oligonychus peruvianus,,Oligonychus peruvianus,pest,mite
+OLIGPU,Table-grape red mite,Braune Avocadomilbe,Oligonychus punicae,pest,mite
+OMOPLE,Omophlus lepturoides,,Omophlus lepturoides,pest,insect
+OMPHAN,Sweet potato vine borer,,Omphisa anastomosalis,pest,insect
+ONCMFA,Oncometopia facialis,,Oncometopia facialis,pest,insect
+ONCMMI,Dechacona missionum,,Dechacona missionum,pest,insect
+ONCMUN,Oncometopia orbona,,Oncometopia orbona,pest,insect
+ONCOTH,Vascular streak dieback,,Rhizoctonia theobromae,disease,fungus
+OOSPOR,Blight,,Oospora oryzetorum,disease,fungus
+OOTHMU,Brown leaf beetle,,Ootheca mutabilis,pest,insect
+OPOGSC,Banana moth,Bananenmotte,Opogona sacchari,pest,insect
+ORCMCI,Australian citrus whitefly,,Orchamoplatus citri,pest,insect
+ORCMMA,Croton whitefly,,Orchamoplatus mammaeferus,pest,insect
+ORIEIS,Japanese leafhopper,,Orientus ishidae,pest,insect
+ORNXGU,Fruit leaf miner,Apfelblattrandmotte,Callisto coffeella,pest,insect
+ORSMV0,Oat red streak mosaic virus,,Oat red streak mosaic virus,disease,virus
+OSDV00,Fijivirus avenae,,Fijivirus avenae,disease,virus
+OTALLA,Milky snail,Milchige Schnecke,Otala lactea,pest,mollusc
+OTIOSU,Black vine weevil,Gefurchter Dickmaulrüssler,Otiorhynchus sulcatus,pest,insect
+OYDV00,Onion yellow dwarf,Zwiebelgelbstreifigkeit,Potyvirus cepae,disease,virus
+PACHOR,Rice stem gall midge,Reisgallmücke,Orseolia oryzae,pest,insect
+PACNAZ,Citrus weevil,,Pachnaeus azurescens,pest,insect
+PALEMA,Spotted crane fly,Gefleckte Schnake,Nephrotoma appendiculata,pest,insect
+PAMV00,Potexvirus marmoraucuba,,Potexvirus marmoraucuba,disease,virus
+PANYPL,Weevil borer,,Pantorhytes plutus,pest,insect
+PAPMV0,Mosaic die-back,,Potexvirus papayae,disease,virus
+PAPUIN,Taro beetle,,Papuana inermis,pest,insect
+PAPUSE,Taro beetle,,Papuana woodlarckiana,pest,insect
+PARLZI,Citrus parlatoria,Schwarztäfelchen,Parlatoria ziziphi,pest,insect
+PARNGU,Paddy skipper,Reisdickkopffalter,Parnara guttata,pest,insect
+PARSVI,Stinging caterpillar,,Parasa vivida,pest,insect
+PARYMI,Nesting whitefly,,Paraleyrodes minei,pest,insect
+PARZCO,Potato psyllid,Amerikanischer Kartoffelblattsauger,Bactericera cockerelli,pest,insect
+PBCOV0,Badnavirus alphananas,,Badnavirus alphananas,disease,virus
+PBCVD0,Blister canker,,Apscaviroid pustulapyri,disease,viroid
+PBRSV0,Andean calico,,Nepovirus solani,disease,virus
+PCFVD0,Pospiviroid parvicapsici,,Pospiviroid parvicapsici,disease,viroid
+PCMV00,Mosaic,,Trichovirus persicae,disease,virus
+PCV000,Peanut clump,,Pecluvirus arachidis,disease,virus
+PDMV00,Deforming mosaic,,Potato deforming mosaic virus (Argentina),disease,virus
+PDV000,Prune dwarf,Verzwergungsvirus,Ilarvirus PDV,disease,virus
+PECBPO,Pectobacterium polaris,,Pectobacterium polaris,disease,bacterium
+PECGSP,Pectobacterium sp.,,Pectobacterium sp.,disease,bacterium
+PEPGMV,Begomovirus capsicummusivi,,Begomovirus capsicummusivi,disease,virus
+PEPMTV,Pepper mild tigré virus,,Pepper mild tigré virus,disease,virus
+PEPMV0,Potexvirus pepini,,Potexvirus pepini,disease,virus
+PEPRSV,Tobravirus capsici,,Tobravirus capsici,disease,virus
+PERCCI,Milo disease,,Periconia circinata,disease,fungus
+PERKSA,Sugarcane leafhopper,Zuckerrohrzikade,Perkinsiella saccharicida,pest,insect
+PEROMA,Downy mildew,Falscher Mehltau,Peronospora manshurica,disease,oomycete
+PETHBE,Citrus leafhopper,,Penthimiola bella,pest,insect
+PEWBVY,Polerovirus PEWBVYV,,Polerovirus PEWBVYV,disease,virus
+PEZIAL,Bark canker,Bitterfäule,Neofabraea vagabunda,disease,fungus
+PEZIMA,Anthracnose,Fruchtfäule,Neofabraea malicorticis,disease,fungus
+PEZTKE,Kelly's citrus thrips,,Pezothrips kellyanus,pest,insect
+PHAEBR,Small cabbage beetle,,Phaedon brassicae,pest,insect
+PHAIBA,Leaf spot,Blattfleckenkrankheit,Passalora bataticola,disease,fungus
+PHAKPA,Rust,Rost,Phakopsora pachyrhizi,disease,fungus
+PHAOZE,Phalonia zephyrana,,Phalonia zephyrana,pest,insect
+PHENHI,Hibiscus mealybug,Hibiscusschmierlaus,Maconellicoccus hirsutus,pest,insect
+PHENMA,Cassava mealybug,,Phenacoccus manihoti,pest,insect
+PHENMK,Phenacoccus miruku,,Phenacoccus miruku,pest,insect
+PHENPR,Bougainvillea mealybug,,Phenacoccus peruvianus,pest,insect
+PHENSO,Solenopsis mealybug,,Phenacoccus solenopsis,pest,insect
+PHIAGR,Brown stem rot,,Cadophora gregata,disease,fungus
+PHLLAM,Rust,Rost,Neophysopella euvitis,disease,fungus
+PHLYCA,Vine calandra,,Phlyctinus callosus,pest,insect
+PHMBFR,Marginal chlorosis,,'Candidatus Phlomobacter fragariae',disease,bacterium
+PHMPOM,Root rot,Wurzelfäule,Phymatotrichopsis omnivora,disease,fungus
+PHOMAN,Black blight,,Stagonosporopsis andigena,disease,fungus
+PHOMEF,Gangrene,Phoma-Fäule,Boeremia foveata,disease,fungus
+PHOMGL,Blight,,Didymella glomerata,disease,fungus
+PHOPSC,Black root rot,Schwarze Wurzelfäule,Diaporthe sclerotioides,disease,fungus
+PHOPTH,Branch canker,,Diaporthe theae,disease,fungus
+PHRDMU,Phyrdenus muriceus,,Phyrdenus muriceus,pest,insect
+PHTOHE,Eggplant budworm,Tabakstengelbohrer,Scrobipalpa aptatella,pest,insect
+PHTOOP,Potato moth,Kartoffelmotte,Phthorimaea operculella,pest,insect
+PHYDMA,Brown spot,Braunfleckenkrankheit,Physoderma maydis,disease,fungus
+PHYEAT,Cabbage flea beetle,Schwarzer Erdfloh,Phyllotreta atra,pest,insect
+PHYECR,Cabbage flea beetle,Gewöhnlicher Erdfloh,Phyllotreta cruciferae,pest,insect
+PHYNCI,Citrus leaf miner,Citrusminiermotte,Phyllocnistis citrella,pest,insect
+PHYNVI,Grapevine leaf miner,,Phyllocnistis vitegenella,pest,insect
+PHYOPI,Physalospora canker,Krebs,Botryosphaeria kuwatsukai,disease,fungus
+PHYORH,Black rot,Kapselfäule,Lasiodiplodia theobromae,disease,fungus
+PHYP01,Tomato big bud phytoplasma,,Tomato big bud phytoplasma,disease,phytoplasma
+PHYP07,'Candidatus Phytoplasma hispanicum',,'Candidatus Phytoplasma hispanicum',disease,phytoplasma
+PHYP19,Clover yellow edge phytoplasma,,Clover yellow edge phytoplasma,disease,phytoplasma
+PHYP29,Peach yellows,,Peach yellows phytoplasma,disease,phytoplasma
+PHYP30,Rosette,,Peach rosette phytoplasma,disease,phytoplasma
+PHYP39,Little leaf,,Sweet potato little leaf phytoplasma,disease,phytoplasma
+PHYP40,Witches' broom,,Sweet potato witches' broom phytoplasma,disease,phytoplasma
+PHYP64,Flavescence dorée,Goldgelbe Vergilbung,Grapevine flavescence dorée phytoplasma,disease,phytoplasma
+PHYP77,Buckland valley grapevine yellows phytoplasma,,Buckland valley grapevine yellows phytoplasma,disease,phytoplasma
+PHYPAA,Yellow crinkle,,'Candidatus Phytoplasma australasiaticum',disease,phytoplasma
+PHYPAE,Apical leafroll,,'Candidatus Phytoplasma americanum',disease,phytoplasma
+PHYPAF,Witches' broom,,'Candidatus Phytoplasma aurantifolia',disease,phytoplasma
+PHYPAS,AY,,'Candidatus Phytoplasma asteris',disease,phytoplasma
+PHYPAU,Australian grapevine yellows,,'Candidatus Phytoplasma australiense',disease,phytoplasma
+PHYPFG,Yellows diseased strawberry,,'Candidatus Phytoplasma fragariae',disease,phytoplasma
+PHYPFR,Yellows,,'Candidatus Phytoplasma fraxini',disease,phytoplasma
+PHYPMA,Proliferation,Hexenbesenwuchs des Apfels,'Candidatus Phytoplasma mali',disease,phytoplasma
+PHYPNO,Banana wilt disease,,'Candidatus Phytoplasma noviguineense',disease,phytoplasma
+PHYPOR,Yellow dwarf,,'Candidatus Phytoplasma oryzae',disease,phytoplasma
+PHYPPH,Witches' broom,,'Candidatus Phytoplasma phoenicium',disease,phytoplasma
+PHYPPN,X-disease,,'Candidatus Phytoplasma pruni',disease,phytoplasma
+PHYPPR,Chlorotic leafroll,Chlorotisches Blattrollen,'Candidatus Phytoplasma prunorum',disease,phytoplasma
+PHYPPY,Decline,Birnenverfall,'Candidatus Phytoplasma pyri',disease,phytoplasma
+PHYPRU,Rubus stunt,,'Candidatus Phytoplasma rubi',disease,phytoplasma
+PHYPSO,Stolbur,Vergilbungskrankheit der Rebe,'Candidatus Phytoplasma solani',disease,phytoplasma
+PHYPTR,Proliferation,,'Candidatus Phytoplasma trifolii',disease,phytoplasma
+PHYPZI,Witches' broom,,'Candidatus Phytoplasma ziziphi',disease,phytoplasma
+PHYRMA,Black spot,Blattschorf,Phyllachora maydis,disease,fungus
+PHYSSL,Fruit blotch,Rußfleckenkrankheit,Phyllosticta solitaria,disease,fungus
+PHYTCC,Collar rot,Fruchtfäule,Phytophthora cactorum,disease,oomycete
+PHYTCN,Heart rot,Phytophthora-Wurzelfäule,Phytophthora cinnamomi,disease,oomycete
+PHYTCO,Gummosis,Braunfäule,Phytophthora citrophthora,disease,oomycete
+PHYTCP,Blight,Fäule,Phytophthora capsici,disease,oomycete
+PHYTCR,Damping-off,Wurzelfäule,Phytophthora cryptogea,disease,oomycete
+PHYTER,Pink rot,Rotfäule,Phytophthora erythroseptica,disease,oomycete
+PHYTFR,Red core,Rote Wurzelfäule,Phytophthora fragariae,disease,oomycete
+PHYTFU,Root rot,Wurzelfäule,Phytophthora rubi,disease,oomycete
+PHYTIN,Late blight,Braunfäule,Phytophthora infestans,disease,oomycete
+PHYTMS,Root rot,Stengelfäule,Phytophthora sojae,disease,oomycete
+PHYTNP,Blight,Auflaufkrankheit,Phytophthora nicotianae,disease,oomycete
+PHYTRA,Sudden oak death,,Phytophthora ramorum,disease,oomycete
+PHYVV0,Begomovirus capsicumhuastecoense,,Begomovirus capsicumhuastecoense,disease,virus
+PHYYRU,Cabbage leaf miner,Blumenkohlminierfliege,Phytomyza rufipes,pest,insect
+PIERBR,Cabbage caterpillar,Großer Kohlweißling,Pieris brassicae,pest,insect
+PLAAST,Omnivorous leaf roller,,Platynota stultana,pest,insect
+PLADBR,Club root,Knotensucht,Plasmodiophora brassicae,disease,protist
+PLANKE,Common coffee mealybug,Afrikanische Kaffeeschmierlaus,Planococcus kenyae,pest,insect
+PLANLI,Coffee mealybug,Asiatische Kaffeeschmierlaus,Planococcus lilacinus,pest,insect
+PLASHA,Downy mildew,Falscher Mehltau,Plasmopara halstedii,disease,oomycete
+PLEOBJ,Black leg,Herzfäule,Neocamarosporium betae,disease,fungus
+PLMVD0,Latent mosaic,,Pelamoviroid latenspruni,disease,viroid
+PLRV00,Potato leafroll virus,Blattrollvirus,Polerovirus PLRV,disease,virus
+PLSCPU,Skin spot,Tüpfelfleckenkrankheit,Polyscytalum pustulans,disease,fungus
+PLSOCO,Plesiommata corniculata,,Plesiommata corniculata,pest,insect
+PLSOMO,Plesiommata mollicella,,Plesiommata mollicella,pest,insect
+PLTPMU,Megaplatypus mutatus,,Megaplatypus mutatus,pest,insect
+PLTPPA,Euplatypus parallelus,,Euplatypus parallelus,pest,insect
+PMTV00,Potato mop-top,,Pomovirus solani,disease,virus
+PMWAV1,Ampelovirus unananas,,Ampelovirus unananas,disease,virus
+PMWAV2,Ampelovirus duananas,,Ampelovirus duananas,disease,virus
+PMWAV3,Ampelovirus triananas,,Ampelovirus triananas,disease,virus
+PNRSV0,Stecklenberger disease,Stecklenberger Krankheit,Ilarvirus PNRSV,disease,virus
+PNSTLE,Reed glass-winged cicada,Schilf-Glasflügelzikade,Pentastiridius leporinus,pest,insect
+POCZCH,Pochazia chinensis,,Pochazia chinensis,pest,insect
+POCZSH,Brown winged cicada,,Pochazia shantungensis,pest,insect
+POLS00,Potato leaflet stunt agent,,Potato leaflet stunt agent,disease,virus
+POLYBO,Grape berry moth,Heuwurm,Lobesia botrana,pest,insect
+POMACA,Channeled apple snail,,Pomacea canaliculata,pest,mollusc
+POMAIN,Island apple snail,,Pomacea maculata,pest,mollusc
+POMF00,Potato marginal flavescence agent,,Potato marginal flavescence agent,disease,bacterium
+POOPCO,Poophilus costalis,,Poophilus costalis,pest,insect
+POPIJA,Japanese beetle,Japankäfer,Popillia japonica,pest,insect
+POPTR0,Potato purple-top roll agent,,Potato purple-top roll agent,disease,bacterium
+PORPTR,Porphyrophora tritici,Kleinasiatische Weizenwurzelschildlaus,Porphyrophora tritici,pest,insect
+POTLV0,Carlavirus latensolani,,Carlavirus latensolani,disease,virus
+POTRSV,Torradovirus nanorugosum,,Torradovirus nanorugosum,disease,virus
+PPV000,Pox,Scharka-Virus,Potyvirus plumpoxi,disease,virus
+PRABMY,Myrica whitefly,,Parabemisia myricae,pest,insect
+PRATCO,Root lesion nematode,,Pratylenchus coffeae,pest,nematode
+PRAYCI,Citrus flower moth,Citrusmotte,Prays citri,pest,insect
+PRAYEN,Citrus rind borer,,Prays endocarpa,pest,insect
+PRAYOL,Olive moth,Olivenmotte,Prays oleae,pest,insect
+PRBD00,Bud drop,,Pear bud drop agent,disease,virus
+PRDILO,Citrus gall midge,,Prodiplosis longifila,pest,insect
+PREMLA,Andean potato weevil,,Premnotrypes latithorax,pest,insect
+PREMSA,Andean potato weevil,,Premnotrypes sanfordi,pest,insect
+PREMSO,Andean potato weevil,,Premnotrypes solani,pest,insect
+PREMSU,Andean potato weevil,,Premnotrypes suturicallus,pest,insect
+PREMVO,Andean potato weevil,,Premnotrypes vorax,pest,insect
+PRMV00,Rosette mosaic,,Nepovirus persicae,disease,virus
+PRODER,Southern armyworm,,Spodoptera eridania,pest,insect
+PRODLI,Cluster caterpillar,Baumwollblattraupe,Spodoptera litura,pest,insect
+PRODOR,Yellow-striped armyworm,,Spodoptera ornithogalli,pest,insect
+PRODPR,Western yellow-striped armyworm,,Spodoptera praefica,pest,insect
+PROETR,Larger grain borer,Großer Kornbohrer,Prostephanus truncatus,pest,insect
+PROSPO,Dark-headed rice borer,Schwarzköpfiger Reisstengelbohrer,Chilo polychrysus,pest,insect
+PRSCMA,Downy mildew,Falscher Mehltau,Peronosclerospora maydis,disease,oomycete
+PRSCPH,Downy mildew,,Peronosclerospora philippinensis,disease,oomycete
+PRSCSA,Downy mildew,,Peronosclerospora sacchari,disease,oomycete
+PRSCSO,Downy mildew,Falscher Mehltau,Peronosclerospora sorghi,disease,oomycete
+PSDMAC,Bacterial fruit blotch,,Acidovorax citrulli,disease,bacterium
+PSDMAD,Bacterial leaf spot,Blattfleckenkrankheit,Robbsia andropogonis,disease,bacterium
+PSDMAM,Bacterial canker,,Pseudomonas amygdali,disease,bacterium
+PSDMAV,Bacterial leaf blight,,Acidovorax avenae,disease,bacterium
+PSDMCI,Bacterial blight,,Pseudomonas cichorii,disease,bacterium
+PSDMCO,Halo blight,Fleckenbakteriose,Pseudomonas syringae pv. coronafaciens,disease,bacterium
+PSDMGL,Bacterial blight,Blattfleckenkrankheit,Pseudomonas savastanoi pv. glycinea,disease,bacterium
+PSDMMP,Bacterial leaf blight,Bakterienbrand,Pseudomonas syringae pv. morsprunorum,disease,bacterium
+PSDMMS,Leaf blight,Welke,Pseudomonas marginalis pv. marginalis,disease,bacterium
+PSDMPE,Bacterial dieback,,Pseudomonas syringae pv. persicae,disease,bacterium
+PSDMPI,Bacterial blight,Stengelbrand,Pseudomonas syringae pv. pisi,disease,bacterium
+PSDMS1,Bacterial wilt,,Ralstonia solanacearum race 1 (no longer in use),disease,bacterium
+PSDMS2,Moko disease,,Ralstonia solanacearum race 2 (no longer in use),disease,bacterium
+PSDMS3,Brown rot,Braunfäule der Kartoffel,Ralstonia solanacearum race 3 (no longer in use),disease,bacterium
+PSDMSA,Bacterial canker,Krebs,Pseudomonas savastanoi pv. savastanoi,disease,bacterium
+PSDMVF,Greasy canker,,Pseudomonas viridiflava,disease,bacterium
+PSDTDE,Pseudotheraptus devastans,,Pseudotheraptus devastans,pest,insect
+PSDTWA,Coconut bug,,Pseudotheraptus wayi,pest,insect
+PSEAPE,Mulberry scale,Mandelschildlaus,Pseudaulacaspis pentagona,pest,insect
+PSECCO,White peach scale,Bananenschildlaus,Pseudococcus comstocki,pest,insect
+PSECGA,Citrophilus mealybug,,Pseudococcus calceolariae,pest,insect
+PSECNJ,West African cocoa mealybug,Westafrikanische Kakaoschmierlaus,Planococcoides njalensis,pest,insect
+PSECOB,Obscure mealybug,Affinis-Schmierlaus,Pseudococcus viburni,pest,insect
+PSEDSE,Ear-eating caterpillar,Asiatische Reiseule,Mythimna separata,pest,insect
+PSEYPE,Avocado lace bug,,Pseudacysta perseae,pest,insect
+PSILRO,Carrot fly,Eisenmade,Chamaepsila rosae,pest,insect
+PSPHBA,Root rot,,Pseudophaeolus baudonii,disease,fungus
+PSPZTR,Red fire disease,Roter Brenner,Pseudopeziza tracheiphila,disease,fungus
+PSTVD0,Spindle tuber,Spindelknollenkrankheit,Pospiviroid fusituberis,disease,viroid
+PSYICH,Cabbage stem flea beetle,Rapserdfloh,Psylliodes chrysocephala,pest,insect
+PSYLCI,Mango shoot psyllid,,Apsylla cistellata,pest,insect
+PSYLME,Cacopsylla melanoneura,,Cacopsylla melanoneura,pest,insect
+PSYLPI,Pear psylla,Birnenblattfloh,Cacopsylla pyri,pest,insect
+PTACLO,Paratachardina silvestri,,Paratachardina silvestri,pest,insect
+PUCCAL,Rust,Rost,Puccinia allii,disease,fungus
+PUCCCO,Crown rust,Kronenrost,Puccinia coronata,disease,fungus
+PUCCGR,Black stem rust,Rost,Puccinia graminis,disease,fungus
+PUCCPT,Common rust,Rost,Puccinia pittieriana,disease,fungus
+PUNCCH,Mexican corn cyst nematode,,Punctodera chalcoensis,pest,nematode
+PVA000,Mild mosaic,,Potyvirus atuberosi,disease,virus
+PVB000,Nepovirus betasolani,,Nepovirus betasolani,disease,virus
+PVH000,Carlavirus chisolani,,Carlavirus chisolani,disease,virus
+PVP000,Carlavirus pisolani,,Carlavirus pisolani,disease,virus
+PVS000,Carlavirus sigmasolani,,Carlavirus sigmasolani,disease,virus
+PVT000,Tepovirus tafsolani,,Tepovirus tafsolani,disease,virus
+PVV000,Potyvirus vetuberosi,,Potyvirus vetuberosi,disease,virus
+PVX000,Potato mottle,Kartoffelvirus X,Potexvirus ecspotati,disease,virus
+PVY000,Potato mottle,Kartoffelvirus Y,Potyvirus yituberosi,disease,virus
+PVYN00,Potato virus Y tobacco veinal necrosis strain,,Potato virus Y tobacco veinal necrosis strain,disease,virus
+PVYNTN,Necrotic ring spot,,Potato virus Y tuber necrosis strain,disease,virus
+PYDV00,Yellow dwarf,,Alphanucleorhabdovirus tuberosum,disease,virus
+PYMV00,Begomovirus tuberosi,,Begomovirus tuberosi,disease,virus
+PYRIOR,Blast,Brusone-Krankheit,Pyricularia oryzae,disease,fungus
+PYRIOT,MoT,,Pyricularia oryzae Triticum lineage,disease,fungus
+PYRUNU,Corn moth,Hirsezünsler,Ostrinia nubilalis,pest,insect
+PYTHIR,Black vascular necrosis,Gefässbündelkrankheit,Pythium irregulare,disease,oomycete
+PYTHMY,Brown root rot,,Pythium myriotylum,disease,oomycete
+PYTHSP,Pythium sp.,,Pythium sp.,disease,oomycete
+PYV000,SB-22,,Potato yellowing virus,disease,virus
+PYVV00,Yellow vein,,Crinivirus flavisolani,disease,virus
+PZSV00,Anulavirus PZSV,,Anulavirus PZSV,disease,virus
+QUADPE,Pernicious scale,Kalifornische Schildlaus,Comstockaspis perniciosa,pest,insect
+RADOCI,Citrus burrowing nematode,,Radopholus similis citrus race,pest,nematode
+RADOSI,Burrowing nematode,,Radopholus similis,pest,nematode
+RAFFLA,Laurel wilt,,Harringtonia lauricola,disease,fungus
+RALSPS,Bacterial wilt,,Ralstonia pseudosolanacearum,disease,bacterium
+RALSSC,Banana blood disease,,Ralstonia syzygii subsp. celebesensis,disease,bacterium
+RALSSI,Ralstonia syzygii subsp. indonesiensis,,Ralstonia syzygii subsp. indonesiensis,disease,bacterium
+RALSSL,Brown rot,Braunfäule der Kartoffel,Ralstonia solanacearum,disease,bacterium
+RALSSO,Bacterial wilt,Bakterienwelke,Ralstonia solanacearum species complex,disease,bacterium
+RALSSY,Banana blood disease,,Ralstonia syzygii,disease,bacterium
+RAOIIN,Red palm mite,,Raoiella indica,pest,mite
+RBDV00,Symptomless decline,,Idaeovirus rubi,disease,virus
+RBSDV0,Fijivirus alporyzae,,Fijivirus alporyzae,disease,virus
+RDV000,Rice dwarf,Reisverzwergungs-Virus,Phytoreovirus alphaoryzae,disease,virus
+REPTPA,Reptalus panzeri,,Reptalus panzeri,pest,insect
+RESSCI,Citrus fruit midge,,Resseliella citrifrugis,pest,insect
+RGDV00,Rice gall dwarf,,Phytoreovirus betaoryzae,disease,virus
+RGSV00,Tenuivirus oryzabrevis,,Tenuivirus oryzabrevis,disease,virus
+RHACJA,Japanese cherry fruit fly,,Euphranta japonica,pest,insect
+RHAGCE,Cherry fruit fly,Kirschenfruchtfliege,Rhagoletis cerasi,pest,insect
+RHAGCI,White-banded cherry fruit fly,,Rhagoletis cingulata,pest,insect
+RHAGFA,Black cherry fruit fly,,Rhagoletis fausta,pest,insect
+RHAGIN,Western cherry fruit fly,,Rhagoletis indifferens,pest,insect
+RHAGME,Blueberry maggot,,Rhagoletis mendax,pest,insect
+RHAGPO,Apple maggot,Apfelfliege,Rhagoletis pomonella,pest,insect
+RHAGSU,Walnut husk maggot,,Rhagoletis suavis,pest,insect
+RHBV00,White leaf disease,,Tenuivirus oryzalbae,disease,virus
+RHCDVI,Spotted necrosis,,Rhacodiella vitis,disease,fungus
+RHGPTU,Tucuman weevil,,Rhigopsidius tucumanus,pest,insect
+RHIEIN,Wet wood termite,,Schedorhinotermes intermedius,pest,insect
+RHIOHI,Root mealybug,,Ripersiella hibisci,pest,insect
+RHIZSO,Black scurf,Pockenkrankheit,Rhizoctonia solani,disease,fungus
+RHSMLA,Sweet potato weevil,,Rhyssomatus landeiroi,pest,insect
+RHSMSC,Sweet potato weevil,,Rhyssomatus sculpturatus,pest,insect
+RICASC,Ricania speculum,,Ricania speculum,pest,insect
+RIOL00,Orange leaf,,Rice orange leaf agent,disease,virus
+RLCV00,Leaf curl,,Raspberry leaf curl virus,disease,virus
+ROSLBU,Black root rot,Stammfäule,Dematophora bunodes,disease,fungus
+ROSLNE,White root rot,Wurzelfäule,Dematophora necatrix,disease,fungus
+ROSLPE,Black root rot,,Dematophora pepo,disease,fungus
+ROTYRE,Reniform nematode,,Rotylenchulus reniformis,pest,nematode
+RPLV00,Raspberry latent virus,,Raspberry latent virus,disease,virus
+RPRSV0,Ring spot,Pfeffinger Krankheit,Nepovirus rubi,disease,virus
+RRSV00,Rice ragged stunt,,Oryzavirus oryzae,disease,virus
+RSNV00,Benyvirus oryzae,,Benyvirus oryzae,disease,virus
+RSV000,Rice stripe,,Tenuivirus oryzaclavatae,disease,virus
+RTBV00,Rice tungro,,Tungrovirus oryzae,disease,virus
+RUSLSO,South American potato psyllid,,Russelliana solanicola,pest,insect
+RYMV00,Sobemovirus RYMV,,Sobemovirus RYMV,disease,virus
+RYSV00,Alphanucleorhabdovirus oryzae,,Alphanucleorhabdovirus oryzae,disease,virus
+SAHLSI,Brown capsid,Kakaorindenwanze,Sahlbergella singularis,pest,insect
+SAISNI,Nigra scale,Schwarze Napfschildlaus,Parasaissetia nigra,pest,insect
+SAPECN,Round-headed apple-tree borer,Rundköpfiger Apfelbaumbohrer,Saperda candida,pest,insect
+SARMOR,Sheath rot,Blattscheidenfäule,Sarocladium oryzae,disease,fungus
+SBDV00,Luteovirus glycinis,,Luteovirus glycinis,disease,virus
+SBWMV0,Soil-borne mosaic,Bodenbürtiger Weizenmosaikvirus,Furovirus tritici,disease,virus
+SCAPLI,Scaphoideus titanus,,Scaphoideus titanus,pest,insect
+SCFAV0,Strawberry chlorotic fleck,,Closterovirus fragariae,disease,virus
+SCHOBI,Nutgrass armyworm,Gelber Reisbohrer,Scirpophaga incertulas,pest,insect
+SCIPAU,Sugarcane top borer,Spitzenbohrer,Scirpophaga nivella,pest,insect
+SCIPIN,White stem borer,Weißer Reisstengelbohrer,Scirpophaga innotata,pest,insect
+SCITAU,South African citrus thrips,Zitrusblasenfuß,Scirtothrips aurantii,pest,insect
+SCITCI,Citrus thrips,Kakaothrips,Scirtothrips citri,pest,insect
+SCITDO,Yellow tea thrips,Nordindischer Teeblasenfuß,Scirtothrips dorsalis,pest,insect
+SCITMG,Mango thrips,,Scirtothrips mangiferae,pest,insect
+SCITPE,Avocado thrips,,Scirtothrips perseae,pest,insect
+SCITSI,Banana rust thrips,,Chaetanaphothrips signipennis,pest,insect
+SCLECA,Sclerotinia blight,,Ciborinia camelliae,disease,fungus
+SCLEMI,Sclerotinia disease,Halsfäule,Sclerotinia minor,disease,fungus
+SCLESC,Cottony rot,Pelzfäule,Sclerotinia sclerotiorum,disease,fungus
+SCLESQ,Leaf blight,Zwiebelfäule,Botryotinia squamosa,disease,fungus
+SCLOCE,White rot,Mehlkrankheit,Stromatinia cepivora,disease,fungus
+SCLORO,Collar rot,Sklerotienkrankheit,Athelia rolfsii,disease,fungus
+SCLPST,Downy mildew,,Peronosclerospora spontanea,disease,oomycete
+SCMV00,Sugarcane mosaic,Zuckerrohr Mosaikvirus,Potyvirus sacchari,disease,virus
+SCOLMU,Smaller European elm bark beetle,Kleiner Ulmensplintkäfer,Scolytus multistriatus,pest,insect
+SCOLSH,Banded elm bark beetle,,Scolytus schevyrewi,pest,insect
+SCOTLU,Black rice bug,Schwarze japanische Reiswanze,Scotinophara lurida,pest,insect
+SCPHMA,Crazy top,Falscher Mehltau,Sclerophthora macrospora,disease,oomycete
+SCPHRZ,Brown stripe downy mildew,,Sclerophthora rayssiae,disease,oomycete
+SCRV00,Crinkle,,Alphacytorhabdovirus fragariarugosus,disease,virus
+SDV000,Dwarf disease,,Sadwavirus citri,disease,virus
+SEPTAM,Melanose,Melanose,Septoria ampelina,disease,fungus
+SEPTCI,Leaf spot,,Septoria citri,disease,fungus
+SEPTGL,Brown spot,Braunfleckenkrankheit,Septoria glycines,disease,fungus
+SEPTLI,Septoria limonum,,Septoria limonum,disease,fungus
+SEPTLM,Annular leaf spot,,Septoria malagutii,disease,fungus
+SERRMA,Serratia marcescens,,Serratia marcescens,disease,bacterium
+SERRUR,Cucurbit yellow vine agent,,Serratia ureilytica,disease,bacterium
+SESACA,Maize stalk borer,Afrikanischer Stengelbohrer,Sesamia calamistis,pest,insect
+SESACR,Durra stem borer,Hirsestengelbohrer,Sesamia cretica,pest,insect
+SESAIN,Pink borer,Violetter Stengelbohrer,Sesamia inferens,pest,insect
+SESAUN,Maize shoot borer,,Sesamia uniformis,pest,insect
+SIBOSA,Sibovia sagata,,Sibovia sagata,pest,insect
+SINOCO,False powder-post beetle,,Sinoxylon unidentatum,pest,insect
+SITDMO,Orange wheat blossom midge,Orangerote Weizengallmücke,Sitodiplosis mosellana,pest,insect
+SLCV00,Leaf curl,,Begomovirus cucurbitapeponis,disease,virus
+SLENRU,Cacao thrips,Kakaothrips,Selenothrips rubrocinctus,pest,insect
+SLRSV0,Latent ring spot,,Stralarivirus fragariae,disease,virus
+SMYEV0,Mild yellow edge,,Potexvirus fragariae,disease,virus
+SNSV00,Ilarvirus SNSV,,Ilarvirus SNSV,disease,virus
+SOGAFU,White-backed planthopper,Stirnhöckerzirpe,Sogatella furcifera,pest,insect
+SOGAOR,Rice delphacid,Amerikanische Reiszikade,Tagosodes orizicola,pest,insect
+SONEGR,Sonesimia grossa,,Sonesimia grossa,pest,insect
+SOPCVE,Sophronica ventralis,,Sophronica ventralis,pest,insect
+SPCSV0,Crinivirus ipomeae,,Crinivirus ipomeae,disease,virus
+SPFMV0,Internal cork disease,,Potyvirus batataplumei,disease,virus
+SPHAAR,Scab,,Elsinoë arachidis,disease,fungus
+SPHAPE,Scab,,Elsinoë perseae,disease,fungus
+SPIRCI,Stubborn disease,,Spiroplasma citri,disease,phytoplasma
+SPIRKU,Stunt,,Spiroplasma kunkelii,disease,phytoplasma
+SPMMV0,Mild mottle,,Ipomovirus lenisbatatae,disease,virus
+SPODLI,Cotton leafworm,Afrikanischer Baumwollwurm,Spodoptera littoralis,pest,insect
+SPODMA,Grass armyworm,Reissateule,Spodoptera mauritia,pest,insect
+SPONSU,Corky scab,Pulverschorf,Spongospora subterranea,disease,protist
+SPPHOB,Cane weevil borer,,Rhabdoscelus obscurus,pest,insect
+SQMV00,Comovirus cucurbitae,,Comovirus cucurbitae,disease,virus
+SQVYVX,Ipomovirus cucurbitavenaflavi,,Ipomovirus cucurbitavenaflavi,disease,virus
+SRMV00,Potyvirus sorghitessellati,,Potyvirus sorghitessellati,disease,virus
+STEHHA,Coffee berry borer,Kaffeebeerenkäfer,Hypothenemus hampei,pest,insect
+STENCA,Avocado seed moth,,Stenoma catenifer,pest,insect
+STENDE,Cacao fruit and shoot borer,,Stenoma decora,pest,insect
+STEPPY,Azalea lace bug,Azaleennetzwanze,Stephanitis pyrioides,pest,insect
+STEPTA,Takeya lace bug,Andromeda-Wanze,Stephanitis takeyai,pest,insect
+STERPU,Silver blight,Bleiglanz,Chondrostereum purpureum,disease,fungus
+STGSCR,Stagonosporopsis crystalliniformis,,Stagonosporopsis crystalliniformis,disease,fungus
+STLCV0,Strawberry latent C virus,,Strawberry latent C virus,disease,virus
+STRALO,Peacock fly,,Strauzia longipennis,pest,insect
+STREIP,Soft rot,,Streptomyces ipomoeae,disease,bacterium
+STRESP,Streptomyces sp.,,Streptomyces sp.,disease,bacterium
+STRLU,Common mealie witchweed,Rotes Zauberkraut,Striga asiatica,pest,parasitic plant
+SVBV00,Vein banding,Adernmosaik der Erdbeere,Caulimovirus venafragariae,disease,virus
+SYNCEN,Black scab,Krebs,Synchytrium endobioticum,disease,fungus
+SYWB00,Witches' broom,,Strawberry witches' broom phytoplasma,disease,phytoplasma
+TACYQU,Apple curculio,Amerikanischer Apfelrüssler,Anthonomus quadrigibbus,pest,insect
+TAPARU,Tapajosa rubromarginata,,Tapajosa rubromarginata,pest,insect
+TAPHBU,Leaf blister,Blasenkrankheit,Taphrina bullata,disease,fungus
+TASVD0,Pospiviroid apicimpeditum,,Pospiviroid apicimpeditum,disease,viroid
+TATOAU,White cabbage butterfly,,Tatochila autodice,pest,insect
+TBRV00,Ring spot,Buschbohnenringflecken,Nepovirus nigranuli,disease,virus
+TBSV00,Mottled crinkle,,Tombusvirus lycopersici,disease,virus
+TCDVD0,Pospiviroid chloronani,,Pospiviroid chloronani,disease,viroid
+TCSV00,Orthotospovirus tomatoflavi,,Orthotospovirus tomatoflavi,disease,virus
+TECASO,Central American potato tuber worm,Guatemala-Kartoffelmotte,Tecia solanivora,pest,insect
+TEPN00,Phloem necrosis,,Tea phloem necrosis agent,disease,virus
+TETLAU,Japanese laurel whitefly,,Aleuroclava aucubae,pest,insect
+TETLPE,Red-banded whitefly,,Tetraleurodes perseae,pest,insect
+TETREV,Red spider mite,,Tetranychus evansi,pest,mite
+TETRFI,Tetranychus fijiensis,,Tetranychus fijiensis,pest,mite
+TETRME,Mexican spider mite,,Tetranychus mexicanus,pest,mite
+TETRPA,Pacific mite,,Tetranychus pacificus,pest,mite
+TETTFE,Bothrogonia ferruginea,,Bothrogonia ferruginea,pest,insect
+TFDAV0,Temfrudevirus temperatum,,Temfrudevirus temperatum,disease,virus
+TGMV00,Begomovirus solanumaureimusivi,,Begomovirus solanumaureimusivi,disease,virus
+THEBPI,Sandhill snail,Mittelmeersandschnecke,Theba pisana,pest,mollusc
+THECBA,Fruit borer caterpillar,,Strymon megarus,pest,insect
+THECEC,Larger lantana butterfly,Nierenfleckfalter,Tmolus echion,pest,insect
+THEKMI,Leaf rust,Blaubeerrost,Pucciniastrum minimum,disease,fungus
+THIEBA,Black root rot,Schwarzbeinigkeit,Berkeleyomyces basicola,disease,fungus
+THPHSO,Smut,Brand,Thecaphora solani,disease,fungus
+THRIAN,Cabbage thrips,Frühjahrsackerblasenfuß,Thrips angusticeps,pest,insect
+THRIHA,Hawaiian flower thrips,,Thrips hawaiiensis,pest,insect
+THRIIM,Plague thrips,,Thrips imaginis,pest,insect
+THRIOR,Paddy thrips,Reisblasenfuß,Stenchaetothrips biformis,pest,insect
+THRIPL,Palm thrips,,Thrips palmi,pest,insect
+THRIPV,Tobacco thrips,,Thrips parvispinus,pest,insect
+THRISE,Tobacco thrips,,Thrips setosus,pest,insect
+TICV00,Crinivirus contagichlorosis,,Crinivirus contagichlorosis,disease,virus
+TILLBA,Black smut,Schwarzbrand,Tilletia barclayana,disease,fungus
+TILLCA,Common bunt,Hartbrand,Tilletia caries,disease,fungus
+TILLCO,Dwarf bunt,Zwergbrand,Tilletia controversa,disease,fungus
+TIRAPL,Banana fruit caterpillar,,Tiracola plagiata,pest,insect
+TLCRV0,Begomovirus solanumflavi,,Begomovirus solanumflavi,disease,virus
+TMV000,Tobacco mosaic,Tabakmosaikvirus,Tobamovirus tabaci,disease,virus
+TNV000,Augusta disease,,Tobacco necrosis virus,disease,virus
+TOANV0,Torradovirus marchitezum,,Torradovirus marchitezum,disease,virus
+TOBRFV,Tobamovirus fructirugosum,,Tobamovirus fructirugosum,disease,virus
+TOCHV0,Chocolate spot,,Tomato chocolàte virus,disease,virus
+TOCV00,Crinivirus tomatichlorosis,,Crinivirus tomatichlorosis,disease,virus
+TODLCV,Tomato dwarf leaf curl virus,,Tomato dwarf leaf curl virus,disease,virus
+TOFBV0,Blunervirus solani,,Blunervirus solani,disease,virus
+TOLCND,Begomovirus solanumdelhiense,,Begomovirus solanumdelhiense,disease,virus
+TOLCSI,Begomovirus solanumsinaloaense,,Begomovirus solanumsinaloaense,disease,virus
+TOMAPO,Spotted spittlebug,,Aeneolamia contigua,pest,insect
+TOMMOV,Ipomovirus lycopersici,,Ipomovirus lycopersici,disease,virus
+TOMMV0,Tobamovirus maculatessellati,,Tobamovirus maculatessellati,disease,virus
+TOMOTV,Begomovirus solanumtainoense,,Begomovirus solanumtainoense,disease,virus
+TOMOV0,Begomovirus solanumvariati,,Begomovirus solanumvariati,disease,virus
+TORSV0,Eola rasp leaf,,Nepovirus lycopersici,disease,virus
+TORTPO,Apple leaf roller,,Epiphyas postvittana,pest,insect
+TORTPR,Carnation leaf roller,Mittelmeernelkenwickler,Cacoecimorpha pronubana,pest,insect
+TOSRV0,Begomovirus solanumseverugosi,,Begomovirus solanumseverugosi,disease,virus
+TOTV00,Torradovirus lycopersici,,Torradovirus lycopersici,disease,virus
+TOXOCI,Brown citrus aphid,Braune Citrusblattlaus,Aphis citricidus,pest,insect
+TOYVSV,Deforming mosaic,,Begomovirus solanumflavusvenae,disease,virus
+TRACFR,Fruit rot,Fruchtfäule,Trachysphaera fructigena,disease,oomycete
+TRCASE,Rice hispid,Afrikanisches Reisigelkäferchen,Trichispa sericea,pest,insect
+TRCDAF,Trichoderma afroharzianum,,Trichoderma afroharzianum,disease,fungus
+TRIAAB,Banded-winged whitefly,,Trialeurodes abutiloneus,pest,insect
+TRIARI,Castor bean whitefly,,Trialeurodes ricini,pest,insect
+TRIHVI,Stubby root nematode,,Trichodorus viruliferus,pest,nematode
+TRIZER,Citrus psyllid,Ostafrikanischer Zitrusblattfloh,Trioza erytreae,pest,insect
+TRIZTE,Onion psyllid,Zwiebelblattsauger,Bactericera tremblayi,pest,insect
+TROGGA,Khapra beetle,Khapra-Käfer,Trogoderma granarium,pest,insect
+TRSV00,Ring spot,Ringfleckenvirus,Nepovirus nicotianae,disease,virus
+TRV000,Tobravirus tabaci,,Tobravirus tabaci,disease,virus
+TSV000,Stunt,,Ilarvirus TSV,disease,virus
+TSVP00,Tobacco streak ilarvirus potato strain,,Tobacco streak ilarvirus potato strain,disease,virus
+TSWV00,Spotted wilt,Bronzefleckenkrankheit,Orthotospovirus tomatomaculae,disease,virus
+TYLCSV,Begomovirus solanumflavusardiniaense,,Begomovirus solanumflavusardiniaense,disease,virus
+TYLCV0,Begomovirus coheni,,Begomovirus coheni,disease,virus
+TYLESE,Citrus nematode,Orangenwurzelnematode,Tylenchulus semipenetrans,pest,nematode
+TYLOBR,Cabbage borer,,Tyloderma brassicae,pest,insect
+TYLRCL,Stunt nematode,,Tylenchorhynchus claytoni,pest,nematode
+TZSV00,Orthotospovirus tomatozonae,,Orthotospovirus tomatozonae,disease,virus
+UNASCI,Citrus snow scale,Schneeweiße Citrusschildlaus,Unaspis citri,pest,insect
+UNASYA,Arrowhead scale,,Unaspis yanonensis,pest,insect
+UROCAG,Flag smut,Blattstreifenbrand,Urocystis agropyri,disease,fungus
+UROCCE,Smut,Brand,Urocystis magica,disease,fungus
+UROMVF,Rust,Rost,Uromyces viciae-fabae,disease,fungus
+USTIAL,Ustilago allii,,Ustilago allii,disease,fungus
+VALSCE,Dieback,,Cytospora ceratosperma,disease,fungus
+VALSMA,Dieback,Baumsterben,Cytospora mali,disease,fungus
+VASALY,Tomato russet mite,Tomatenmilbe,Aculops lycopersici,pest,mite
+VERTAA,Verticillium wilt,Welke,Verticillium alboatrum sensu lato,disease,fungus
+VERTDA,Verticillium wilt,Welke,Verticillium dahliae,disease,fungus
+VERTNO,Verticillium nonalfalfae,,Verticillium nonalfalfae,disease,fungus
+VINSST,Glassy star scale,Sternschildlaus,Ceroplastes stellifer,pest,insect
+VITEVI,Grapevine leaf louse,Reblaus,Daktulosphaira vitifoliae,pest,insect
+VSD000,Csp,,Vascular streak dieback agent,disease,fungus
+WCHMV0,Furovirus chinense,,Furovirus chinense,disease,virus
+WCLAV1,Coguvirus citrulli,,Coguvirus citrulli,disease,virus
+WCLAV2,Coguvirus henanense,,Coguvirus henanense,disease,virus
+WHPV00,Emaravirus tritici,,Emaravirus tritici,disease,virus
+WMCSV0,Begomovirus citrulli,,Begomovirus citrulli,disease,virus
+WMSMOV,Orthotospovirus citrullomaculosi,,Orthotospovirus citrullomaculosi,disease,virus
+WYLV00,Closterovirus flavitritici,,Closterovirus flavitritici,disease,virus
+WYS000,Wheat yellowing stripe agent,,Wheat yellowing stripe agent,disease,bacterium
+XANTAA,Xanthomonas euvesicatoria pv. allii,,Xanthomonas euvesicatoria pv. allii,disease,bacterium
+XANTAF,Bacterial leaf blight,,Xanthomonas arboricola pv. fragariae,disease,bacterium
+XANTAM,Bacterial blight,,Xylophilus ampelinus,disease,bacterium
+XANTAU,Cancrosis B (B strains),,Xanthomonas citri pv. aurantifolii,disease,bacterium
+XANTAV,Bacterial leaf spot,,Xanthomonas axonopodis pv. vesicatoria (no longer in use),disease,bacterium
+XANTCI,Asiatic citrus canker (A strains),Bakterienkrebs,Xanthomonas citri pv. citri,disease,bacterium
+XANTCR,Bacterial leaf blight,,Xanthomonas hortorum pv. carotae,disease,bacterium
+XANTCV,Leaf spot,,Xanthomonas citri pv. viticola,disease,bacterium
+XANTEU,Bacterial spot,Bakterielle Schwarzfleckenkrankheit,Xanthomonas euvesicatoria pv. euvesicatoria,disease,bacterium
+XANTFR,Angular leaf spot,Eckige Blattfleckenkrankheit,Xanthomonas fragariae,disease,bacterium
+XANTGA,Bacterial spot,Bakterielle Schwarzfleckenkrankheit,Xanthomonas hortorum pv. gardneri,disease,bacterium
+XANTHO,Bacterial streak,Blattfleckenbakteriose,Xanthomonas vasicola pv. holcicola,disease,bacterium
+XANTMN,Bacterial blight,Bakterielle Blattkrankheit,Xanthomonas phaseoli pv. manihotis,disease,bacterium
+XANTMU,Bacterial wilt,,Xanthomonas vasicola pv. musacearum,disease,bacterium
+XANTOR,Bacterial blight,Bakterieller Blattbrand,Xanthomonas oryzae pv. oryzae,disease,bacterium
+XANTPC,Xanthomonas prunicola,,Xanthomonas prunicola,disease,bacterium
+XANTPF,Bacterial spot,Bakterielle Schwarzfleckenkrankheit,Xanthomonas euvesicatoria pv. perforans,disease,bacterium
+XANTPH,Bacterial leaf pustule,Bakterielle Bohnenbrand,Xanthomonas phaseoli pv. phaseoli,disease,bacterium
+XANTPN,Bacterial leaf spot,,Xanthomonas axonopodis pv. poinsettiicola,disease,bacterium
+XANTPR,Bacterial canker,Blattfleckenbakteriose,Xanthomonas arboricola pv. pruni,disease,bacterium
+XANTTO,Bacterial leaf streak,,Xanthomonas oryzae pv. oryzicola,disease,bacterium
+XANTTR,Black chaff,Bakterienbrand,Xanthomonas translucens pv. translucens,disease,bacterium
+XANTTU,Bacterial leaf streak,,Xanthomonas translucens pv. undulosa,disease,bacterium
+XANTVE,Bacterial leaf spot,Bakterielle Schwarzfleckenkrankheit,Xanthomonas vesicatoria,disease,bacterium
+XIPHAA,Tobacco ring nematode,,Xiphinema americanum sensu stricto,pest,nematode
+XIPHBC,Xiphinema bricolense,,Xiphinema bricolense,pest,nematode
+XIPHCA,Xiphinema californicum,,Xiphinema californicum,pest,nematode
+XIPHRI,Xiphinema rivesi,,Xiphinema rivesi,pest,nematode
+XYBIAL,Xyleborinus attenuatus,,Xyleborinus attenuatus,pest,insect
+XYLBCR,Asian ambrosia beetle,,Xylosandrus crassiusculus,pest,insect
+XYLBFE,Black twig borer,,Xyleborus ferrugineus,pest,insect
+XYLBFO,Euwallacea fornicatus sensu lato,,Euwallacea fornicatus sensu lato,pest,insect
+XYLBGE,Smaller alder bark beetle,Japanischer Nutzholzborkenkäfer,Xylosandrus germanus,pest,insect
+XYLBGR,Redbay ambrosia beetle,,Xyleborus glabratus,pest,insect
+XYLBNE,Xyleborus neivai,,Xyleborus neivai,pest,insect
+XYLBPE,Sugarcane ambrosia beetle,,Xyleborus perforans,pest,insect
+XYLEFA,Leaf scorch,,Xylella fastidiosa,disease,bacterium
+XYLEFF,Pierce's disease,,Xylella fastidiosa subsp. fastidiosa,disease,bacterium
+XYLEFM,Leaf scald,,Xylella fastidiosa subsp. multiplex,disease,bacterium
+XYLEFP,Citrus variegated chlorosis agent,,Xylella fastidiosa subsp. pauca,disease,bacterium
+XYLEFS,Leaf scald,,Xylella fastidiosa subsp. sandyi,disease,bacterium
+XYLOCH,Tiger longicorn beetle,,Xylotrechus chinensis,pest,insect
+XYLONM,Namangan longhorn beetle,,Xylotrechus namanganensis,pest,insect
+XYLOPY,Grape borer,,Xylotrechus pyrrhoderus,pest,insect
+XYLOQP,Coffee stem borer,Indischer Kaffeebohrer,Xylotrechus quadripes,pest,insect
+XYLSCO,Black coffee twig borer,Schwarzer Kaffeezweigbohrer,Xylosandrus compactus,pest,insect
+XYLSMO,Java brown coffee borer,Brauner Kaffeezweigbohrer,Xylosandrus morigerus,pest,insect
+XYLSMU,Camphor shot borer,,Cnestus mutilatus,pest,insect
+ZAPRIN,African fig fly,,Zaprionus indianus,pest,insect
+ZAPRTU,Zaprionus tuberculatus,,Zaprionus tuberculatus,pest,insect
+ZEUZCO,Red twig borer,Roter Kaffeebohrer,Zeuzera coffeae,pest,insect
+ZLCV00,Orthotospovirus cucurbichlorosis,,Orthotospovirus cucurbichlorosis,disease,virus
+ZONOEL,Pepper maggot,,Zonosemata electa,pest,insect
+ZYMV00,Potyvirus cucurbitaflavitesselati,,Potyvirus cucurbitaflavitesselati,disease,virus

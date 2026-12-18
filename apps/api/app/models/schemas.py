@@ -23,6 +23,12 @@ class PoDOut(BaseModel):
     type: str
     description: str | None = None
     image_url: str | None = None
+    name_de: str | None = None
+    organism_group: str | None = None
+    eppo_code: str | None = None
+    eppo_url: str | None = None
+    source: str | None = None
+    host_class: str | None = None  # only set when filtered by plant_id
 
 class MeasureOut(BaseModel):
     measure_id: int

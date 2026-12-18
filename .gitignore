@@ -226,3 +226,6 @@ dist/
 #supabase cli
 supabase/.temp/
 supabase/.branches/
+
+# EPPO API raw cache (re-downloadable, EPPO content is not ours to publish)
+apps/api/data/eppo/raw/

@@ -10,7 +10,7 @@ ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
 class Settings(BaseSettings):
     # Supabase: Project Settings -> Database -> Connection string -> "Session pooler"
     DATABASE_URL: str
-    CORS_ORIGINS: list[str] = ["http://localhost:5173"]
+    CORS_ORIGINS: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
     # EPPO Global Database API, free key from https://data.eppo.int
     EPPO_API_KEY: str | None = None
