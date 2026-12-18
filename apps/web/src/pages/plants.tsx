@@ -13,15 +13,19 @@ function hideBrokenImage(e: React.SyntheticEvent<HTMLImageElement>) {
     e.currentTarget.style.visibility = "hidden";
 }
 
-function PlantCard({ plant, onOpen, index }: { plant: Plant; onOpen: (p: Plant) => void; index: number }) {
+// Crop groups get their own card colour, so the grid shows at a glance what kind of crop each one is.
+function cropGroup(type?: string | null) {
+    if (!type) return "other";
+    if (type === "fruit") return "fruit";
+    if (type.includes("cereal")) return "cereal";
+    if (type.includes("vegetable") || type === "legume") return "veg";
+    return "other";
+}
+
+function PlantCard({ plant, onOpen }: { plant: Plant; onOpen: (p: Plant) => void }) {
     return (
-        <button
-            onClick={() => onOpen(plant)}
-            className="plant-card"
-            style={{ animationDelay: `${index * 60}ms` }}
-        >
+        <button onClick={() => onOpen(plant)} className="plant-card" data-group={cropGroup(plant.plant_type)}>
             <div className="plant-card-image-container">
-                <div className="plant-card-image-bg" />
                 <img
                     src={plantImageUrl(plant.plant_id)}
                     alt={plant.common_name}
@@ -145,10 +149,9 @@ export default function PlantsBrowse() {
             <div className="plants-container">
                 <header className="plants-header">
                     <div>
-                        <div className="plants-badge">Plant Library</div>
-                        <h1>Your plants</h1>
+                        <h1>Plants</h1>
                         <p className="plants-subtitle">
-                            Browse your plant collection and check up on their health anytime.
+                            {allPlants.length || "All"} crops. Open one to see which pests and diseases attack it.
                         </p>
                     </div>
 
@@ -196,12 +199,11 @@ export default function PlantsBrowse() {
 
                 {!loading && !error && (
                     <div className="plants-grid">
-                        {plants.map((p, index) => (
+                        {plants.map((p) => (
                             <PlantCard
                                 key={p.plant_id}
                                 plant={p}
                                 onOpen={openPlant}
-                                index={index}
                             />
                         ))}
                     </div>
