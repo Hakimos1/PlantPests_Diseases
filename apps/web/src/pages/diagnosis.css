@@ -1061,6 +1061,7 @@ section.diagnosis-preview-card {
     right: 1rem;
     width: 40px;
     height: 40px;
+    padding: 0;
     border: none;
     background: rgba(0, 0, 0, 0.05);
     border-radius: 50%;
