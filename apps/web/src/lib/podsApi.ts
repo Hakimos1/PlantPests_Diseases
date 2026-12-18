@@ -1,0 +1,40 @@
+import { API_BASE } from "./api";
+
+export type PodType = "pest" | "disease";
+
+export type PodHost = {
+    plant_id: number;
+    common_name: string;
+    plant_type?: string | null;
+    host_class?: string | null;
+};
+
+export type Pod = {
+    pest_disease_id: number;
+    name: string;
+    scientific_name?: string | null;
+    type: PodType;
+    name_de?: string | null;
+    organism_group?: string | null;
+    eppo_code?: string | null;
+    eppo_url?: string | null;
+    hosts: PodHost[];
+};
+
+export type PodSearchResult = { total: number; items: Pod[] };
+
+export async function searchPods(
+    params: { query: string; type: PodType | null; limit: number },
+    signal?: AbortSignal,
+): Promise<PodSearchResult> {
+    const url = new URL(`${API_BASE}/pestordisease/search`);
+    url.searchParams.set("query", params.query);
+    if (params.type) url.searchParams.set("type", params.type);
+    url.searchParams.set("limit", String(params.limit));
+
+    const res = await fetch(url.toString(), { signal });
+    if (!res.ok) {
+        throw new Error(`Failed to search pests and diseases: ${res.status}`);
+    }
+    return (await res.json()) as PodSearchResult;
+}

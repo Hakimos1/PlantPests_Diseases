@@ -37,6 +37,9 @@ export default function Header() {
                     <NavLink to="/plants" className={navClass}>
                         Browse Plants
                     </NavLink>
+                    <NavLink to="/pests" className={navClass}>
+                        Pests &amp; Diseases
+                    </NavLink>
                     <NavLink
                         to="/diagnosis"
                         className={({ isActive }) => `nav-link nav-primary ${isActive ? 'active' : ''}`}
