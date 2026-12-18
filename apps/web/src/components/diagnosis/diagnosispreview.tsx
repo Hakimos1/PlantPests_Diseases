@@ -2,7 +2,6 @@ import { useState } from "react";
 import type { DiagnosisState } from "../../types/diagnosis";
 import type { DiagnoseOut, DiagnoseMatch } from "../../lib/diagnoseApi";
 import DiseaseDetailModal from "./DiseaseDetailModal";
-import { cropGroup } from "../../lib/cropGroup";
 import { usePlants } from "../../hooks/usePlants";
 
 type Props = {
@@ -65,7 +64,7 @@ export default function DiagnosisPreview({ value, result }: Props) {
                 <h2 className="section-title">Your check</h2>
             </div>
 
-            <div className={selectedPlant ? `plant-hero crop-${cropGroup(plant?.plant_type)}` : "plant-hero plant-hero-empty"}>
+            <div className={selectedPlant ? "plant-hero" : "plant-hero plant-hero-empty"}>
                 {value.plantId && (
                     <div className="plant-image-container">
                         <img

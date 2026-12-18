@@ -95,13 +95,14 @@
 }
 
 .pod-type-pest {
-    background: #fde7b0;
-    color: #854d0e;
+    background: var(--color-leaf-dark);
+    color: #ffffff;
 }
 
 .pod-type-disease {
-    background: #fbd5e0;
-    color: #9d174d;
+    background: #ffffff;
+    color: var(--color-leaf-darker);
+    box-shadow: inset 0 0 0 1.5px var(--color-leaf-light);
 }
 
 .pod-group {
@@ -141,7 +142,7 @@
 }
 
 .host-chip-more {
-    background: #f0fdf4;
+    background: transparent;
     color: var(--color-text-muted);
 }
 

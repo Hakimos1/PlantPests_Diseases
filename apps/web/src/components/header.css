@@ -8,7 +8,7 @@
     z-index: 100;
     padding: 0.85rem 1.5rem;
     background: #ffffff;
-    border-bottom: 2px solid rgba(34, 197, 94, 0.12);
+    border-bottom: 2px solid rgba(53, 139, 89, 0.12);
     box-shadow: none;
     animation: slideDown 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
@@ -46,7 +46,7 @@
 }
 
 .header-brand:hover {
-    background: rgba(34, 197, 94, 0.1);
+    background: rgba(53, 139, 89, 0.1);
     transform: translateY(-3px) scale(1.02);
     box-shadow: none;
 }
@@ -91,19 +91,19 @@
 }
 
 .nav-link:hover {
-    background: rgba(34, 197, 94, 0.12);
+    background: rgba(53, 139, 89, 0.12);
     color: var(--color-leaf-dark);
     transform: translateY(-3px);
     box-shadow: none;
 }
 
 .nav-link.active {
-    background: rgba(34, 197, 94, 0.15);
+    background: rgba(53, 139, 89, 0.15);
     color: var(--color-leaf-dark);
 }
 
 .nav-primary {
-    background: #16a34a;
+    background: #2e7b4e;
     color: white !important;
     box-shadow: none;
     position: relative;
@@ -111,13 +111,13 @@
 }
 
 .nav-primary:hover {
-    background: #15803d;
+    background: #296542;
     transform: translateY(-4px) scale(1.03);
     box-shadow: none;
 }
 
 .nav-primary.active {
-    background: #166534;
+    background: #225336;
 }
 
 .header-back {
@@ -136,7 +136,7 @@
 }
 
 .header-back:hover {
-    background: rgba(34, 197, 94, 0.1);
+    background: rgba(53, 139, 89, 0.1);
     border-color: var(--color-border-hover);
     transform: translateY(-2px);
     box-shadow: var(--shadow-soft);

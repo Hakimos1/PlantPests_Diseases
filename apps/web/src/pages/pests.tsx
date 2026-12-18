@@ -3,7 +3,6 @@ import { Link, useSearchParams } from "react-router-dom";
 import Modal from "../components/Modal";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import { usePodSearch } from "../hooks/usePodSearch";
-import { cropGroup } from "../lib/cropGroup";
 import type { Pod, PodHost, PodType } from "../lib/podsApi";
 import "./plants.css";
 import "./pests.css";
@@ -43,7 +42,7 @@ function PodCard({ pod, onOpen }: { pod: Pod; onOpen: (p: Pod) => void }) {
             {pod.hosts.length > 0 ? (
                 <div className="pod-card-hosts">
                     {shown.map((h) => (
-                        <span key={h.plant_id} className={`host-chip crop-${cropGroup(h.plant_type)}`}>
+                        <span key={h.plant_id} className="host-chip">
                             {h.common_name}
                         </span>
                     ))}
@@ -66,7 +65,7 @@ function HostList({ title, hosts }: { title: string; hosts: PodHost[] }) {
                     <Link
                         key={h.plant_id}
                         to={`/plants?plant=${h.plant_id}`}
-                        className={`host-chip host-chip-link crop-${cropGroup(h.plant_type)}`}
+                        className="host-chip host-chip-link"
                     >
                         {h.common_name}
                     </Link>

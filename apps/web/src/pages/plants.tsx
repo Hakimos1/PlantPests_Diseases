@@ -2,7 +2,6 @@ import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Modal from "../components/Modal";
 import { usePlants } from "../hooks/usePlants";
-import { cropGroup } from "../lib/cropGroup";
 import type { Plant } from "../lib/plantsApi";
 import "./plants.css";
 
@@ -16,7 +15,7 @@ function hideBrokenImage(e: React.SyntheticEvent<HTMLImageElement>) {
 
 function PlantCard({ plant, onOpen }: { plant: Plant; onOpen: (p: Plant) => void }) {
     return (
-        <button onClick={() => onOpen(plant)} className={`plant-card crop-${cropGroup(plant.plant_type)}`}>
+        <button onClick={() => onOpen(plant)} className="plant-card">
             <div className="plant-card-image-container">
                 <img
                     src={plantImageUrl(plant.plant_id)}
@@ -42,7 +41,7 @@ function PlantCard({ plant, onOpen }: { plant: Plant; onOpen: (p: Plant) => void
 
 function PlantModal({ plant, onClose }: { plant: Plant; onClose: () => void }) {
     return (
-        <Modal onClose={onClose} backdropClassName="modal-overlay" className={`modal-card crop-${cropGroup(plant.plant_type)}`} labelledBy="plant-modal-title">
+        <Modal onClose={onClose} backdropClassName="modal-overlay" className="modal-card" labelledBy="plant-modal-title">
                 <div className="modal-header">
                     <div>
                         <h2 id="plant-modal-title" className="modal-title">{plant.common_name}</h2>

@@ -74,7 +74,7 @@
 /* form card */
 section.diagnosis-form-card {
     background: #ffffff;
-    border: 2px solid rgba(34, 197, 94, 0.2);
+    border: 2px solid rgba(53, 139, 89, 0.2);
     border-radius: var(--radius-bubble);
     padding: 2rem;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -83,7 +83,7 @@ section.diagnosis-form-card {
 }
 
 section.diagnosis-form-card:hover {
-    border-color: rgba(34, 197, 94, 0.35);
+    border-color: rgba(53, 139, 89, 0.35);
     transform: translateY(-4px);
     box-shadow: 0 16px 50px rgba(0, 0, 0, 0.25), 0 6px 16px rgba(0, 0, 0, 0.12);
 }
@@ -91,7 +91,7 @@ section.diagnosis-form-card:hover {
 /* preview card */
 section.diagnosis-preview-card {
     background: #ffffff;
-    border: 2px solid rgba(168, 85, 247, 0.2);
+    border: 2px solid rgba(118, 189, 147, 0.2);
     border-radius: var(--radius-bubble);
     padding: 2rem;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -121,8 +121,8 @@ section.diagnosis-preview-card {
 
 /* quick filters */
 .quick-filters {
-    background: rgba(192, 132, 252, 0.05);
-    border: 2px solid rgba(168, 85, 247, 0.18);
+    background: rgba(172, 212, 189, 0.05);
+    border: 2px solid rgba(118, 189, 147, 0.18);
     border-radius: var(--radius-lg);
     padding: 1.5rem;
     margin-top: 1.25rem;
@@ -151,7 +151,7 @@ section.diagnosis-preview-card {
 .bubbly-select {
     width: 100%;
     padding: 0.85rem 2.75rem 0.85rem 1.125rem;
-    border: 2px solid rgba(34, 197, 94, 0.2);
+    border: 2px solid rgba(53, 139, 89, 0.2);
     border-radius: var(--radius-md);
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2315803d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center, rgba(255, 255, 255, 0.97);
     font-size: 0.9375rem;
@@ -164,13 +164,13 @@ section.diagnosis-preview-card {
 }
 
 .bubbly-select:hover {
-    border-color: rgba(34, 197, 94, 0.35);
+    border-color: rgba(53, 139, 89, 0.35);
 }
 
 .bubbly-select:focus {
     outline: none;
     border-color: var(--color-leaf);
-    box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.15);
+    box-shadow: 0 0 0 5px rgba(53, 139, 89, 0.15);
 }
 
 /* textarea */
@@ -178,7 +178,7 @@ section.diagnosis-preview-card {
     width: 100%;
     min-height: 130px;
     padding: 1.125rem 1.25rem;
-    border: 2px solid rgba(34, 197, 94, 0.2);
+    border: 2px solid rgba(53, 139, 89, 0.2);
     border-radius: var(--radius-lg);
     background: #ffffff;
     font-size: 0.9375rem;
@@ -197,7 +197,7 @@ section.diagnosis-preview-card {
 .bubbly-textarea:focus {
     outline: none;
     border-color: var(--color-leaf);
-    box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.12);
+    box-shadow: 0 0 0 5px rgba(53, 139, 89, 0.12);
 }
 
 /* form action buttons container */
@@ -230,7 +230,7 @@ section.diagnosis-preview-card {
     flex: 1;
     width: 100%;
     padding: 1.1rem 1.75rem;
-    background: #16a34a;
+    background: #2e7b4e;
     border: none;
     border-radius: var(--radius-lg);
     color: white;
@@ -266,9 +266,9 @@ section.diagnosis-preview-card {
 .btn-clear {
     padding: 0.7rem 1.1rem;
     background: #ffffff;
-    border: 2px solid rgba(168, 85, 247, 0.25);
+    border: 2px solid rgba(118, 189, 147, 0.25);
     border-radius: var(--radius-md);
-    color: var(--color-purple-dark);
+    color: var(--color-leaf-dark);
     font-size: 0.875rem;
     font-weight: 600;
     cursor: pointer;
@@ -280,8 +280,8 @@ section.diagnosis-preview-card {
 }
 
 .btn-clear:hover {
-    background: rgba(168, 85, 247, 0.08);
-    border-color: rgba(168, 85, 247, 0.4);
+    background: rgba(118, 189, 147, 0.08);
+    border-color: rgba(118, 189, 147, 0.4);
     transform: translateY(-3px);
     box-shadow: none;
 }
@@ -301,7 +301,7 @@ section.diagnosis-preview-card {
 
 .plant-hero-empty {
     background: transparent;
-    border: 2px dashed rgba(34, 197, 94, 0.35);
+    border: 2px dashed rgba(53, 139, 89, 0.35);
 }
 
 .plant-image-container {
@@ -360,8 +360,8 @@ section.diagnosis-preview-card {
     align-items: center;
     gap: 0.4rem;
     padding: 0.55rem 1rem;
-    background: #f2fdf6;
-    border: 2px solid rgba(34, 197, 94, 0.18);
+    background: #f5faf7;
+    border: 2px solid rgba(53, 139, 89, 0.18);
     border-radius: var(--radius-pill);
     font-size: 0.8125rem;
     box-shadow: none;
@@ -370,7 +370,7 @@ section.diagnosis-preview-card {
 
 .filter-chip:hover {
     transform: translateY(-3px);
-    border-color: rgba(34, 197, 94, 0.35);
+    border-color: rgba(53, 139, 89, 0.35);
 }
 
 .filter-chip-label {
@@ -386,8 +386,8 @@ section.diagnosis-preview-card {
 /* symptoms box */
 .symptoms-box {
     padding: 1.125rem;
-    background: #e9fcf3;
-    border: 2px solid rgba(34, 197, 94, 0.18);
+    background: #eff6f2;
+    border: 2px solid rgba(53, 139, 89, 0.18);
     border-radius: var(--radius-md);
     margin-top: 1.25rem;
 }
@@ -439,8 +439,8 @@ section.diagnosis-preview-card {
 
 /* top result card */
 .result-card-top {
-    background: #e0fce9;
-    border: 2px solid rgba(34, 197, 94, 0.35);
+    background: #e9f3ed;
+    border: 2px solid rgba(53, 139, 89, 0.35);
     border-radius: var(--radius-bubble);
     padding: 1.5rem;
     margin-bottom: 1.25rem;
@@ -463,7 +463,7 @@ section.diagnosis-preview-card {
 .result-badge-top {
     display: inline-block;
     padding: 0.45rem 0.9rem;
-    background: #166534;
+    background: #225336;
     border-radius: var(--radius-pill);
     font-size: 0.8rem;
     font-weight: 700;
@@ -515,7 +515,7 @@ section.diagnosis-preview-card {
 
 .likelihood-bar {
     height: 12px;
-    background: rgba(34, 197, 94, 0.15);
+    background: rgba(53, 139, 89, 0.15);
     border-radius: var(--radius-pill);
     overflow: hidden;
     box-shadow: none;
@@ -523,7 +523,7 @@ section.diagnosis-preview-card {
 
 .likelihood-fill {
     height: 100%;
-    background: #22c55e;
+    background: #358b59;
     border-radius: var(--radius-pill);
     transition: width 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
     box-shadow: none;
@@ -535,7 +535,7 @@ section.diagnosis-preview-card {
     padding: 1.125rem;
     background: #ffffff;
     border-radius: var(--radius-md);
-    border: 1px solid rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(53, 139, 89, 0.12);
 }
 
 .why-match-compact {
@@ -581,24 +581,24 @@ section.diagnosis-preview-card {
 
 .measure-chip {
     padding: 0.55rem 1rem;
-    background: #f5ebff;
-    border: 2px solid rgba(168, 85, 247, 0.22);
+    background: #f2f8f5;
+    border: 2px solid rgba(118, 189, 147, 0.22);
     border-radius: var(--radius-pill);
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--color-purple-dark);
+    color: var(--color-leaf-dark);
     transition: transform var(--transition-bounce), border-color var(--transition-fast);
 }
 
 .measure-chip:hover {
     transform: translateY(-3px);
-    border-color: rgba(168, 85, 247, 0.45);
+    border-color: rgba(118, 189, 147, 0.45);
 }
 
 /* other result cards */
 .result-card {
     background: #ffffff;
-    border: 2px solid rgba(168, 85, 247, 0.15);
+    border: 2px solid rgba(118, 189, 147, 0.15);
     border-radius: var(--radius-lg);
     padding: 1.25rem;
     margin-bottom: 1rem;
@@ -622,7 +622,7 @@ section.diagnosis-preview-card {
 
 .result-card:hover {
     transform: translateY(-5px);
-    border-color: rgba(168, 85, 247, 0.3);
+    border-color: rgba(118, 189, 147, 0.3);
     box-shadow: none;
 }
 
@@ -643,11 +643,11 @@ section.diagnosis-preview-card {
 .result-likelihood-badge {
     flex-shrink: 0;
     padding: 0.375rem 0.75rem;
-    background: rgba(192, 132, 252, 0.08);
+    background: rgba(172, 212, 189, 0.08);
     border-radius: var(--radius-pill);
     font-size: 0.875rem;
     font-weight: 700;
-    color: var(--color-purple-dark);
+    color: var(--color-leaf-dark);
 }
 
 /* error message */
@@ -721,7 +721,7 @@ section.diagnosis-preview-card {
     align-items: center;
     gap: 0.75rem;
     padding: 0.75rem 2.75rem 0.75rem 0.875rem;
-    border: 2px solid rgba(34, 197, 94, 0.2);
+    border: 2px solid rgba(53, 139, 89, 0.2);
     border-radius: var(--radius-md);
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2315803d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center, rgba(255, 255, 255, 0.97);
     font-size: 0.9375rem;
@@ -733,20 +733,20 @@ section.diagnosis-preview-card {
 }
 
 .plant-select-trigger:hover {
-    border-color: rgba(34, 197, 94, 0.35);
+    border-color: rgba(53, 139, 89, 0.35);
 }
 
 .plant-select-trigger:focus {
     outline: none;
     border-color: var(--color-leaf);
-    box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.15);
+    box-shadow: 0 0 0 5px rgba(53, 139, 89, 0.15);
 }
 
 .plant-select-icon {
     width: 32px;
     height: 32px;
     border-radius: 6px;
-    background: #d3f9e8;
+    background: #dfede5;
     object-fit: cover;
     flex-shrink: 0;
 }
@@ -764,7 +764,7 @@ section.diagnosis-preview-card {
     max-height: 280px;
     overflow-y: auto;
     background: #ffffff;
-    border: 2px solid rgba(34, 197, 94, 0.25);
+    border: 2px solid rgba(53, 139, 89, 0.25);
     border-radius: var(--radius-md);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
     z-index: 100;
@@ -793,16 +793,16 @@ section.diagnosis-preview-card {
 }
 
 .plant-select-option:hover {
-    background: rgba(34, 197, 94, 0.08);
+    background: rgba(53, 139, 89, 0.08);
 }
 
 .plant-select-option.selected {
-    background: rgba(34, 197, 94, 0.15);
+    background: rgba(53, 139, 89, 0.15);
 }
 
 .plant-select-option.highlighted {
-    background: rgba(34, 197, 94, 0.1);
-    outline: 2px solid rgba(34, 197, 94, 0.4);
+    background: rgba(53, 139, 89, 0.1);
+    outline: 2px solid rgba(53, 139, 89, 0.4);
     outline-offset: -2px;
 }
 
@@ -810,7 +810,7 @@ section.diagnosis-preview-card {
     width: 36px;
     height: 36px;
     border-radius: 6px;
-    background: #d3f9e8;
+    background: #dfede5;
     object-fit: cover;
     flex-shrink: 0;
 }
@@ -825,7 +825,7 @@ section.diagnosis-preview-card {
     width: 100%;
     padding: 0.75rem 1rem;
     border: none;
-    border-bottom: 1px solid rgba(34, 197, 94, 0.15);
+    border-bottom: 1px solid rgba(53, 139, 89, 0.15);
     font-size: 0.9375rem;
     background: transparent;
     outline: none;
@@ -1034,8 +1034,8 @@ section.diagnosis-preview-card {
     display: flex;
     gap: 1.5rem;
     padding: 2rem;
-    background: #e3fdec;
-    border-bottom: 1px solid rgba(34, 197, 94, 0.15);
+    background: #ecf4ef;
+    border-bottom: 1px solid rgba(53, 139, 89, 0.15);
 }
 
 .disease-modal-image {
@@ -1072,13 +1072,14 @@ section.diagnosis-preview-card {
 }
 
 .disease-type-badge.disease {
-    background: #fde68a;
-    color: #92400e;
+    background: #ffffff;
+    color: var(--color-leaf-darker);
+    box-shadow: inset 0 0 0 1.5px var(--color-leaf-light);
 }
 
 .disease-type-badge.pest {
-    background: #fecaca;
-    color: #991b1b;
+    background: var(--color-leaf-dark);
+    color: #ffffff;
 }
 
 .disease-modal-title {
@@ -1101,13 +1102,13 @@ section.diagnosis-preview-card {
     line-height: 1.6;
     margin: 0;
     padding-top: 0.5rem;
-    border-top: 1px solid rgba(34, 197, 94, 0.15);
+    border-top: 1px solid rgba(53, 139, 89, 0.15);
 }
 
 .disease-modal-confidence {
     padding: 1rem 1.5rem;
-    background: rgba(34, 197, 94, 0.05);
-    border-bottom: 1px solid rgba(34, 197, 94, 0.1);
+    background: rgba(53, 139, 89, 0.05);
+    border-bottom: 1px solid rgba(53, 139, 89, 0.1);
 }
 
 .disease-modal-confidence-header {
@@ -1125,14 +1126,14 @@ section.diagnosis-preview-card {
 
 .disease-modal-confidence-bar {
     height: 10px;
-    background: rgba(34, 197, 94, 0.15);
+    background: rgba(53, 139, 89, 0.15);
     border-radius: var(--radius-pill);
     overflow: hidden;
 }
 
 .disease-modal-confidence-fill {
     height: 100%;
-    background: #22c55e;
+    background: #358b59;
     border-radius: var(--radius-pill);
     transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -1165,7 +1166,7 @@ section.diagnosis-preview-card {
 .disease-modal-about {
     margin-top: 1.25rem;
     padding: 1rem;
-    background: rgba(34, 197, 94, 0.05);
+    background: rgba(53, 139, 89, 0.05);
     border-radius: var(--radius-md);
     border-left: 3px solid var(--color-leaf);
 }
@@ -1199,7 +1200,7 @@ section.diagnosis-preview-card {
     align-items: flex-start;
     gap: 0.625rem;
     padding: 0.625rem 0;
-    border-bottom: 1px solid rgba(34, 197, 94, 0.1);
+    border-bottom: 1px solid rgba(53, 139, 89, 0.1);
     font-size: 0.9375rem;
     color: var(--color-text-primary);
 }
@@ -1216,8 +1217,8 @@ section.diagnosis-preview-card {
 
 /* Keyword highlighting in matched symptoms */
 .keyword-highlight {
-    background: #fde047;
-    color: #854d0e;
+    background: var(--color-leaf-soft);
+    color: var(--color-leaf-darker);
     padding: 0.1rem 0.35rem;
     border-radius: 3px;
     font-weight: 600;
@@ -1225,8 +1226,8 @@ section.diagnosis-preview-card {
 
 /* Matched symptoms section */
 .disease-modal-symptoms.matched {
-    background: rgba(22, 163, 74, 0.05);
-    border: 1px solid rgba(34, 197, 94, 0.2);
+    background: rgba(46, 123, 78, 0.05);
+    border: 1px solid rgba(53, 139, 89, 0.2);
     border-radius: var(--radius-md);
     padding: 1rem;
     margin-top: 1rem;
@@ -1283,19 +1284,19 @@ section.diagnosis-preview-card {
 
 .disease-modal-treatment {
     padding: 1rem;
-    background: #f8f2ff;
-    border: 1px solid rgba(168, 85, 247, 0.15);
+    background: #f7faf8;
+    border: 1px solid rgba(118, 189, 147, 0.15);
     border-radius: var(--radius-md);
 }
 
 .treatment-category {
     display: inline-block;
     padding: 0.25rem 0.5rem;
-    background: rgba(168, 85, 247, 0.15);
+    background: rgba(118, 189, 147, 0.15);
     border-radius: var(--radius-sm);
     font-size: 0.75rem;
     font-weight: 600;
-    color: var(--color-purple-dark);
+    color: var(--color-leaf-dark);
     margin-bottom: 0.375rem;
 }
 
@@ -1322,7 +1323,7 @@ section.diagnosis-preview-card {
 
 .disease-modal-btn {
     padding: 0.75rem 1.5rem;
-    background: #16a34a;
+    background: #2e7b4e;
     border: none;
     border-radius: var(--radius-md);
     color: white;
@@ -1363,7 +1364,7 @@ section.diagnosis-preview-card {
     margin-top: 1rem;
     padding: 0.625rem 1rem;
     background: transparent;
-    border: 2px solid rgba(34, 197, 94, 0.3);
+    border: 2px solid rgba(53, 139, 89, 0.3);
     border-radius: var(--radius-md);
     color: var(--color-leaf-dark);
     font-size: 0.875rem;
@@ -1376,8 +1377,8 @@ section.diagnosis-preview-card {
 }
 
 .btn-view-details:hover {
-    background: rgba(34, 197, 94, 0.08);
-    border-color: rgba(34, 197, 94, 0.5);
+    background: rgba(53, 139, 89, 0.08);
+    border-color: rgba(53, 139, 89, 0.5);
     transform: translateY(-2px);
 }
 
@@ -1441,8 +1442,8 @@ section.diagnosis-preview-card {
 }
 
 .score-factor.combo {
-    background: rgba(245, 158, 11, 0.1);
-    border: 1px solid rgba(245, 158, 11, 0.25);
+    background: rgba(56, 148, 95, 0.1);
+    border: 1px solid rgba(56, 148, 95, 0.25);
 }
 
 .score-factor-icon {
@@ -1463,7 +1464,7 @@ section.diagnosis-preview-card {
 .score-factor-text .highlight {
     display: inline-block;
     padding: 0.125rem 0.5rem;
-    background: rgba(16, 185, 129, 0.15);
+    background: rgba(49, 128, 82, 0.15);
     border-radius: var(--radius-sm);
     font-weight: 600;
     color: var(--color-leaf-dark);
@@ -1474,15 +1475,15 @@ section.diagnosis-preview-card {
     font-weight: 700;
     color: var(--color-leaf-dark);
     padding: 0.25rem 0.5rem;
-    background: rgba(34, 197, 94, 0.1);
+    background: rgba(53, 139, 89, 0.1);
     border-radius: var(--radius-sm);
     min-width: 45px;
     text-align: center;
 }
 
 .score-factor.combo .score-factor-value {
-    background: rgba(245, 158, 11, 0.15);
-    color: #b45309;
+    background: rgba(56, 148, 95, 0.15);
+    color: #2f7c4f;
 }
 
 .score-total {
@@ -1491,7 +1492,7 @@ section.diagnosis-preview-card {
     align-items: center;
     margin-top: 1rem;
     padding-top: 1rem;
-    border-top: 2px solid rgba(34, 197, 94, 0.2);
+    border-top: 2px solid rgba(53, 139, 89, 0.2);
     font-weight: 600;
 }
 
