@@ -5,64 +5,15 @@
     padding: 6rem 1.5rem 3rem;
     position: relative;
     overflow: hidden;
-    background:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.55) 30%, rgba(0, 0, 0, 0.6) 100%),
-        url('../assets/diagnosis-bg.jpg') center center / cover no-repeat fixed;
+    background: url('../assets/diagnosis-bg.jpg') center center / cover no-repeat fixed;
 }
 
 .diagnosis-page::before {
     content: '';
     position: absolute;
     inset: 0;
-    background:
-        radial-gradient(ellipse 70% 50% at 0% 20%, rgba(168, 85, 247, 0.15), transparent 50%),
-        radial-gradient(ellipse 60% 40% at 100% 80%, rgba(34, 197, 94, 0.1), transparent 50%);
+    background: rgba(0, 0, 0, 0.55);
     pointer-events: none;
-}
-
-/* floating blobs */
-.diagnosis-decorations {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.diagnosis-blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(100px);
-    opacity: 0.3;
-}
-
-.diagnosis-blob-1 {
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(168, 85, 247, 0.4), transparent 70%);
-    top: -15%;
-    right: -10%;
-    animation: float 12s ease-in-out infinite;
-}
-
-.diagnosis-blob-2 {
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, rgba(34, 197, 94, 0.35), transparent 70%);
-    bottom: -10%;
-    left: -5%;
-    animation: float 14s ease-in-out infinite 2s;
-}
-
-@keyframes float {
-
-    0%,
-    100% {
-        transform: translateY(0) scale(1);
-    }
-
-    50% {
-        transform: translateY(-25px) scale(1.03);
-    }
 }
 
 .diagnosis-container {
@@ -190,7 +141,7 @@ section.diagnosis-preview-card {
 
 /* quick filters */
 .quick-filters {
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.08), rgba(192, 132, 252, 0.05));
+    background: rgba(192, 132, 252, 0.05);
     border: 2px solid rgba(168, 85, 247, 0.18);
     border-radius: var(--radius-lg);
     padding: 1.5rem;
@@ -222,7 +173,7 @@ section.diagnosis-preview-card {
     padding: 0.85rem 2.75rem 0.85rem 1.125rem;
     border: 2px solid rgba(34, 197, 94, 0.2);
     border-radius: var(--radius-md);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.97)) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2315803d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2315803d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center, rgba(255, 255, 255, 0.97);
     font-size: 0.9375rem;
     font-weight: 600;
     color: var(--color-text-primary);
@@ -249,7 +200,7 @@ section.diagnosis-preview-card {
     padding: 1.125rem 1.25rem;
     border: 2px solid rgba(34, 197, 94, 0.2);
     border-radius: var(--radius-lg);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.97));
+    background: rgba(255, 255, 255, 0.97);
     font-size: 0.9375rem;
     font-weight: 500;
     color: var(--color-text-primary);
@@ -299,7 +250,7 @@ section.diagnosis-preview-card {
     flex: 1;
     width: 100%;
     padding: 1.1rem 1.75rem;
-    background: linear-gradient(135deg, #22c55e 0%, #16a34a 50%, #15803d 100%);
+    background: #16a34a;
     border: none;
     border-radius: var(--radius-lg);
     color: white;
@@ -316,7 +267,7 @@ section.diagnosis-preview-card {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, transparent 50%);
+    background: none;
     pointer-events: none;
 }
 
@@ -326,7 +277,7 @@ section.diagnosis-preview-card {
 }
 
 .btn-diagnose:disabled {
-    background: linear-gradient(135deg, #9ca3af, #6b7280);
+    background: #6b7280;
     cursor: not-allowed;
     box-shadow: none;
 }
@@ -361,7 +312,7 @@ section.diagnosis-preview-card {
     align-items: flex-start;
     gap: 1.25rem;
     padding: 1.5rem;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 253, 244, 0.8));
+    background: rgba(240, 253, 244, 0.8);
     border: 2px solid rgba(34, 197, 94, 0.15);
     border-radius: var(--radius-lg);
     margin-bottom: 1.5rem;
@@ -375,7 +326,7 @@ section.diagnosis-preview-card {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, rgba(187, 247, 208, 0.7), rgba(167, 243, 208, 0.5));
+    background: rgba(167, 243, 208, 0.5);
     border-radius: var(--radius-md);
     overflow: hidden;
     box-shadow: 0 4px 12px rgba(34, 197, 94, 0.15);
@@ -424,7 +375,7 @@ section.diagnosis-preview-card {
     align-items: center;
     gap: 0.4rem;
     padding: 0.55rem 1rem;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 253, 244, 0.85));
+    background: rgba(240, 253, 244, 0.85);
     border: 2px solid rgba(34, 197, 94, 0.18);
     border-radius: var(--radius-pill);
     font-size: 0.8125rem;
@@ -450,7 +401,7 @@ section.diagnosis-preview-card {
 /* symptoms box */
 .symptoms-box {
     padding: 1.125rem;
-    background: linear-gradient(135deg, rgba(187, 247, 208, 0.4), rgba(167, 243, 208, 0.25));
+    background: rgba(167, 243, 208, 0.25);
     border: 2px solid rgba(34, 197, 94, 0.18);
     border-radius: var(--radius-md);
     margin-top: 1.25rem;
@@ -509,7 +460,7 @@ section.diagnosis-preview-card {
 
 /* top result card */
 .result-card-top {
-    background: linear-gradient(135deg, rgba(240, 253, 244, 0.98), rgba(220, 252, 231, 0.9));
+    background: rgba(220, 252, 231, 0.9);
     border: 2px solid rgba(34, 197, 94, 0.35);
     border-radius: var(--radius-bubble);
     padding: 1.5rem;
@@ -533,7 +484,7 @@ section.diagnosis-preview-card {
 .result-badge-top {
     display: inline-block;
     padding: 0.45rem 0.9rem;
-    background: linear-gradient(135deg, #15803d, #166534);
+    background: #166534;
     border-radius: var(--radius-pill);
     font-size: 0.8rem;
     font-weight: 700;
@@ -593,7 +544,7 @@ section.diagnosis-preview-card {
 
 .likelihood-fill {
     height: 100%;
-    background: linear-gradient(90deg, #4ade80, #22c55e, #16a34a);
+    background: #22c55e;
     border-radius: var(--radius-pill);
     transition: width 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
     box-shadow: 0 0 8px rgba(34, 197, 94, 0.3);
@@ -651,7 +602,7 @@ section.diagnosis-preview-card {
 
 .measure-chip {
     padding: 0.55rem 1rem;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(243, 232, 255, 0.85));
+    background: rgba(243, 232, 255, 0.85);
     border: 2px solid rgba(168, 85, 247, 0.22);
     border-radius: var(--radius-pill);
     font-size: 0.8125rem;
@@ -713,7 +664,7 @@ section.diagnosis-preview-card {
 .result-likelihood-badge {
     flex-shrink: 0;
     padding: 0.375rem 0.75rem;
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(192, 132, 252, 0.08));
+    background: rgba(192, 132, 252, 0.08);
     border-radius: var(--radius-pill);
     font-size: 0.875rem;
     font-weight: 700;
@@ -819,8 +770,7 @@ section.diagnosis-preview-card {
     padding: 0.75rem 2.75rem 0.75rem 0.875rem;
     border: 2px solid rgba(34, 197, 94, 0.2);
     border-radius: var(--radius-md);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.97)) no-repeat,
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2315803d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2315803d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center, rgba(255, 255, 255, 0.97);
     font-size: 0.9375rem;
     font-weight: 600;
     color: var(--color-text-primary);
@@ -843,7 +793,7 @@ section.diagnosis-preview-card {
     width: 32px;
     height: 32px;
     border-radius: 6px;
-    background: linear-gradient(135deg, rgba(187, 247, 208, 0.7), rgba(167, 243, 208, 0.5));
+    background: rgba(167, 243, 208, 0.5);
     object-fit: cover;
     flex-shrink: 0;
 }
@@ -908,7 +858,7 @@ section.diagnosis-preview-card {
     width: 36px;
     height: 36px;
     border-radius: 6px;
-    background: linear-gradient(135deg, rgba(187, 247, 208, 0.7), rgba(167, 243, 208, 0.5));
+    background: rgba(167, 243, 208, 0.5);
     object-fit: cover;
     flex-shrink: 0;
 }
@@ -1132,7 +1082,7 @@ section.diagnosis-preview-card {
     display: flex;
     gap: 1.5rem;
     padding: 2rem;
-    background: linear-gradient(135deg, rgba(240, 253, 244, 0.95), rgba(220, 252, 231, 0.8));
+    background: rgba(220, 252, 231, 0.8);
     border-bottom: 1px solid rgba(34, 197, 94, 0.15);
 }
 
@@ -1170,12 +1120,12 @@ section.diagnosis-preview-card {
 }
 
 .disease-type-badge.disease {
-    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    background: #fde68a;
     color: #92400e;
 }
 
 .disease-type-badge.pest {
-    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    background: #fecaca;
     color: #991b1b;
 }
 
@@ -1230,7 +1180,7 @@ section.diagnosis-preview-card {
 
 .disease-modal-confidence-fill {
     height: 100%;
-    background: linear-gradient(90deg, #4ade80, #22c55e, #16a34a);
+    background: #22c55e;
     border-radius: var(--radius-pill);
     transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -1314,7 +1264,7 @@ section.diagnosis-preview-card {
 
 /* Keyword highlighting in matched symptoms */
 .keyword-highlight {
-    background: linear-gradient(135deg, #fef08a, #fde047);
+    background: #fde047;
     color: #854d0e;
     padding: 0.1rem 0.35rem;
     border-radius: 3px;
@@ -1323,7 +1273,7 @@ section.diagnosis-preview-card {
 
 /* Matched symptoms section */
 .disease-modal-symptoms.matched {
-    background: linear-gradient(135deg, rgba(34, 197, 94, 0.08), rgba(22, 163, 74, 0.05));
+    background: rgba(22, 163, 74, 0.05);
     border: 1px solid rgba(34, 197, 94, 0.2);
     border-radius: var(--radius-md);
     padding: 1rem;
@@ -1381,7 +1331,7 @@ section.diagnosis-preview-card {
 
 .disease-modal-treatment {
     padding: 1rem;
-    background: linear-gradient(135deg, rgba(243, 232, 255, 0.5), rgba(233, 213, 255, 0.3));
+    background: rgba(233, 213, 255, 0.3);
     border: 1px solid rgba(168, 85, 247, 0.15);
     border-radius: var(--radius-md);
 }
@@ -1420,7 +1370,7 @@ section.diagnosis-preview-card {
 
 .disease-modal-btn {
     padding: 0.75rem 1.5rem;
-    background: linear-gradient(135deg, #22c55e, #16a34a);
+    background: #16a34a;
     border: none;
     border-radius: var(--radius-md);
     color: white;
@@ -1511,7 +1461,7 @@ section.diagnosis-preview-card {
 .score-breakdown {
     margin-top: 1rem;
     padding: 1.25rem;
-    background: linear-gradient(135deg, rgba(243, 244, 246, 0.8), rgba(249, 250, 251, 0.9));
+    background: rgba(249, 250, 251, 0.9);
     border-radius: var(--radius-md);
     border: 1px solid rgba(0, 0, 0, 0.08);
 }
@@ -1539,7 +1489,7 @@ section.diagnosis-preview-card {
 }
 
 .score-factor.combo {
-    background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(245, 158, 11, 0.1));
+    background: rgba(245, 158, 11, 0.1);
     border: 1px solid rgba(245, 158, 11, 0.25);
 }
 
@@ -1561,7 +1511,7 @@ section.diagnosis-preview-card {
 .score-factor-text .highlight {
     display: inline-block;
     padding: 0.125rem 0.5rem;
-    background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(16, 185, 129, 0.15));
+    background: rgba(16, 185, 129, 0.15);
     border-radius: var(--radius-sm);
     font-weight: 600;
     color: var(--color-leaf-dark);

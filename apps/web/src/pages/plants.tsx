@@ -127,10 +127,6 @@ export default function PlantsBrowse() {
 
     return (
         <main className="plants-page">
-            <div className="plants-decorations" aria-hidden="true">
-                <div className="plants-blob plants-blob-1"></div>
-                <div className="plants-blob plants-blob-2"></div>
-            </div>
 
             <div className="plants-container">
                 <header className="plants-header">

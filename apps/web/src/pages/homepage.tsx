@@ -10,11 +10,6 @@ export default function HomePage({ title }: HomePageProps) {
 
     return (
         <main className="home">
-            <div className="decorations" aria-hidden="true">
-                <div className="deco-blob deco-1"></div>
-                <div className="deco-blob deco-2"></div>
-                <div className="deco-blob deco-3"></div>
-            </div>
 
             <section className="hero">
                 <div className="hero-content">

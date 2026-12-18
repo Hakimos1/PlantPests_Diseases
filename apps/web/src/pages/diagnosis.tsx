@@ -30,10 +30,6 @@ export default function Diagnosis() {
 
     return (
         <main className="diagnosis-page">
-            <div className="diagnosis-decorations" aria-hidden="true">
-                <div className="diagnosis-blob diagnosis-blob-1"></div>
-                <div className="diagnosis-blob diagnosis-blob-2"></div>
-            </div>
 
             <div className="diagnosis-container">
                 <header className="diagnosis-header">
