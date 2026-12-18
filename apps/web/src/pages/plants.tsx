@@ -1,9 +1,15 @@
-import { useState, useEffect } from "react";
-import { searchPlants, type Plant } from "../lib/plantsApi";
+import { useEffect, useMemo } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { usePlants } from "../hooks/usePlants";
+import type { Plant } from "../lib/plantsApi";
 import "./plants.css";
 
 function plantImageUrl(id: number) {
     return `/plants/${id}.png`;
+}
+
+function hideBrokenImage(e: React.SyntheticEvent<HTMLImageElement>) {
+    e.currentTarget.style.visibility = "hidden";
 }
 
 function PlantCard({ plant, onOpen, index }: { plant: Plant; onOpen: (p: Plant) => void; index: number }) {
@@ -20,9 +26,7 @@ function PlantCard({ plant, onOpen, index }: { plant: Plant; onOpen: (p: Plant) 
                     alt={plant.common_name}
                     className="plant-card-image"
                     loading="lazy"
-                    onError={(e) => {
-                        e.currentTarget.src = "/plants/placeholder.png";
-                    }}
+                    onError={hideBrokenImage}
                 />
             </div>
 
@@ -78,19 +82,17 @@ function PlantModal({ plant, onClose }: { plant: Plant; onClose: () => void }) {
                         src={plantImageUrl(plant.plant_id)}
                         alt={plant.common_name}
                         className="modal-image"
-                        onError={(e) => {
-                            e.currentTarget.src = "/plants/placeholder.png";
-                        }}
+                        onError={hideBrokenImage}
                     />
                 </div>
 
                 <div className="modal-actions">
-                    <button
+                    <Link
                         className="modal-action-btn modal-action-primary"
-                        onClick={() => window.location.href = `/diagnosis?plant=${plant.plant_id}`}
+                        to={`/diagnosis?plant=${plant.plant_id}`}
                     >
                         Check plant health
-                    </button>
+                    </Link>
                     <div className="modal-info">
                         <span className="modal-info-label">Plant ID</span>
                         <span className="modal-info-value">#{plant.plant_id}</span>
@@ -102,28 +104,53 @@ function PlantModal({ plant, onClose }: { plant: Plant; onClose: () => void }) {
 }
 
 export default function PlantsBrowse() {
-    const [q, setQ] = useState("");
-    const [selected, setSelected] = useState<Plant | null>(null);
-    const [plants, setPlants] = useState<Plant[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    // Search text and the open plant live in the URL, so links like
+    // /plants?plant=26 open a plant directly and the back button closes it.
+    const [searchParams, setSearchParams] = useSearchParams();
+    const q = searchParams.get("q") ?? "";
+    const selectedId = Number(searchParams.get("plant")) || null;
 
-    useEffect(() => {
-        setLoading(true);
-        setError(null);
+    const { plants: allPlants, loading, error } = usePlants();
 
-        const t = setTimeout(() => {
-            searchPlants(q, 50)
-                .then(setPlants)
-                .catch((err) => {
-                    console.error(err);
-                    setError("Couldn't load plants right now. Please try again.");
-                })
-                .finally(() => setLoading(false));
-        }, 250);
+    const plants = useMemo(() => {
+        const needle = q.trim().toLowerCase();
+        if (!needle) return allPlants;
+        return allPlants.filter(
+            (p) =>
+                p.common_name.toLowerCase().includes(needle) ||
+                (p.scientific_name ?? "").toLowerCase().includes(needle),
+        );
+    }, [allPlants, q]);
 
-        return () => clearTimeout(t);
-    }, [q]);
+    const selected = allPlants.find((p) => p.plant_id === selectedId) ?? null;
+
+    function setQ(value: string) {
+        setSearchParams(
+            (prev) => {
+                const next = new URLSearchParams(prev);
+                if (value) next.set("q", value);
+                else next.delete("q");
+                return next;
+            },
+            { replace: true },
+        );
+    }
+
+    function openPlant(plant: Plant) {
+        setSearchParams((prev) => {
+            const next = new URLSearchParams(prev);
+            next.set("plant", String(plant.plant_id));
+            return next;
+        });
+    }
+
+    function closePlant() {
+        setSearchParams((prev) => {
+            const next = new URLSearchParams(prev);
+            next.delete("plant");
+            return next;
+        });
+    }
 
     return (
         <main className="plants-page">
@@ -186,7 +213,7 @@ export default function PlantsBrowse() {
                             <PlantCard
                                 key={p.plant_id}
                                 plant={p}
-                                onOpen={setSelected}
+                                onOpen={openPlant}
                                 index={index}
                             />
                         ))}
@@ -206,7 +233,7 @@ export default function PlantsBrowse() {
                 )}
 
                 {selected && (
-                    <PlantModal plant={selected} onClose={() => setSelected(null)} />
+                    <PlantModal plant={selected} onClose={closePlant} />
                 )}
             </div>
         </main>

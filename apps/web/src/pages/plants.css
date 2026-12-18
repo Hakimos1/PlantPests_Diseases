@@ -481,6 +481,7 @@
     font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
+    text-decoration: none;
     transition: transform var(--transition-bounce), box-shadow var(--transition-smooth);
 }
 
