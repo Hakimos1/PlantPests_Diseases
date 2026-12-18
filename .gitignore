@@ -135,7 +135,7 @@ celerybeat.pid
 
 # Environments
 .env
-backend/.env
+apps/api/.env
 .envrc
 .venv
 env/

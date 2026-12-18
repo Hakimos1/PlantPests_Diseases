@@ -1,13 +1,14 @@
-from fastapi import APIRouter, Depends, Query
-from app.database import get_db_connection
+from fastapi import APIRouter, Query
+
+from app.database import DbConn
 
 router = APIRouter(prefix="/plants", tags=["plants"])
 
 @router.get("")
 async def search_plants(
+    conn: DbConn,
     query: str = Query("", max_length=50),
     limit: int = 10,
-    conn=Depends(get_db_connection),
 ):
     q = query.strip().lower()
     like = f"%{q}%"

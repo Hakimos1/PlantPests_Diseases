@@ -1,4 +1,4 @@
-# PPD Frontend
+# PPD Web
 
 React 19 + TypeScript + Vite + Tailwind CSS.
 
@@ -10,7 +10,7 @@ npm install
 npm run dev            # http://localhost:5173
 ```
 
-Das Backend muss laufen (siehe `../backend`).
+Die API muss laufen (siehe `../api`).
 
 ## Skripte
 

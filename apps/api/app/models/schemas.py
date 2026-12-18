@@ -1,5 +1,7 @@
+from typing import Optional
+
 from pydantic import BaseModel, Field
-from typing import Optional,List
+
 
 class PlantOut(BaseModel):
     plant_id: int
@@ -73,7 +75,7 @@ class DiagnoseMatchOut(BaseModel):
     likelihood: float  # 0..1
     why_symptom: list[str] = Field(default_factory=list)
     all_symptoms: list[str] = Field(default_factory=list)
-    measures: List[MeasureOut] = []
+    measures: list[MeasureOut] = []
     score_breakdown: Optional["ScoreBreakdown"] = None
 
 class DiagnoseOut(BaseModel):

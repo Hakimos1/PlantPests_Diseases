@@ -1,5 +1,4 @@
 import csv
-from typing import Optional
 
 from etl.db import DATA_DIR, get_connection
 
@@ -8,9 +7,9 @@ DATA_PATH = DATA_DIR / "combinedmaster.csv"
 
 def find_plant_id(
     cur,
-    common_name: Optional[str],
-    scientific_name: Optional[str],
-) -> Optional[int]:
+    common_name: str | None,
+    scientific_name: str | None,
+) -> int | None:
 
     if scientific_name:
         cur.execute(
@@ -47,9 +46,9 @@ def find_plant_id(
 def find_or_create_pod(
     cur,
     name: str,
-    scientific_name: Optional[str],
+    scientific_name: str | None,
     pod_type: str,
-    description: Optional[str],
+    description: str | None,
 ) -> int:
     pod_type = pod_type.lower()
 

@@ -1,6 +1,6 @@
-"""Load all CSVs from backend/data into the database, in dependency order.
+"""Load all CSVs from apps/api/data into the database, in dependency order.
 
-Run from the backend folder:  python -m etl.run_all
+Run from apps/api:  uv run python -m etl.run_all
 Safe to run more than once: existing rows are reused, not duplicated.
 """
 from etl.load_combined_pods import load_pods

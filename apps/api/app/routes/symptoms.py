@@ -1,12 +1,13 @@
-from fastapi import APIRouter, Depends
-from app.database import get_db_connection
-from app.models.schemas import SymptomOut, SymptomMetaOut
+from fastapi import APIRouter
+
+from app.database import DbConn
+from app.models.schemas import SymptomMetaOut, SymptomOut
 
 router = APIRouter(tags=["Symptoms"])
 
 
 @router.get("/symptoms", response_model=list[SymptomOut])
-async def get_symptoms(conn = Depends(get_db_connection)):
+async def get_symptoms(conn: DbConn):
     async with conn.cursor() as cur:
         await cur.execute(
             """
@@ -30,7 +31,7 @@ async def get_symptoms(conn = Depends(get_db_connection)):
 
 
 @router.get("/symptoms/meta", response_model=SymptomMetaOut)
-async def get_symptom_meta(conn=Depends(get_db_connection)):
+async def get_symptom_meta(conn: DbConn):
     async with conn.cursor() as cur:
         await cur.execute(
             "SELECT DISTINCT location FROM symptom WHERE location IS NOT NULL ORDER BY location;"

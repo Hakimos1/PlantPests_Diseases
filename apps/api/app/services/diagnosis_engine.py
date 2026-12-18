@@ -1,6 +1,8 @@
 import re
+
 from psycopg import AsyncConnection
-from app.models.schemas import DiagnoseIn, DiagnoseOut, DiagnoseMatchOut, MeasureOut, ScoreBreakdown
+
+from app.models.schemas import DiagnoseIn, DiagnoseMatchOut, DiagnoseOut, MeasureOut, ScoreBreakdown
 
 TOKEN_RE = re.compile(r"[a-z0-9]+")
 

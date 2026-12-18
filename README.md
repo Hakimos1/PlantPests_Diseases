@@ -39,11 +39,10 @@ The reliability of the system relies on a thoughtfully designed, highly-normaliz
 ##  5. Project Structure
 
 ```
-backend/
-  app/        FastAPI app (routes, services, models)
-  etl/        CSV loaders, run them all with `python -m etl.run_all`
-  data/       source CSV files
-frontend/     React + Vite + TypeScript client
+apps/
+  web/        React + Vite + TypeScript client
+  api/        FastAPI backend (app/, etl/, data/), managed with uv
+packages/     shared code (planned: ai/, types/)
 supabase/
   migrations/ database schema (SQL)
 docs/         DB diagram, wireframe, usability tests
@@ -54,21 +53,20 @@ docs/         DB diagram, wireframe, usability tests
 **1. Database (Supabase)**
 1. Create a project on [supabase.com](https://supabase.com).
 2. Run `supabase/migrations/20261218000000_init_schema.sql` in the SQL editor (or `supabase db push` with the Supabase CLI).
-3. Copy the *Session pooler* connection string (Project Settings → Database → Connect).
+3. Copy the *Session pooler* connection string (Connect → Session pooler).
 
-**2. Backend**
+**2. API** (needs [uv](https://docs.astral.sh/uv/))
 ```bash
-cd backend
-python -m venv .venv && .venv\Scripts\activate   # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-copy .env.example .env                            # then paste your DATABASE_URL
-python -m etl.run_all                             # load the CSV data once
-uvicorn app.main:app --reload                     # http://127.0.0.1:8000/docs
+cd apps/api
+uv sync
+copy .env.example .env                     # then paste your DATABASE_URL
+uv run python -m etl.run_all               # only for a fresh, empty database
+uv run uvicorn app.main:app --reload       # http://127.0.0.1:8000/docs
 ```
 
-**3. Frontend**
+**3. Web**
 ```bash
-cd frontend
+cd apps/web
 npm install
-npm run dev                                       # http://localhost:5173
+npm run dev                                # http://localhost:5173
 ```

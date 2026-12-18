@@ -1,12 +1,11 @@
 import csv
-from typing import Optional
 
 from etl.db import DATA_DIR, get_connection
 
 DATA_PATH = DATA_DIR / "combined_measure_symptom_master.csv"
 
 
-def find_pod_id(cur, name: str, scientific_name: Optional[str], pod_type: str) -> Optional[int]:
+def find_pod_id(cur, name: str, scientific_name: str | None, pod_type: str) -> int | None:
     pod_type = (pod_type or "").lower()
 
     if scientific_name:
@@ -66,7 +65,7 @@ def find_pod_id(cur, name: str, scientific_name: Optional[str], pod_type: str) -
     return None
 
 
-def find_symptom_id(cur, description: str) -> Optional[int]:
+def find_symptom_id(cur, description: str) -> int | None:
 
     cur.execute(
         """
@@ -81,7 +80,7 @@ def find_symptom_id(cur, description: str) -> Optional[int]:
     return row[0] if row else None
 
 
-def find_measure_id(cur, title: str) -> Optional[int]:
+def find_measure_id(cur, title: str) -> int | None:
 
     cur.execute(
         """

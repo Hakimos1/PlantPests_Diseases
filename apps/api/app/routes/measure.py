@@ -1,12 +1,13 @@
-from fastapi import APIRouter, Depends
-from app.database import get_db_connection
+from fastapi import APIRouter
+
+from app.database import DbConn
 from app.models.schemas import MeasureOut
 
 router = APIRouter(tags=["Measure"])
 
 
 @router.get("/measure", response_model=list[MeasureOut])
-async def get_measure(conn = Depends(get_db_connection)):
+async def get_measure(conn: DbConn):
     async with conn.cursor() as cur:
         await cur.execute(
             """

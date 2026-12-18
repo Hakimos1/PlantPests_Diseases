@@ -1,12 +1,13 @@
-from fastapi import APIRouter, Depends, Query
-from app.database import get_db_connection
-from app.models.schemas import PoDOut, PoDTypeOut, PoDFilterMetaOut
+from fastapi import APIRouter, Query
+
+from app.database import DbConn
+from app.models.schemas import PoDFilterMetaOut, PoDOut, PoDTypeOut
 
 router = APIRouter(tags=["PestOrDisease"])
 
 
 @router.get("/pestordisease", response_model=list[PoDOut])
-async def get_pestOrDisease(conn = Depends(get_db_connection)):
+async def get_pestOrDisease(conn: DbConn):
     async with conn.cursor() as cur:
         await cur.execute(
             """
@@ -31,7 +32,7 @@ async def get_pestOrDisease(conn = Depends(get_db_connection)):
 
 
 @router.get("/pestordisease/meta", response_model=PoDTypeOut)
-async def get_pod_meta(conn=Depends(get_db_connection)):
+async def get_pod_meta(conn: DbConn):
     async with conn.cursor() as cur:
         await cur.execute(
             "SELECT DISTINCT type FROM pestordisease WHERE type IS NOT NULL ORDER BY type;"
@@ -42,7 +43,7 @@ async def get_pod_meta(conn=Depends(get_db_connection)):
 
 
 @router.get("/pestordisease/filter-meta", response_model=PoDFilterMetaOut)
-async def get_pod_filter_meta(conn=Depends(get_db_connection)):
+async def get_pod_filter_meta(conn: DbConn):
     async with conn.cursor() as cur:
         await cur.execute(
             "SELECT DISTINCT type FROM pestordisease WHERE type IS NOT NULL ORDER BY type;"
@@ -76,10 +77,10 @@ async def get_pod_filter_meta(conn=Depends(get_db_connection)):
 
 @router.get("/pestordisease/filter-meta/cascading", response_model=PoDFilterMetaOut)
 async def get_cascading_filter_meta(
+    conn: DbConn,
     plant_id: int | None = Query(None),
     location: str | None = Query(None),
     color: str | None = Query(None),
-    conn=Depends(get_db_connection)
 ):
     params = {"plant_id": plant_id, "location": location, "color": color}
 
