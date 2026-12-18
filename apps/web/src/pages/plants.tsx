@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Modal from "../components/Modal";
 import { usePlants } from "../hooks/usePlants";
+import { cropGroup } from "../lib/cropGroup";
 import type { Plant } from "../lib/plantsApi";
 import "./plants.css";
 
@@ -11,15 +12,6 @@ function plantImageUrl(id: number) {
 
 function hideBrokenImage(e: React.SyntheticEvent<HTMLImageElement>) {
     e.currentTarget.style.visibility = "hidden";
-}
-
-// Crop groups get their own card colour, so the grid shows at a glance what kind of crop each one is.
-function cropGroup(type?: string | null) {
-    if (!type) return "other";
-    if (type === "fruit") return "fruit";
-    if (type.includes("cereal")) return "cereal";
-    if (type.includes("vegetable") || type === "legume") return "veg";
-    return "other";
 }
 
 function PlantCard({ plant, onOpen }: { plant: Plant; onOpen: (p: Plant) => void }) {

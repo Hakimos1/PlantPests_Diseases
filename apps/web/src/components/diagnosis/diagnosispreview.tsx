@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { DiagnosisState } from "../../types/diagnosis";
 import type { DiagnoseOut, DiagnoseMatch } from "../../lib/diagnoseApi";
 import DiseaseDetailModal from "./DiseaseDetailModal";
+import { cropGroup } from "../../lib/cropGroup";
 import { usePlants } from "../../hooks/usePlants";
 
 type Props = {
@@ -54,7 +55,8 @@ export default function DiagnosisPreview({ value, result }: Props) {
     // Derive the name from the shared plant list, so it also shows when the
     // plant was preselected through a link (?plant=26).
     const { plants } = usePlants();
-    const plantName = plants.find((p) => p.plant_id === value.plantId)?.common_name ?? value.plant_label;
+    const plant = plants.find((p) => p.plant_id === value.plantId);
+    const plantName = plant?.common_name ?? value.plant_label;
     const [selectedDisease, setSelectedDisease] = useState<DiagnoseMatch | null>(null);
 
     return (
@@ -63,9 +65,9 @@ export default function DiagnosisPreview({ value, result }: Props) {
                 <h2 className="section-title">Your check</h2>
             </div>
 
-            <div className="plant-hero">
-                <div className="plant-image-container">
-                    {value.plantId && (
+            <div className={selectedPlant ? `plant-hero crop-${cropGroup(plant?.plant_type)}` : "plant-hero plant-hero-empty"}>
+                {value.plantId && (
+                    <div className="plant-image-container">
                         <img
                             key={value.plantId}
                             src={`/plants/${value.plantId}.png`}
@@ -76,8 +78,8 @@ export default function DiagnosisPreview({ value, result }: Props) {
                                 e.currentTarget.style.visibility = "hidden";
                             }}
                         />
-                    )}
-                </div>
+                    </div>
+                )}
 
                 <div className="plant-info">
                     <div className="plant-info-label">Selected plant</div>
@@ -114,16 +116,10 @@ export default function DiagnosisPreview({ value, result }: Props) {
 
                 {!result ? (
                     <div className="results-empty">
-                        <div className="results-empty-icon">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
-                        </div>
                         <p>Possible causes show up here once you press Find possible causes.</p>
                     </div>
                 ) : result.matches.length === 0 ? (
                     <div className="results-empty">
-                        <div className="results-empty-icon">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /></svg>
-                        </div>
                         <p>Nothing matches yet. Describe the symptoms in other words or loosen a filter.</p>
                     </div>
                 ) : (

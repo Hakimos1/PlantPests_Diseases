@@ -145,12 +145,6 @@
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 }
 
-/* crop group colours, shared by the plant cards and the plant popup */
-.crop-veg { --card-tint: #e3f5e1; --card-ink: #166534; }
-.crop-fruit { --card-tint: #ffe6d9; --card-ink: #9a3412; }
-.crop-cereal { --card-tint: #fbefc8; --card-ink: #854d0e; }
-.crop-other { --card-tint: #ece4f7; --card-ink: #6b21a8; }
-
 /* plant card: image sits on a white bubble */
 .plant-card {
     display: flex;

@@ -289,25 +289,31 @@ section.diagnosis-preview-card {
 /* plant preview */
 .plant-hero {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 1.25rem;
     padding: 1.5rem;
-    background: #f3fdf6;
-    border: 2px solid rgba(34, 197, 94, 0.15);
-    border-radius: var(--radius-lg);
+    background: var(--card-tint);
+    border: none;
+    border-radius: 2rem;
     margin-bottom: 1.5rem;
     box-shadow: none;
 }
 
+.plant-hero-empty {
+    background: transparent;
+    border: 2px dashed rgba(34, 197, 94, 0.35);
+}
+
 .plant-image-container {
     flex-shrink: 0;
-    width: 88px;
-    height: 88px;
+    width: 96px;
+    height: 96px;
+    padding: 0.75rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #d3f9e8;
-    border-radius: var(--radius-md);
+    background: #ffffff;
+    border-radius: 50%;
     overflow: hidden;
     box-shadow: none;
 }
@@ -331,9 +337,9 @@ section.diagnosis-preview-card {
 }
 
 .plant-info-name {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--color-text-primary);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--card-ink);
 }
 
 .plant-info-empty {
@@ -429,12 +435,6 @@ section.diagnosis-preview-card {
     text-align: center;
     padding: 2.5rem 1.5rem;
     color: var(--color-text-secondary);
-}
-
-.results-empty-icon {
-    color: var(--color-leaf);
-    margin-bottom: 0.875rem;
-    opacity: 0.6;
 }
 
 /* top result card */
