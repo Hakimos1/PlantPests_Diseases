@@ -35,13 +35,9 @@ export default function Diagnosis() {
 
             <div className="diagnosis-container">
                 <header className="diagnosis-header">
-                    <div className="header-badge">
-                        <span>Plant Health Check</span>
-                    </div>
                     <h1>What's troubling your plant?</h1>
                     <p className="header-subtitle">
-                        Tell us what you're seeing, and we'll help you figure out what's going on.
-                        Don't worry — we'll explain everything step by step.
+                        Pick the plant, describe what you see on it, and get the pests and diseases that match best.
                     </p>
                 </header>
 
@@ -49,13 +45,6 @@ export default function Diagnosis() {
                     <DiagnosisForm value={state} onChange={handleChange} onResult={setResult} />
                     <DiagnosisPreview value={state} result={result} />
                 </div>
-
-                <footer className="diagnosis-tips">
-                    <p>
-                        <strong>Tip:</strong> The more details you share about what you're seeing,
-                        the better we can match your plant's symptoms to potential causes.
-                    </p>
-                </footer>
             </div>
         </main>
     );

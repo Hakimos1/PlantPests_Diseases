@@ -60,13 +60,7 @@ export default function DiagnosisPreview({ value, result }: Props) {
     return (
         <section className="diagnosis-preview-card">
             <div className="results-header">
-                <h2 className="section-title">Live preview</h2>
-                {selectedPlant && (
-                    <span className="filter-chip">
-                        <span className="filter-chip-label">Plant</span>
-                        <span className="filter-chip-value">#{value.plantId}</span>
-                    </span>
-                )}
+                <h2 className="section-title">Your check</h2>
             </div>
 
             <div className="plant-hero">
@@ -123,14 +117,14 @@ export default function DiagnosisPreview({ value, result }: Props) {
                         <div className="results-empty-icon">
                             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
                         </div>
-                        <p>Click "Find possible causes" to see what might be affecting your plant.</p>
+                        <p>Possible causes show up here once you press Find possible causes.</p>
                     </div>
                 ) : result.matches.length === 0 ? (
                     <div className="results-empty">
                         <div className="results-empty-icon">
                             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /></svg>
                         </div>
-                        <p>No matches found. Try adjusting your description or filters.</p>
+                        <p>Nothing matches yet. Describe the symptoms in other words or loosen a filter.</p>
                     </div>
                 ) : (
                     <div className="results-list">

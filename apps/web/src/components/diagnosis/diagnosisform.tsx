@@ -78,7 +78,7 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
 
     return (
         <section className="diagnosis-form-card">
-            <h2 className="section-title">Tell us what you see</h2>
+            <h2 className="section-title">Your plant</h2>
 
             <form onSubmit={submit} className="space-y-5">
                 {/* Plant Selection */}
@@ -109,7 +109,7 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
                         value={value.symptomsText}
                         onChange={(e) => update("symptomsText", e.target.value)}
                     />
-                    <p className="form-hint">The more detail you share, the better we can help!</p>
+                    <p className="form-hint">Say where on the plant it is, what colour it has, and how it is spreading.</p>
                 </div>
 
                 {/* Quick Filters - simplified, removed appearance */}
