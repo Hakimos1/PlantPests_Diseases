@@ -112,15 +112,6 @@
     overflow: hidden;
 }
 
-.nav-primary::before {
-    content: '';
-    display: block;
-    position: absolute;
-    inset: 0;
-    background: none;
-    pointer-events: none;
-}
-
 .nav-primary:hover {
     background: #15803d;
     transform: translateY(-4px) scale(1.03);
