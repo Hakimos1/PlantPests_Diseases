@@ -60,7 +60,7 @@ body,
     line-height: 1.08;
     margin: 0 0 1.5rem;
     color: white;
-    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3), 0 4px 40px rgba(0, 0, 0, 0.2);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
 .hero-subtitle {
@@ -69,7 +69,7 @@ body,
     color: rgba(255, 255, 255, 0.9);
     max-width: 600px;
     margin: 0 auto 2.75rem;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
 /* action buttons */
@@ -96,32 +96,30 @@ body,
     color: white;
     font-weight: 700;
     border-radius: var(--radius-xl);
-    box-shadow: 0 8px 28px rgba(34, 197, 94, 0.45), 0 4px 12px rgba(0, 0, 0, 0.15), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     position: relative;
     overflow: hidden;
 }
 
 .btn-primary:hover {
     transform: translateY(-5px) scale(1.03);
-    box-shadow: 0 12px 36px rgba(34, 197, 94, 0.5), 0 6px 16px rgba(0, 0, 0, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
 }
 
 .btn-secondary {
     background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     border: 2px solid rgba(255, 255, 255, 0.35);
     color: white;
     font-weight: 700;
     border-radius: var(--radius-xl);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 .btn-secondary:hover {
     transform: translateY(-5px);
     background: rgba(255, 255, 255, 0.25);
     border-color: rgba(255, 255, 255, 0.5);
-    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.25);
 }
 
 @media (max-width: 640px) {
