@@ -25,7 +25,7 @@ The application is built on a standard, modern 3-Layer Architecture to ensure se
 | ------------- |:-------------:| -----:|
 | Frontend (UI)| React| Provides the intuitive, responsive user interface for searching, filtering, and data visualization. |
 | Backend (API)      | Python / FastAPI      |   The secure API layer. Manages complex business logic (diagnosis queries), connects the Frontend  with the database, and provides the foundation for the optional AI component. |
-| Database (DB) | PostgreSQL (via Docker)      |    The source of truth. Stores the highly-normalized relational data structure, which forms a consistent data foundation for decision-making. |
+| Database (DB) | PostgreSQL (Supabase)      |    The source of truth. Stores the highly-normalized relational data structure, which forms a consistent data foundation for decision-making. |
 
 
 ##  4. Data Model: Consistency and Normalization
@@ -34,3 +34,41 @@ The reliability of the system relies on a thoughtfully designed, highly-normaliz
 
 - PestOrDisease Consolidation: Pests and Diseases are stored in a single entity, allowing for a highly optimized SQL query to find the cause of any problem.
 - Junction Tables: The model uses dedicated Junction Tables (e.g., PoDSymptomJunction) to resolve all Many-to-Many (N:M) relationships. This structure is critical for maintaining data integrity and preventing redundancy.
+
+
+##  5. Project Structure
+
+```
+backend/
+  app/        FastAPI app (routes, services, models)
+  etl/        CSV loaders, run them all with `python -m etl.run_all`
+  data/       source CSV files
+frontend/     React + Vite + TypeScript client
+supabase/
+  migrations/ database schema (SQL)
+docs/         DB diagram, wireframe, usability tests
+```
+
+##  6. Getting Started
+
+**1. Database (Supabase)**
+1. Create a project on [supabase.com](https://supabase.com).
+2. Run `supabase/migrations/20261218000000_init_schema.sql` in the SQL editor (or `supabase db push` with the Supabase CLI).
+3. Copy the *Session pooler* connection string (Project Settings → Database → Connect).
+
+**2. Backend**
+```bash
+cd backend
+python -m venv .venv && .venv\Scripts\activate   # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+copy .env.example .env                            # then paste your DATABASE_URL
+python -m etl.run_all                             # load the CSV data once
+uvicorn app.main:app --reload                     # http://127.0.0.1:8000/docs
+```
+
+**3. Frontend**
+```bash
+cd frontend
+npm install
+npm run dev                                       # http://localhost:5173
+```

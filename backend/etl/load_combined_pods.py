@@ -1,27 +1,9 @@
-# etl/load_combined_pods.py
-
 import csv
-from pathlib import Path
-import psycopg
-from dotenv import load_dotenv
-import os
 from typing import Optional
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_PATH = BASE_DIR / "data" / "combinedmaster.csv"
+from etl.db import DATA_DIR, get_connection
 
-load_dotenv()
-
-
-def get_connection():
-    conn = psycopg.connect(
-        dbname=os.getenv("POSTGRES_DB"),
-        user=os.getenv("POSTGRES_USER"),
-        password=os.getenv("POSTGRES_PASSWORD"),
-        host=os.getenv("POSTGRES_HOST", "localhost"),
-        port=int(os.getenv("POSTGRES_PORT", "5432")),
-    )
-    return conn
+DATA_PATH = DATA_DIR / "combinedmaster.csv"
 
 
 def find_plant_id(
