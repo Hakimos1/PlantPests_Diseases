@@ -30,6 +30,27 @@ class PoDOut(BaseModel):
     source: str | None = None
     host_class: str | None = None  # only set when filtered by plant_id
 
+class PoDHostOut(BaseModel):
+    plant_id: int
+    common_name: str
+    plant_type: str | None = None
+    host_class: str | None = None
+
+class PoDSearchItemOut(BaseModel):
+    pest_disease_id: int
+    name: str
+    scientific_name: str | None = None
+    type: str
+    name_de: str | None = None
+    organism_group: str | None = None
+    eppo_code: str | None = None
+    eppo_url: str | None = None
+    hosts: list[PoDHostOut] = Field(default_factory=list)
+
+class PoDSearchOut(BaseModel):
+    total: int
+    items: list[PoDSearchItemOut]
+
 class MeasureOut(BaseModel):
     measure_id: int
     title: str
