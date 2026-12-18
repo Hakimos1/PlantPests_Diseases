@@ -24,7 +24,7 @@ function cropGroup(type?: string | null) {
 
 function PlantCard({ plant, onOpen }: { plant: Plant; onOpen: (p: Plant) => void }) {
     return (
-        <button onClick={() => onOpen(plant)} className="plant-card" data-group={cropGroup(plant.plant_type)}>
+        <button onClick={() => onOpen(plant)} className={`plant-card crop-${cropGroup(plant.plant_type)}`}>
             <div className="plant-card-image-container">
                 <img
                     src={plantImageUrl(plant.plant_id)}
@@ -50,7 +50,7 @@ function PlantCard({ plant, onOpen }: { plant: Plant; onOpen: (p: Plant) => void
 
 function PlantModal({ plant, onClose }: { plant: Plant; onClose: () => void }) {
     return (
-        <Modal onClose={onClose} backdropClassName="modal-overlay" className="modal-card" labelledBy="plant-modal-title">
+        <Modal onClose={onClose} backdropClassName="modal-overlay" className={`modal-card crop-${cropGroup(plant.plant_type)}`} labelledBy="plant-modal-title">
                 <div className="modal-header">
                     <div>
                         <h2 id="plant-modal-title" className="modal-title">{plant.common_name}</h2>
@@ -85,10 +85,6 @@ function PlantModal({ plant, onClose }: { plant: Plant; onClose: () => void }) {
                     >
                         Check plant health
                     </Link>
-                    <div className="modal-info">
-                        <span className="modal-info-label">Plant ID</span>
-                        <span className="modal-info-value">#{plant.plant_id}</span>
-                    </div>
                 </div>
         </Modal>
     );
