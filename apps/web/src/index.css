@@ -337,3 +337,7 @@ select {
 .text-gradient-green {
   color: var(--color-leaf-dark);
 }
+/* dialogs get focus programmatically, no ring needed on the box itself */
+[role="dialog"]:focus {
+  outline: none;
+}

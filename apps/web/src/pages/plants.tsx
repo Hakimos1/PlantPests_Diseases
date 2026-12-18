@@ -1,5 +1,6 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import Modal from "../components/Modal";
 import { usePlants } from "../hooks/usePlants";
 import type { Plant } from "../lib/plantsApi";
 import "./plants.css";
@@ -44,24 +45,11 @@ function PlantCard({ plant, onOpen, index }: { plant: Plant; onOpen: (p: Plant) 
 }
 
 function PlantModal({ plant, onClose }: { plant: Plant; onClose: () => void }) {
-    useEffect(() => {
-        const handleEsc = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') onClose();
-        };
-        document.body.style.overflow = 'hidden';
-        window.addEventListener('keydown', handleEsc);
-        return () => {
-            document.body.style.overflow = '';
-            window.removeEventListener('keydown', handleEsc);
-        };
-    }, [onClose]);
-
     return (
-        <div className="modal-overlay" onClick={onClose}>
-            <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+        <Modal onClose={onClose} backdropClassName="modal-overlay" className="modal-card" labelledBy="plant-modal-title">
                 <div className="modal-header">
                     <div>
-                        <h2 className="modal-title">{plant.common_name}</h2>
+                        <h2 id="plant-modal-title" className="modal-title">{plant.common_name}</h2>
                         {plant.scientific_name && (
                             <div className="modal-scientific">{plant.scientific_name}</div>
                         )}
@@ -98,8 +86,7 @@ function PlantModal({ plant, onClose }: { plant: Plant; onClose: () => void }) {
                         <span className="modal-info-value">#{plant.plant_id}</span>
                     </div>
                 </div>
-            </div>
-        </div>
+        </Modal>
     );
 }
 

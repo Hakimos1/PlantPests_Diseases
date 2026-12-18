@@ -1,6 +1,5 @@
 import type { DiagnoseMatch } from "../../lib/diagnoseApi";
-import { useEffect } from "react";
-import { createPortal } from "react-dom";
+import Modal from "../Modal";
 
 type Props = {
     match: DiagnoseMatch;
@@ -13,21 +12,6 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
     // Get user keywords for highlighting
     const userText = match.score_breakdown?.user_text || "";
     const userKeywords = userText.toLowerCase().split(/\s+/).filter(w => w.length >= 3);
-
-    // Lock body scroll and handle ESC key when modal is open
-    useEffect(() => {
-        document.body.style.overflow = 'hidden';
-
-        const handleEsc = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') onClose();
-        };
-        document.addEventListener('keydown', handleEsc);
-
-        return () => {
-            document.body.style.overflow = '';
-            document.removeEventListener('keydown', handleEsc);
-        };
-    }, [onClose]);
 
     // Highlight matching keywords in text
     const highlightKeywords = (text: string): React.ReactNode => {
@@ -74,10 +58,13 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
         return `${confidenceText} this is ${match.name} because your plant shows: ${symptomSummary}${moreSymptoms}. Our analysis matched ${symptomCount} symptom${symptomCount > 1 ? 's' : ''} from our database with a ${confidence}% confidence score.`;
     };
 
-    // Render modal at document.body level using Portal
-    return createPortal(
-        <div className="disease-modal-backdrop" onClick={onClose}>
-            <div className="disease-modal" onClick={(e) => e.stopPropagation()}>
+    return (
+        <Modal
+            onClose={onClose}
+            backdropClassName="disease-modal-backdrop"
+            className="disease-modal"
+            labelledBy="disease-modal-title"
+        >
                 <button className="disease-modal-close" onClick={onClose} aria-label="Close">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M18 6L6 18M6 6l12 12" />
@@ -98,7 +85,7 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
                         <span className={`disease-type-badge ${match.type?.toLowerCase()}`}>
                             {match.type}
                         </span>
-                        <h2 className="disease-modal-title">{match.name}</h2>
+                        <h2 id="disease-modal-title" className="disease-modal-title">{match.name}</h2>
                         {match.scientific_name && (
                             <p className="disease-modal-scientific"><em>{match.scientific_name}</em></p>
                         )}
@@ -284,8 +271,6 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
                         Got it
                     </button>
                 </div>
-            </div>
-        </div>,
-        document.body
+        </Modal>
     );
 }
