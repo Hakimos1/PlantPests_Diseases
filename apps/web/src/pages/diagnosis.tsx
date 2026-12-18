@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import DiagnosisForm from "../components/diagnosis/diagnosisform";
 import DiagnosisPreview from "../components/diagnosis/diagnosispreview";
 import type { DiagnosisState } from "../types/diagnosis";
@@ -6,27 +7,28 @@ import type { DiagnoseOut } from "../lib/diagnoseApi.ts";
 import "./diagnosis.css";
 
 export default function Diagnosis() {
+    const [searchParams] = useSearchParams();
     const [result, setResult] = useState<DiagnoseOut | null>(null);
-    const [state, setState] = useState<DiagnosisState>({
-        plantId: null,
-        plant_label: "",
-        symptomsText: "",
-        location: null,
-        appearance: null,
-        color: null,
-        issueType: null,
+    const [state, setState] = useState<DiagnosisState>(() => {
+        // "Check plant health" on the plants page links here with ?plant=<id>
+        const linkedPlant = Number(searchParams.get("plant"));
+        return {
+            plantId: Number.isInteger(linkedPlant) && linkedPlant > 0 ? linkedPlant : null,
+            plant_label: "",
+            symptomsText: "",
+            location: null,
+            appearance: null,
+            color: null,
+            issueType: null,
+        };
     });
 
-    useEffect(() => {
+    // A changed input makes the last result stale, so drop it right here
+    // instead of in an effect that would render twice.
+    function handleChange(next: DiagnosisState) {
+        setState(next);
         setResult(null);
-    }, [
-        state.plantId,
-        state.symptomsText,
-        state.location,
-        state.appearance,
-        state.color,
-        state.issueType,
-    ]);
+    }
 
     return (
         <main className="diagnosis-page">
@@ -44,7 +46,7 @@ export default function Diagnosis() {
                 </header>
 
                 <div className="diagnosis-grid">
-                    <DiagnosisForm value={state} onChange={setState} onResult={setResult} />
+                    <DiagnosisForm value={state} onChange={handleChange} onResult={setResult} />
                     <DiagnosisPreview value={state} result={result} />
                 </div>
 

@@ -8,8 +8,8 @@ type Props = {
     onSelect: (plant: Plant | null) => void;
 };
 
-function plantImgSrc(plantId: number | null): string {
-    return plantId ? `/plants/${plantId}.png` : "/plants/placeholder.png";
+function plantImgSrc(plantId: number): string {
+    return `/plants/${plantId}.png`;
 }
 
 export default function PlantSelect({ plants, loading, selectedId, onSelect }: Props) {
@@ -26,11 +26,6 @@ export default function PlantSelect({ plants, loading, selectedId, onSelect }: P
             p.common_name.toLowerCase().includes(search.toLowerCase())
         )
         : plants;
-
-    // Reset highlight when filter changes
-    useEffect(() => {
-        setHighlightedIndex(-1);
-    }, [search, open]);
 
     // Close on outside click
     useEffect(() => {
@@ -79,7 +74,10 @@ export default function PlantSelect({ plants, loading, selectedId, onSelect }: P
             <button
                 type="button"
                 className="plant-select-trigger"
-                onClick={() => setOpen(!open)}
+                onClick={() => {
+                    setOpen(!open);
+                    setHighlightedIndex(-1);
+                }}
                 aria-haspopup="listbox"
                 aria-expanded={open}
             >
@@ -95,7 +93,7 @@ export default function PlantSelect({ plants, loading, selectedId, onSelect }: P
                             alt={selectedPlant.common_name}
                             className="plant-select-icon"
                             onError={(e) => {
-                                e.currentTarget.src = "/plants/placeholder.png";
+                                e.currentTarget.style.visibility = "hidden";
                             }}
                         />
                         <span>{selectedPlant.common_name}</span>
@@ -119,7 +117,10 @@ export default function PlantSelect({ plants, loading, selectedId, onSelect }: P
                             className="plant-select-search"
                             placeholder="Search plants..."
                             value={search}
-                            onChange={(e) => setSearch(e.target.value)}
+                            onChange={(e) => {
+                                setSearch(e.target.value);
+                                setHighlightedIndex(-1);
+                            }}
                             onKeyDown={handleKeyDown}
                             autoFocus
                         />
@@ -152,7 +153,7 @@ export default function PlantSelect({ plants, loading, selectedId, onSelect }: P
                                         alt={plant.common_name}
                                         className="plant-select-option-icon"
                                         onError={(e) => {
-                                            e.currentTarget.src = "/plants/placeholder.png";
+                                            e.currentTarget.style.visibility = "hidden";
                                         }}
                                     />
                                     <span className="plant-select-option-name">{plant.common_name}</span>

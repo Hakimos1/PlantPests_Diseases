@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { DiagnosisState } from "../../types/diagnosis";
-import { searchPlants, type Plant } from "../../lib/plantsApi";
+import { usePlants } from "../../hooks/usePlants";
 import { getPoDFilterMeta, getCascadingFilterMeta, type PoDFilterMeta } from "../../lib/metaApi.ts";
 import { runDiagnosis } from "../../lib/diagnoseApi.ts";
 import type { DiagnoseOut } from "../../lib/diagnoseApi.ts";
@@ -17,8 +17,7 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
         onChange({ ...value, [key]: nextValue });
     }
 
-    const [plants, setPlants] = useState<Plant[]>([]);
-    const [loadingPlants, setLoadingPlants] = useState(true);
+    const { plants, loading: loadingPlants } = usePlants();
 
     const [filterMeta, setFilterMeta] = useState<PoDFilterMeta>({ types: [], locations: [], colors: [] });
     const [loadingMeta, setLoadingMeta] = useState(true);
@@ -27,18 +26,6 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
     const [submitError, setSubmitError] = useState<string | null>(null);
 
     useEffect(() => {
-        setLoadingPlants(true);
-        searchPlants("", 200)
-            .then(setPlants)
-            .catch((err) => {
-                console.error("Failed to load plants:", err);
-                setPlants([]);
-            })
-            .finally(() => setLoadingPlants(false));
-    }, []);
-
-    useEffect(() => {
-        setLoadingMeta(true);
         getPoDFilterMeta()
             .then(setFilterMeta)
             .catch((err) => {

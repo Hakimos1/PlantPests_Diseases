@@ -2,15 +2,13 @@ import { useState } from "react";
 import type { DiagnosisState } from "../../types/diagnosis";
 import type { DiagnoseOut, DiagnoseMatch } from "../../lib/diagnoseApi";
 import DiseaseDetailModal from "./DiseaseDetailModal";
+import { usePlants } from "../../hooks/usePlants";
 
 type Props = {
     value: DiagnosisState;
     result: DiagnoseOut | null;
 };
 
-function plantImgSrc(plantId: number | null) {
-    return plantId ? `/plants/${plantId}.png` : "/plants/placeholder.png";
-}
 
 function LikelihoodBar({ value }: { value: number }) {
     const pct = Math.max(0, Math.min(100, Math.round(value * 100)));
@@ -53,6 +51,10 @@ function MeasureChips({ titles }: { titles: { measure_id: number; title: string 
 
 export default function DiagnosisPreview({ value, result }: Props) {
     const selectedPlant = Boolean(value.plantId);
+    // Derive the name from the shared plant list, so it also shows when the
+    // plant was preselected through a link (?plant=26).
+    const { plants } = usePlants();
+    const plantName = plants.find((p) => p.plant_id === value.plantId)?.common_name ?? value.plant_label;
     const [selectedDisease, setSelectedDisease] = useState<DiagnoseMatch | null>(null);
 
     return (
@@ -69,21 +71,24 @@ export default function DiagnosisPreview({ value, result }: Props) {
 
             <div className="plant-hero">
                 <div className="plant-image-container">
-                    <img
-                        src={plantImgSrc(value.plantId)}
-                        alt={value.plant_label || "Plant"}
-                        className="plant-image"
-                        loading="lazy"
-                        onError={(e) => {
-                            e.currentTarget.src = "/plants/placeholder.png";
-                        }}
-                    />
+                    {value.plantId && (
+                        <img
+                            key={value.plantId}
+                            src={`/plants/${value.plantId}.png`}
+                            alt={plantName || "Plant"}
+                            className="plant-image"
+                            loading="lazy"
+                            onError={(e) => {
+                                e.currentTarget.style.visibility = "hidden";
+                            }}
+                        />
+                    )}
                 </div>
 
                 <div className="plant-info">
                     <div className="plant-info-label">Selected plant</div>
                     {selectedPlant ? (
-                        <div className="plant-info-name">{value.plant_label || "Plant selected"}</div>
+                        <div className="plant-info-name">{plantName || "Plant selected"}</div>
                     ) : (
                         <div className="plant-info-empty">Choose a plant to get started</div>
                     )}
