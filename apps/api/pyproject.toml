@@ -10,12 +10,12 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "psycopg-pool>=3.2",
     "python-dotenv>=1.0",
+    "httpx>=0.28",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=8.3",
-    "httpx>=0.28",
     "ruff>=0.8",
 ]
 
@@ -32,3 +32,7 @@ ignore = ["E501"]  # long SQL strings; line length is left to the formatter
 
 [tool.ruff.lint.isort]
 known-first-party = ["app", "etl"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
