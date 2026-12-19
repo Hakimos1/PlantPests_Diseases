@@ -5,7 +5,7 @@
     padding: 6rem 1.5rem 3rem;
     position: relative;
     overflow: hidden;
-    background: #f4f9f6;
+    background: #f4f9f5;
 }
 
 .plants-container {
@@ -90,7 +90,7 @@
 .search-input {
     width: 100%;
     padding: 0.95rem 2.75rem 0.95rem 3rem;
-    border: 2px solid rgba(53, 139, 89, 0.2);
+    border: 2px solid rgba(45, 101, 54, 0.2);
     border-radius: var(--radius-lg);
     background: #ffffff;
     font-size: 0.9375rem;
@@ -108,7 +108,7 @@
 .search-input:focus {
     outline: none;
     border-color: var(--color-leaf);
-    box-shadow: 0 0 0 5px rgba(53, 139, 89, 0.15);
+    box-shadow: 0 0 0 5px rgba(45, 101, 54, 0.15);
 }
 
 .search-clear {
@@ -118,7 +118,7 @@
     height: 26px;
     padding: 0;
     border: none;
-    background: rgba(53, 139, 89, 0.12);
+    background: rgba(45, 101, 54, 0.12);
     border-radius: 50%;
     color: var(--color-leaf-dark);
     cursor: pointer;
@@ -133,7 +133,7 @@
 }
 
 .search-clear:hover {
-    background: rgba(53, 139, 89, 0.2);
+    background: rgba(45, 101, 54, 0.2);
     transform: none;
     box-shadow: none;
 }
@@ -235,7 +235,7 @@
 .loading-spinner {
     width: 28px;
     height: 28px;
-    border: 3px solid rgba(53, 139, 89, 0.2);
+    border: 3px solid rgba(45, 101, 54, 0.2);
     border-top-color: var(--color-leaf);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
@@ -386,8 +386,8 @@
 }
 
 .modal-close:hover {
-    background: rgba(139, 199, 164, 0.12);
-    border-color: rgba(139, 199, 164, 0.35);
+    background: rgba(122, 191, 131, 0.12);
+    border-color: rgba(122, 191, 131, 0.35);
     transform: none;
     box-shadow: none;
 }
@@ -428,7 +428,7 @@
 }
 
 .modal-action-primary {
-    background: #2e7b4e;
+    background: #2c7536;
     color: white;
     box-shadow: none;
     position: relative;

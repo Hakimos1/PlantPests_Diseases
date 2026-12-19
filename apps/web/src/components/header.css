@@ -8,7 +8,7 @@
     z-index: 100;
     padding: 0.85rem 1.5rem;
     background: #ffffff;
-    border-bottom: 2px solid rgba(53, 139, 89, 0.12);
+    border-bottom: 1px solid rgba(45, 101, 54, 0.15);
     box-shadow: none;
     animation: slideDown 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
@@ -46,7 +46,7 @@
 }
 
 .header-brand:hover {
-    background: rgba(53, 139, 89, 0.1);
+    background: rgba(45, 101, 54, 0.1);
     transform: translateY(-3px) scale(1.02);
     box-shadow: none;
 }
@@ -76,6 +76,7 @@
 }
 
 .nav-link {
+    position: relative;
     padding: 0.7rem 1.25rem;
     border: none;
     background: transparent;
@@ -91,19 +92,29 @@
 }
 
 .nav-link:hover {
-    background: rgba(53, 139, 89, 0.12);
-    color: var(--color-leaf-dark);
+    color: var(--color-leaf-darker);
     transform: translateY(-3px);
     box-shadow: none;
 }
 
-.nav-link.active {
-    background: rgba(53, 139, 89, 0.15);
-    color: var(--color-leaf-dark);
+/* active page: dark text with a short leaf-green bar under it, no tinted pill */
+.nav-link.active:not(.nav-primary) {
+    color: var(--color-leaf-darker);
+}
+
+.nav-link.active:not(.nav-primary)::after {
+    content: '';
+    position: absolute;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 0.3rem;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--color-leaf);
 }
 
 .nav-primary {
-    background: #2e7b4e;
+    background: var(--color-leaf-darker);
     color: white !important;
     box-shadow: none;
     position: relative;
@@ -111,13 +122,13 @@
 }
 
 .nav-primary:hover {
-    background: #296542;
+    background: var(--color-leaf-dark);
     transform: translateY(-4px) scale(1.03);
     box-shadow: none;
 }
 
 .nav-primary.active {
-    background: #225336;
+    background: var(--color-leaf-dark);
 }
 
 .header-back {
@@ -136,7 +147,7 @@
 }
 
 .header-back:hover {
-    background: rgba(53, 139, 89, 0.1);
+    background: rgba(45, 101, 54, 0.1);
     border-color: var(--color-border-hover);
     transform: translateY(-2px);
     box-shadow: var(--shadow-soft);

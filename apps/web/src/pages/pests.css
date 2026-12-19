@@ -95,14 +95,14 @@
 }
 
 .pod-type-pest {
-    background: var(--color-leaf-dark);
-    color: #ffffff;
+    background: #ffffff;
+    color: var(--color-berry);
+    box-shadow: inset 0 0 0 1.5px var(--color-berry);
 }
 
 .pod-type-disease {
-    background: #ffffff;
-    color: var(--color-leaf-darker);
-    box-shadow: inset 0 0 0 1.5px var(--color-leaf-light);
+    background: var(--color-berry);
+    color: #ffffff;
 }
 
 .pod-group {
