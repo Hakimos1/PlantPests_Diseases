@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     # EPPO Global Database API, free key from https://data.eppo.int
     EPPO_API_KEY: str | None = None
     EPPO_BASE_URL: str = "https://api.eppo.int/gd/v2"
+    GEMINI_API_KEY: str | None = None
+    GEMINI_MODEL: str ="gemini-3.8-flash"
 
     model_config = SettingsConfigDict(
         env_file=ENV_FILE,
