@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import type { Plant } from "../../lib/plantsApi";
+import { plantImageSrc } from "../../lib/plantImage";
 import "./CropStrip.css";
 
 const SPRING = { type: "spring", stiffness: 260, damping: 32 } as const;
@@ -31,7 +32,7 @@ export default function CropStrip({ crops }: { crops: Plant[] }) {
                             onFocus={() => setActive(i)}
                         >
                             <motion.img
-                                src={`/plants/${p.plant_id}.png`}
+                                src={plantImageSrc(p)}
                                 alt=""
                                 loading="lazy"
                                 className="crop-strip-image"

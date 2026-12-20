@@ -16,6 +16,10 @@ class Settings(BaseSettings):
     EPPO_API_KEY: str | None = None
     EPPO_BASE_URL: str = "https://api.eppo.int/gd/v2"
     GEMINI_API_KEY: str | None = None
+    # Supabase Storage for images. Without the key, pest/disease photos stay
+    # linked to Wikimedia Commons instead of being copied to Storage.
+    SUPABASE_URL: str | None = None
+    SUPABASE_SERVICE_ROLE_KEY: str | None = None
     GEMINI_MODEL: str ="gemini-3.8-flash"
 
     model_config = SettingsConfigDict(

@@ -2,6 +2,7 @@ import { Search } from "lucide-react";
 import { useId, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { usePlants } from "../hooks/usePlants";
+import { plantImageSrc } from "../lib/plantImage";
 import "./PlantSearch.css";
 
 /** Search field with suggestions; picking a plant opens it on the plants page. */
@@ -87,7 +88,7 @@ export default function PlantSearch() {
                                 openPlant(p.plant_id);
                             }}
                         >
-                            <img src={`/plants/${p.plant_id}.png`} alt="" />
+                            <img src={plantImageSrc(p)} alt="" />
                             <span className="plant-search-name">{p.common_name}</span>
                             {p.scientific_name && <em className="plant-search-latin">{p.scientific_name}</em>}
                         </li>

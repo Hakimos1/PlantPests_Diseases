@@ -5,6 +5,10 @@ export type Plant = {
     common_name: string;
     scientific_name?: string | null;
     plant_type?: string | null;
+    image_url?: string | null;
+    image_author?: string | null;
+    image_license?: string | null;
+    image_source_url?: string | null;
 };
 
 

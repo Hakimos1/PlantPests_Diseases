@@ -57,3 +57,21 @@ export async function getPodsForPlant(plantId: number, signal?: AbortSignal): Pr
     }
     return (await res.json()) as PlantPod[];
 }
+
+export type PodMedia = {
+    image_url: string | null;
+    image_author: string | null;
+    image_license: string | null;
+    image_source_url: string | null;
+    summary: string | null;
+    summary_url: string | null;
+};
+
+// Photo + short summary. The API fetches them from Wikimedia the first time and keeps them.
+export async function getPodMedia(podId: number, signal?: AbortSignal): Promise<PodMedia> {
+    const res = await fetch(`${API_BASE}/pestordisease/${podId}/media`, { signal });
+    if (!res.ok) {
+        throw new Error(`Failed to load photo: ${res.status}`);
+    }
+    return (await res.json()) as PodMedia;
+}

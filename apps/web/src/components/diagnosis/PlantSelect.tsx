@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import type { Plant } from "../../lib/plantsApi";
+import { plantImageSrc, showPlaceholderOnError } from "../../lib/plantImage";
 
 type Props = {
     plants: Plant[];
@@ -7,10 +8,6 @@ type Props = {
     selectedId: number | null;
     onSelect: (plant: Plant | null) => void;
 };
-
-function plantImgSrc(plantId: number): string {
-    return `/plants/${plantId}.png`;
-}
 
 export default function PlantSelect({ plants, loading, selectedId, onSelect }: Props) {
     const [open, setOpen] = useState(false);
@@ -89,12 +86,10 @@ export default function PlantSelect({ plants, loading, selectedId, onSelect }: P
                 ) : selectedPlant ? (
                     <>
                         <img
-                            src={plantImgSrc(selectedPlant.plant_id)}
+                            src={plantImageSrc(selectedPlant)}
                             alt={selectedPlant.common_name}
                             className="plant-select-icon"
-                            onError={(e) => {
-                                e.currentTarget.style.visibility = "hidden";
-                            }}
+                            onError={showPlaceholderOnError}
                         />
                         <span>{selectedPlant.common_name}</span>
                     </>
@@ -149,12 +144,10 @@ export default function PlantSelect({ plants, loading, selectedId, onSelect }: P
                                     aria-selected={plant.plant_id === selectedId}
                                 >
                                     <img
-                                        src={plantImgSrc(plant.plant_id)}
+                                        src={plantImageSrc(plant)}
                                         alt={plant.common_name}
                                         className="plant-select-option-icon"
-                                        onError={(e) => {
-                                            e.currentTarget.style.visibility = "hidden";
-                                        }}
+                                        onError={showPlaceholderOnError}
                                     />
                                     <span className="plant-select-option-name">{plant.common_name}</span>
                                 </div>

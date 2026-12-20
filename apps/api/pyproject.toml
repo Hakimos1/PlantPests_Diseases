@@ -17,6 +17,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest>=8.3",
+    "pillow>=11.0",  # scripts/upload_plant_images.py converts photos to WebP
     "ruff>=0.8",
 ]
 

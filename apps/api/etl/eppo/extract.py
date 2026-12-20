@@ -35,6 +35,8 @@ class PlantCode:
     common_name: str
     scientific_name: str
     eppo_code: str
+    plant_type: str
+    image: str  # file name in the Supabase Storage bucket plant-images (<slug>.webp)
 
 
 def read_plant_codes(path: Path = PLANT_CODES_CSV) -> list[PlantCode]:

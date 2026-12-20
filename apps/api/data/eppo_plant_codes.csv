@@ -1,53 +1,113 @@
-common_name,scientific_name,eppo_code
-Maize,Zea mays,ZEAMX
-Rice,Oryza sativa,ORYSA
-Wheat,Triticum aestivum,TRZAX
-Barley,Hordeum vulgare,HORVX
-Oat,Avena sativa,AVESA
-Rye,Secale cereale,SECCE
-Sorghum,Sorghum bicolor,SORVU
-Quinoa,Chenopodium quinoa,CHEQU
-Potato,Solanum tuberosum,SOLTU
-Sweet potato,Ipomoea batatas,IPOBA
-Cassava,Manihot esculenta,MANES
-Carrot,Daucus carota subsp. sativus,DAUCS
-Onion,Allium cepa,ALLCE
-Garlic,Allium sativum,ALLSA
-Tomato,Solanum lycopersicum,LYPES
-Cucumber,Cucumis sativus,CUMSA
-Bell pepper,Capsicum annuum,CPSAN
-Eggplant,Solanum melongena,SOLME
-Pumpkin,Cucurbita pepo,CUUPE
-Zucchini,Cucurbita pepo subsp. pepo,CUUPE
-Lettuce,Lactuca sativa,LACSA
-Spinach,Spinacia oleracea,SPQOL
-Cabbage,Brassica oleracea var. capitata,BRSOL
-Broccoli,Brassica oleracea var. italica,BRSOK
-Cauliflower,Brassica oleracea var. botrytis,BRSOB
-Apple,Malus domestica,MABSD
-Pear,Pyrus communis,PYUCO
-Peach,Prunus persica,PRNPS
-Cherry,Prunus avium,PRNAV
-Plum,Prunus domestica,PRNDO
-Strawberry,Fragaria × ananassa,FRAAN
-Raspberry,Rubus idaeus,RUBID
-Blueberry,Vaccinium corymbosum,VACCO
-Grape,Vitis vinifera,VITVI
-Orange,Citrus × sinensis,CIDSI
-Lemon,Citrus × limon,CIDLI
-Banana,Musa acuminata,MUBAC
-Mango,Mangifera indica,MNGIN
-Pineapple,Ananas comosus,ANHCO
-Avocado,Persea americana,PEBAM
-Pomegranate,Punica granatum,PUNGR
-Soybean,Glycine max,GLXMA
-Pea,Pisum sativum,PIBSX
-Chickpea,Cicer arietinum,CIEAR
-Lentil,Lens culinaris,LENCU
-Peanut,Arachis hypogaea,ARHHY
-Sunflower,Helianthus annuus,HELAN
-Rapeseed,Brassica napus,BRSNN
-Olive,Olea europaea,OLVEU
-Coffee,Coffea arabica,COFAR
-Tea,Camellia sinensis,CAHSI
-Cocoa,Theobroma cacao,THOCA
+common_name,scientific_name,eppo_code,plant_type,image
+Maize,Zea mays,ZEAMX,cereal,maize.webp
+Rice,Oryza sativa,ORYSA,cereal,rice.webp
+Wheat,Triticum aestivum,TRZAX,cereal,wheat.webp
+Barley,Hordeum vulgare,HORVX,cereal,barley.webp
+Oat,Avena sativa,AVESA,cereal,oat.webp
+Rye,Secale cereale,SECCE,cereal,rye.webp
+Sorghum,Sorghum bicolor,SORVU,cereal,sorghum.webp
+Quinoa,Chenopodium quinoa,CHEQU,pseudo-cereal,quinoa.webp
+Potato,Solanum tuberosum,SOLTU,root vegetable,potato.webp
+Sweet potato,Ipomoea batatas,IPOBA,root vegetable,sweet-potato.webp
+Cassava,Manihot esculenta,MANES,root vegetable,cassava.webp
+Carrot,Daucus carota subsp. sativus,DAUCS,root vegetable,carrot.webp
+Onion,Allium cepa,ALLCE,bulb vegetable,onion.webp
+Garlic,Allium sativum,ALLSA,bulb vegetable,garlic.webp
+Tomato,Solanum lycopersicum,LYPES,fruit vegetable,tomato.webp
+Cucumber,Cucumis sativus,CUMSA,fruit vegetable,cucumber.webp
+Bell pepper,Capsicum annuum,CPSAN,fruit vegetable,bell-pepper.webp
+Eggplant,Solanum melongena,SOLME,fruit vegetable,eggplant.webp
+Pumpkin,Cucurbita pepo,CUUPE,fruit vegetable,pumpkin.webp
+Zucchini,Cucurbita pepo subsp. pepo,CUUPE,fruit vegetable,zucchini.webp
+Lettuce,Lactuca sativa,LACSA,leafy vegetable,lettuce.webp
+Spinach,Spinacia oleracea,SPQOL,leafy vegetable,spinach.webp
+Cabbage,Brassica oleracea var. capitata,BRSOL,leafy vegetable,cabbage.webp
+Broccoli,Brassica oleracea var. italica,BRSOK,leafy vegetable,broccoli.webp
+Cauliflower,Brassica oleracea var. botrytis,BRSOB,leafy vegetable,cauliflower.webp
+Apple,Malus domestica,MABSD,fruit,apple.webp
+Pear,Pyrus communis,PYUCO,fruit,pear.webp
+Peach,Prunus persica,PRNPS,fruit,peach.webp
+Cherry,Prunus avium,PRNAV,fruit,cherry.webp
+Plum,Prunus domestica,PRNDO,fruit,plum.webp
+Strawberry,Fragaria × ananassa,FRAAN,fruit,strawberry.webp
+Raspberry,Rubus idaeus,RUBID,fruit,raspberry.webp
+Blueberry,Vaccinium corymbosum,VACCO,fruit,blueberry.webp
+Grape,Vitis vinifera,VITVI,fruit,grape.webp
+Orange,Citrus × sinensis,CIDSI,fruit,orange.webp
+Lemon,Citrus × limon,CIDLI,fruit,lemon.webp
+Banana,Musa acuminata,MUBAC,fruit,banana.webp
+Mango,Mangifera indica,MNGIN,fruit,mango.webp
+Pineapple,Ananas comosus,ANHCO,fruit,pineapple.webp
+Avocado,Persea americana,PEBAM,fruit,avocado.webp
+Pomegranate,Punica granatum,PUNGR,fruit,pomegranate.webp
+Soybean,Glycine max,GLXMA,legume,soybean.webp
+Pea,Pisum sativum,PIBSX,legume,pea.webp
+Chickpea,Cicer arietinum,CIEAR,legume,chickpea.webp
+Lentil,Lens culinaris,LENCU,legume,lentil.webp
+Peanut,Arachis hypogaea,ARHHY,legume,peanut.webp
+Sunflower,Helianthus annuus,HELAN,oil crop,sunflower.webp
+Rapeseed,Brassica napus,BRSNN,oil crop,rapeseed.webp
+Olive,Olea europaea,OLVEU,oil crop,olive.webp
+Coffee,Coffea arabica,COFAR,beverage crop,coffee.webp
+Tea,Camellia sinensis,CAHSI,beverage crop,tea.webp
+Cocoa,Theobroma cacao,THOCA,beverage crop,cocoa.webp
+Proso millet,Panicum miliaceum,PANMI,cereal,proso-millet.webp
+Spelt,Triticum spelta,TRZSP,cereal,spelt.webp
+Buckwheat,Fagopyrum esculentum,FAGES,pseudo-cereal,buckwheat.webp
+Beetroot,Beta vulgaris,BEAVX,root vegetable,beetroot.webp
+Radish,Raphanus sativus,RAPSR,root vegetable,radish.webp
+Turnip,Brassica rapa,BRSRR,root vegetable,turnip.webp
+Parsnip,Pastinaca sativa,PAVSA,root vegetable,parsnip.webp
+Celeriac,Apium graveolens var. rapaceum,APUGR,root vegetable,celeriac.webp
+Taro,Colocasia esculenta,CXSES,root vegetable,taro.webp
+Yam,Dioscorea alata,DIUAL,root vegetable,yam.webp
+Ginger,Zingiber officinale,ZINOF,root vegetable,ginger.webp
+Leek,Allium porrum,ALLPO,bulb vegetable,leek.webp
+Melon,Cucumis melo,CUMME,fruit vegetable,melon.webp
+Watermelon,Citrullus lanatus,CITLA,fruit vegetable,watermelon.webp
+Butternut squash,Cucurbita moschata,CUUMO,fruit vegetable,butternut-squash.webp
+Okra,Abelmoschus esculentus,ABMES,fruit vegetable,okra.webp
+Kale,Brassica oleracea var. sabellica,BRSOC,leafy vegetable,kale.webp
+Brussels sprouts,Brassica oleracea var. gemmifera,BRSOF,leafy vegetable,brussels-sprouts.webp
+Kohlrabi,Brassica oleracea var. gongylodes,BRSOG,leafy vegetable,kohlrabi.webp
+Chinese cabbage,Brassica rapa subsp. pekinensis,BRSPK,leafy vegetable,chinese-cabbage.webp
+Celery,Apium graveolens var. dulce,APUGD,leafy vegetable,celery.webp
+Chicory,Cichorium intybus,CICIN,leafy vegetable,chicory.webp
+Asparagus,Asparagus officinalis,ASPOF,leafy vegetable,asparagus.webp
+Artichoke,Cynara cardunculus var. scolymus,CYUSC,leafy vegetable,artichoke.webp
+Rhubarb,Rheum rhabarbarum,RHERH,leafy vegetable,rhubarb.webp
+Fennel,Foeniculum vulgare,FOEVU,leafy vegetable,fennel.webp
+Apricot,Prunus armeniaca,PRNAR,fruit,apricot.webp
+Quince,Cydonia oblonga,CYDOB,fruit,quince.webp
+Kiwi,Actinidia deliciosa,ATIDE,fruit,kiwi.webp
+Fig,Ficus carica,FIUCA,fruit,fig.webp
+Blackberry,Rubus fruticosus,RUBFR,fruit,blackberry.webp
+Red currant,Ribes rubrum,RIBRU,fruit,red-currant.webp
+Gooseberry,Ribes uva-crispa,RIBUC,fruit,gooseberry.webp
+Grapefruit,Citrus × paradisi,CIDPA,fruit,grapefruit.webp
+Mandarin,Citrus reticulata,CIDRE,fruit,mandarin.webp
+Lime,Citrus × aurantiifolia,CIDAF,fruit,lime.webp
+Papaya,Carica papaya,CIAPA,fruit,papaya.webp
+Guava,Psidium guajava,PSIGU,fruit,guava.webp
+Lychee,Litchi chinensis,LIHCH,fruit,lychee.webp
+Passion fruit,Passiflora edulis,PAQED,fruit,passion-fruit.webp
+Date,Phoenix dactylifera,PHXDA,fruit,date.webp
+Almond,Prunus dulcis,PRNDU,nut,almond.webp
+Walnut,Juglans regia,IUGRE,nut,walnut.webp
+Hazelnut,Corylus avellana,CYLAV,nut,hazelnut.webp
+Chestnut,Castanea sativa,CSNSA,nut,chestnut.webp
+Cashew,Anacardium occidentale,ANAOC,nut,cashew.webp
+Pistachio,Pistacia vera,PIAVE,nut,pistachio.webp
+Common bean,Phaseolus vulgaris,PHSVX,legume,common-bean.webp
+Faba bean,Vicia faba,VICFX,legume,faba-bean.webp
+Cowpea,Vigna unguiculata,VIGSI,legume,cowpea.webp
+Alfalfa,Medicago sativa,MEDSA,legume,alfalfa.webp
+Coconut,Cocos nucifera,CCNNU,oil crop,coconut.webp
+Oil palm,Elaeis guineensis,EAIGU,oil crop,oil-palm.webp
+Sesame,Sesamum indicum,SEGIN,oil crop,sesame.webp
+Flax,Linum usitatissimum,LIUUT,oil crop,flax.webp
+Cotton,Gossypium hirsutum,GOSHI,fibre crop,cotton.webp
+Sugarcane,Saccharum officinarum,SACOF,sugar crop,sugarcane.webp
+Hop,Humulus lupulus,HUMLU,beverage crop,hop.webp
+Basil,Ocimum basilicum,OCIBA,herb,basil.webp
+Parsley,Petroselinum crispum,PARCR,herb,parsley.webp

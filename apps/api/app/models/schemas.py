@@ -8,6 +8,10 @@ class PlantOut(BaseModel):
     common_name: str
     scientific_name: str | None = None
     plant_type: str | None = None
+    image_url: str | None = None
+    image_author: str | None = None
+    image_license: str | None = None
+    image_source_url: str | None = None
 
 class SymptomOut(BaseModel):
     symptom_id: int
@@ -29,6 +33,16 @@ class PoDOut(BaseModel):
     eppo_url: str | None = None
     source: str | None = None
     host_class: str | None = None  # only set when filtered by plant_id
+
+class PoDMediaOut(BaseModel):
+    """Photo + short summary of a pest/disease, fetched once from Wikimedia."""
+    image_url: str | None = None
+    image_author: str | None = None
+    image_license: str | None = None
+    image_source_url: str | None = None
+    summary: str | None = None
+    summary_url: str | None = None
+
 
 class PoDHostOut(BaseModel):
     plant_id: int

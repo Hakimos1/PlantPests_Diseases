@@ -1,7 +1,9 @@
 """Step 3 of the EPPO ETL: load data/eppo/*.csv into the database.
 
 Runs in one transaction and is safe to repeat:
-- plants get their EPPO code (from data/eppo_plant_codes.csv)
+- plants from data/eppo_plant_codes.csv are added or updated (EPPO code, type,
+  image URL if the photo is in the Supabase Storage bucket plant-images, credit
+  from data/plant_images.csv)
 - pests/diseases are matched by EPPO code, else an old (legacy) row with the same
   scientific name is taken over, else a new row is inserted
 - host links are upserted with EPPO's host class; EPPO links that are no longer in
@@ -14,14 +16,25 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 from pathlib import Path
 
-from etl.db import get_connection
+from app.clients import storage
+from etl.db import DATA_DIR, get_connection
 from etl.eppo.extract import LEGACY_CODES_CSV, PLANT_CODES_CSV
 from etl.eppo.transform import HOST_LINKS_CSV, META_JSON, PESTS_CSV
 
+# Credit for plant photos that are not our own: image,author,license,source_url
+PLANT_IMAGES_CSV = DATA_DIR / "plant_images.csv"
+
 CREATE_STAGING = """
-create temp table stage_plant (common_name varchar, eppo_code varchar) on commit drop;
+create temp table stage_plant (
+    common_name varchar, scientific_name varchar, eppo_code varchar, plant_type varchar,
+    image varchar
+) on commit drop;
+create temp table stage_plant_image (
+    image varchar, author varchar, license varchar, source_url varchar
+) on commit drop;
 create temp table stage_pest (
     eppo_code varchar, name varchar, name_de varchar, scientific_name varchar,
     type varchar, organism_group varchar
@@ -35,12 +48,39 @@ create temp table stage_link (
 # Runs after the staging tables are filled. Same SQL for every run.
 MERGE_STEPS: list[tuple[str, str]] = [
     (
-        "plant codes",
+        "update plants",
         """
-        update plant p set eppo_code = s.eppo_code
+        update plant p set eppo_code = s.eppo_code,
+                           scientific_name = s.scientific_name,
+                           plant_type = s.plant_type
         from stage_plant s
         where p.common_name = s.common_name
-          and p.eppo_code is distinct from s.eppo_code
+          and (p.eppo_code, p.scientific_name, p.plant_type)
+              is distinct from (s.eppo_code, s.scientific_name, s.plant_type)
+        """,
+    ),
+    (
+        "insert new plants",
+        """
+        insert into plant (common_name, scientific_name, plant_type, eppo_code)
+        select s.common_name, s.scientific_name, s.plant_type, s.eppo_code
+        from stage_plant s
+        where not exists (select 1 from plant p where p.common_name = s.common_name)
+        """,
+    ),
+    (
+        "plant images (only photos that are uploaded to Storage)",
+        """
+        update plant p set image_url = %(plant_image_base)s || s.image,
+                           image_author = i.author,
+                           image_license = i.license,
+                           image_source_url = i.source_url
+        from stage_plant s
+        join storage.objects o on o.bucket_id = %(plant_bucket)s and o.name = s.image
+        left join stage_plant_image i on i.image = s.image
+        where p.common_name = s.common_name
+          and (p.image_url, p.image_author, p.image_license, p.image_source_url)
+              is distinct from (%(plant_image_base)s || s.image, i.author, i.license, i.source_url)
         """,
     ),
     (
@@ -136,15 +176,22 @@ def read_csv(path: Path) -> list[dict[str, str]]:
 
 
 def load() -> None:
-    plants = read_csv(PLANT_CODES_CSV)
+    plants = read_csv(PLANT_CODES_CSV)  # a photo not in Storage yet -> the app shows a placeholder
+    credits = read_csv(PLANT_IMAGES_CSV) if PLANT_IMAGES_CSV.exists() else []
     pests = read_csv(PESTS_CSV)
     links = read_csv(HOST_LINKS_CSV)
     legacy = read_csv(LEGACY_CODES_CSV)
     meta = json.loads(META_JSON.read_text(encoding="utf-8"))
+    supabase_url = os.getenv("SUPABASE_URL")
+    if not supabase_url:
+        raise RuntimeError("SUPABASE_URL is not set (see apps/api/.env.example)")
+    meta["plant_bucket"] = storage.PLANT_BUCKET
+    meta["plant_image_base"] = storage.public_url(supabase_url, storage.PLANT_BUCKET, "")
 
     with get_connection() as conn, conn.cursor() as cur:
         cur.execute(CREATE_STAGING)
-        _copy(cur, "stage_plant", ["common_name", "eppo_code"], plants)
+        _copy(cur, "stage_plant", list(plants[0].keys()), plants)
+        _copy(cur, "stage_plant_image", ["image", "author", "license", "source_url"], credits)
         _copy(cur, "stage_pest", list(pests[0].keys()), pests)
         _copy(cur, "stage_legacy", ["scientific_name", "eppo_code"], legacy)
         _copy(cur, "stage_link", list(links[0].keys()), links)

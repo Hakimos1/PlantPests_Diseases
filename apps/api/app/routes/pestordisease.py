@@ -1,7 +1,20 @@
-from fastapi import APIRouter, Query
+import logging
 
+import httpx
+from fastapi import APIRouter, HTTPException, Query
+
+from app.clients import storage, wikimedia
+from app.config import get_settings
 from app.database import DbConn
-from app.models.schemas import PoDFilterMetaOut, PoDOut, PoDSearchOut, PoDTypeOut
+from app.models.schemas import (
+    PoDFilterMetaOut,
+    PoDMediaOut,
+    PoDOut,
+    PoDSearchOut,
+    PoDTypeOut,
+)
+
+log = logging.getLogger(__name__)
 
 router = APIRouter(tags=["PestOrDisease"])
 
@@ -243,3 +256,81 @@ async def get_cascading_filter_meta(
         colors = [r[0] for r in await cur.fetchall()]
 
     return PoDFilterMetaOut(types=types_, locations=locations, colors=colors)
+
+
+MEDIA_COLUMNS = "image_url, image_author, image_license, image_source_url, summary, summary_url"
+CONTENT_TYPES = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "webp": "image/webp"}
+
+
+async def copy_to_storage(client: httpx.AsyncClient, image_url: str, eppo_code: str) -> str:
+    """Copy a Commons thumbnail into the pod-images bucket, so the app does not depend
+    on Wikimedia. Without Storage settings, or if anything fails, keep the Commons URL."""
+    settings = get_settings()
+    ext = image_url.rsplit(".", 1)[-1].lower()
+    if not (settings.SUPABASE_URL and settings.SUPABASE_SERVICE_ROLE_KEY) or ext not in CONTENT_TYPES:
+        return image_url
+    try:
+        img = await client.get(image_url)
+        img.raise_for_status()
+        return await storage.upload_async(
+            client, settings.SUPABASE_URL, settings.SUPABASE_SERVICE_ROLE_KEY,
+            storage.POD_BUCKET, f"{eppo_code}.{ext}", img.content, CONTENT_TYPES[ext],
+        )
+    except httpx.HTTPError as err:
+        log.warning("Copying the photo of %s to Storage failed: %s", eppo_code, err)
+        return image_url
+
+
+@router.get("/pestordisease/{pest_disease_id}/media", response_model=PoDMediaOut)
+async def get_pod_media(conn: DbConn, pest_disease_id: int):
+    """Photo + short summary, loaded on demand.
+
+    The first request asks Wikidata/Commons/Wikipedia (by EPPO code) and stores the
+    answer, even an empty one, so every later request is a plain database read.
+    """
+    async with conn.cursor() as cur:
+        await cur.execute(
+            f"SELECT eppo_code, media_checked_at, {MEDIA_COLUMNS} "
+            "FROM pestordisease WHERE pest_disease_id = %s",
+            (pest_disease_id,),
+        )
+        row = await cur.fetchone()
+    await conn.commit()  # don't keep a transaction open during the web lookup
+    if row is None:
+        raise HTTPException(status_code=404, detail="Pest or disease not found")
+
+    eppo_code, checked_at, *stored = row
+    keys = ["image_url", "image_author", "image_license", "image_source_url", "summary", "summary_url"]
+    if checked_at is not None or not eppo_code:
+        return PoDMediaOut(**dict(zip(keys, stored, strict=True)))
+
+    try:
+        async with wikimedia.make_client() as client:
+            media = await wikimedia.find_media(client, eppo_code)
+            if media.image_url and stored[0] is None:  # only a new photo is copied
+                media.image_url = await copy_to_storage(client, media.image_url, eppo_code)
+    except (httpx.HTTPError, ValueError) as err:
+        # Don't store anything, the next request tries again.
+        log.warning("Wikimedia lookup for %s failed: %s", eppo_code, err)
+        return PoDMediaOut(**dict(zip(keys, stored, strict=True)))
+
+    async with conn.cursor() as cur:
+        # Keep a photo or text that is already there (e.g. from the old data).
+        await cur.execute(
+            f"""
+            UPDATE pestordisease SET
+                image_url        = COALESCE(image_url, %(image_url)s),
+                image_author     = CASE WHEN image_url IS NULL THEN %(image_author)s ELSE image_author END,
+                image_license    = CASE WHEN image_url IS NULL THEN %(image_license)s ELSE image_license END,
+                image_source_url = CASE WHEN image_url IS NULL THEN %(image_source_url)s ELSE image_source_url END,
+                summary          = COALESCE(summary, %(summary)s),
+                summary_url      = COALESCE(summary_url, %(summary_url)s),
+                media_checked_at = now()
+            WHERE pest_disease_id = %(id)s
+            RETURNING {MEDIA_COLUMNS}
+            """,
+            {**media.__dict__, "id": pest_disease_id},
+        )
+        saved = await cur.fetchone()
+    await conn.commit()
+    return PoDMediaOut(**dict(zip(keys, saved, strict=True)))

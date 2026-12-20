@@ -636,3 +636,16 @@
         width: 100%;
     }
 }
+
+.modal-image-credit {
+    margin: -0.25rem 0 0.75rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+}
+
+.modal-image-credit a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}

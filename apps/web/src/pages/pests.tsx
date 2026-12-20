@@ -4,6 +4,7 @@ import FilterPills from "../components/ui/FilterPills";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Modal from "../components/Modal";
+import PodMediaBlock from "../components/PodMediaBlock";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import { usePodSearch } from "../hooks/usePodSearch";
 import type { Pod, PodHost, PodType } from "../lib/podsApi";
@@ -103,6 +104,8 @@ function PodModal({ pod, onClose }: { pod: Pod; onClose: () => void }) {
                     <X size={16} aria-hidden="true" />
                 </button>
             </div>
+
+            <PodMediaBlock key={pod.pest_disease_id} podId={pod.pest_disease_id} name={pod.name} />
 
             <HostList title="Main hosts" hosts={pod.hosts.filter(isMajor)} />
             <HostList title={pod.hosts.some(isMajor) ? "Also attacks" : "Attacks"} hosts={pod.hosts.filter((h) => !isMajor(h))} />

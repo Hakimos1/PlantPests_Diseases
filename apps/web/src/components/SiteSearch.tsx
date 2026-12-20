@@ -5,6 +5,7 @@ import CommandPalette, { type CommandItem } from "./ui/CommandPalette";
 import { usePlants } from "../hooks/usePlants";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import { searchPods, type Pod } from "../lib/podsApi";
+import { plantImageSrc } from "../lib/plantImage";
 import "./SiteSearch.css";
 
 const PAGES: (CommandItem & { to: string })[] = [
@@ -54,7 +55,7 @@ export default function SiteSearch() {
             label: p.common_name,
             hint: "Plant",
             keywords: p.scientific_name ?? undefined,
-            icon: <img src={`/plants/${p.plant_id}.png`} alt="" loading="lazy" />,
+            icon: <img src={plantImageSrc(p)} alt="" loading="lazy" />,
         }));
         const podItems: CommandItem[] =
             debounced.length < 2

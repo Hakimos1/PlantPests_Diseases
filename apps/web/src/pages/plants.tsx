@@ -7,15 +7,8 @@ import Modal from "../components/Modal";
 import { usePlants } from "../hooks/usePlants";
 import type { Plant } from "../lib/plantsApi";
 import { getPodsForPlant, type PlantPod } from "../lib/podsApi";
+import { plantImageSrc, showPlaceholderOnError } from "../lib/plantImage";
 import "./plants.css";
-
-function plantImageUrl(id: number) {
-    return `/plants/${id}.png`;
-}
-
-function hideBrokenImage(e: React.SyntheticEvent<HTMLImageElement>) {
-    e.currentTarget.style.visibility = "hidden";
-}
 
 // Crop groups for the filter and the headings; plant_type values come from the database.
 const GROUPS = [
@@ -23,7 +16,8 @@ const GROUPS = [
     { key: "vegetables", label: "Vegetables", types: ["root vegetable", "bulb vegetable", "fruit vegetable", "leafy vegetable"] },
     { key: "cereals", label: "Cereals", types: ["cereal", "pseudo-cereal"] },
     { key: "legumes", label: "Legumes", types: ["legume"] },
-    { key: "other", label: "Oil & drinks", types: ["oil crop", "beverage crop"] },
+    { key: "nuts", label: "Nuts", types: ["nut"] },
+    { key: "other", label: "Oil, drinks & more", types: ["oil crop", "beverage crop", "fibre crop", "sugar crop", "herb"] },
 ] as const;
 
 function groupOf(plant: Plant) {
@@ -43,11 +37,11 @@ function PlantCard({ plant, index, onOpen }: { plant: Plant; index: number; onOp
         >
             <div className="plant-card-image-container">
                 <img
-                    src={plantImageUrl(plant.plant_id)}
+                    src={plantImageSrc(plant)}
                     alt={plant.common_name}
                     className="plant-card-image"
                     loading="lazy"
-                    onError={hideBrokenImage}
+                    onError={showPlaceholderOnError}
                 />
             </div>
 
@@ -141,12 +135,25 @@ function PlantModal({ plant, onClose }: { plant: Plant; onClose: () => void }) {
 
                 <div className="modal-image-container modal-image-container-small">
                     <img
-                        src={plantImageUrl(plant.plant_id)}
+                        src={plantImageSrc(plant)}
                         alt={plant.common_name}
                         className="modal-image"
-                        onError={hideBrokenImage}
+                        onError={showPlaceholderOnError}
                     />
                 </div>
+                {plant.image_author && (
+                    <p className="modal-image-credit">
+                        Photo:{" "}
+                        {plant.image_source_url ? (
+                            <a href={plant.image_source_url} target="_blank" rel="noreferrer">
+                                {plant.image_author}
+                            </a>
+                        ) : (
+                            plant.image_author
+                        )}
+                        {plant.image_license && <>, {plant.image_license}</>}
+                    </p>
+                )}
 
                 <PlantPods plant={plant} />
 

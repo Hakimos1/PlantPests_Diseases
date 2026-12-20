@@ -4,6 +4,7 @@ import ScoreRing from "../ui/ScoreRing";
 import type { DiagnosisState } from "../../types/diagnosis";
 import type { DiagnoseOut, DiagnoseMatch } from "../../lib/diagnoseApi";
 import DiseaseDetailModal from "./DiseaseDetailModal";
+import { plantImageSrc, showPlaceholderOnError } from "../../lib/plantImage";
 import { usePlants } from "../../hooks/usePlants";
 
 type Props = {
@@ -60,13 +61,11 @@ export default function DiagnosisPreview({ value, result }: Props) {
                     <div className="plant-image-container">
                         <img
                             key={value.plantId}
-                            src={`/plants/${value.plantId}.png`}
+                            src={plantImageSrc(plant)}
                             alt={plantName || "Plant"}
                             className="plant-image"
                             loading="lazy"
-                            onError={(e) => {
-                                e.currentTarget.style.visibility = "hidden";
-                            }}
+                            onError={showPlaceholderOnError}
                         />
                     </div>
                 )}

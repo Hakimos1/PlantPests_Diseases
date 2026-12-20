@@ -8,13 +8,14 @@ import { motion } from "motion/react";
 import { staggerItem, staggerList } from "../lib/motion";
 import CropStrip from "../components/ui/CropStrip";
 import { useMediaQuery } from "../hooks/useMediaQuery";
+import { plantImageSrc } from "../lib/plantImage";
 import "./homepage.css";
 
 type HomePageProps = {
     title: string;
 };
 
-// Crops shown on the start page. Ids match the images in public/plants.
+// Crops shown on the start page (plant ids).
 const FEATURED_CROPS = [26, 37, 20, 45, 42, 48, 61, 28];
 const EXAMPLE_PLANT = 26; // tomato
 
@@ -45,7 +46,7 @@ function CropRow() {
                             <motion.li key={p.plant_id} variants={staggerItem}>
                                 <Link to={`/plants?plant=${p.plant_id}`} className="crop-tile">
                                     <span className="crop-tile-image">
-                                        <img src={`/plants/${p.plant_id}.png`} alt="" loading="lazy" />
+                                        <img src={plantImageSrc(p)} alt="" loading="lazy" />
                                     </span>
                                     <span className="crop-tile-name">{p.common_name}</span>
                                 </Link>
@@ -60,6 +61,8 @@ function CropRow() {
 
 function ExamplePlant() {
     const [pods, setPods] = useState<PlantPod[] | null>(null);
+    const { plants } = usePlants();
+    const example = plants.find((p) => p.plant_id === EXAMPLE_PLANT);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -75,7 +78,7 @@ function ExamplePlant() {
         <section className="home-section home-example" aria-labelledby="home-example-title">
             <div className="home-inner home-example-grid">
                 <div className="example-photo">
-                    <img src={`/plants/${EXAMPLE_PLANT}.png`} alt="Tomatoes on the vine" loading="lazy" />
+                    <img src={plantImageSrc(example)} alt="Tomatoes on the vine" loading="lazy" />
                 </div>
                 <div className="example-text">
                     <h2 id="home-example-title">Tomato</h2>
