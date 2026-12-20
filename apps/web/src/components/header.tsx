@@ -1,7 +1,26 @@
+import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import { motion } from 'motion/react';
+import SiteSearch from './SiteSearch';
 import './header.css';
 
 const navClass = ({ isActive }: { isActive: boolean }) => `nav-link ${isActive ? 'active' : ''}`;
+
+// The green bar under the current page slides over when the page changes.
+function withBar(label: ReactNode) {
+    return ({ isActive }: { isActive: boolean }) => (
+        <>
+            {label}
+            {isActive && (
+                <motion.span
+                    layoutId="nav-bar"
+                    className="nav-bar"
+                    transition={{ type: 'spring', stiffness: 500, damping: 38 }}
+                />
+            )}
+        </>
+    );
+}
 
 export default function Header() {
     return (
@@ -27,16 +46,25 @@ export default function Header() {
                 </Link>
 
                 <nav className="header-nav" aria-label="Main">
+                    <SiteSearch />
                     <NavLink to="/" end className={({ isActive }) => `${navClass({ isActive })} nav-home`}>
-                        Home
+                        {withBar('Home')}
                     </NavLink>
                     <NavLink to="/plants" className={navClass}>
-                        <span className="nav-label-long">Browse Plants</span>
-                        <span className="nav-label-short">Plants</span>
+                        {withBar(
+                            <>
+                                <span className="nav-label-long">Browse Plants</span>
+                                <span className="nav-label-short">Plants</span>
+                            </>,
+                        )}
                     </NavLink>
                     <NavLink to="/pests" className={navClass}>
-                        <span className="nav-label-long">Pests &amp; Diseases</span>
-                        <span className="nav-label-short">Pests</span>
+                        {withBar(
+                            <>
+                                <span className="nav-label-long">Pests &amp; Diseases</span>
+                                <span className="nav-label-short">Pests</span>
+                            </>,
+                        )}
                     </NavLink>
                     <NavLink
                         to="/diagnosis"

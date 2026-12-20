@@ -157,6 +157,7 @@
 }
 
 .pod-filter-btn {
+    position: relative;
     padding: 0.55rem 1.2rem;
     border: none;
     border-radius: var(--radius-pill);
@@ -173,8 +174,22 @@
 }
 
 .pod-filter-btn.active {
-    background: var(--color-leaf-dark);
     color: #ffffff;
+}
+
+.pod-filter-btn.active:hover {
+    background: transparent;
+}
+
+.pod-filter-indicator {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-leaf-dark);
+}
+
+.pod-filter-label {
+    position: relative;
 }
 
 /* plant grid */
@@ -206,16 +221,8 @@
     border: none;
     border-radius: 2rem;
     cursor: pointer;
-    transition: transform var(--transition-bounce);
 }
 
-.plant-card:hover {
-    transform: translateY(-4px) rotate(-1deg);
-}
-
-.plant-card:active {
-    transform: scale(0.98);
-}
 
 .plant-card:focus-visible {
     outline: 3px solid var(--card-ink);

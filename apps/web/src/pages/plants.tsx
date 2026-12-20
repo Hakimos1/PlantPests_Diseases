@@ -1,3 +1,6 @@
+import { Search, Sprout, X } from "lucide-react";
+import { motion } from "motion/react";
+import FilterPills from "../components/ui/FilterPills";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Modal from "../components/Modal";
@@ -27,9 +30,17 @@ function groupOf(plant: Plant) {
     return GROUPS.find((g) => (g.types as readonly string[]).includes(plant.plant_type ?? ""))?.key ?? "other";
 }
 
-function PlantCard({ plant, onOpen }: { plant: Plant; onOpen: (p: Plant) => void }) {
+function PlantCard({ plant, index, onOpen }: { plant: Plant; index: number; onOpen: (p: Plant) => void }) {
     return (
-        <button onClick={() => onOpen(plant)} className="plant-card">
+        <motion.button
+            onClick={() => onOpen(plant)}
+            className="plant-card"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: Math.min(index, 12) * 0.03 }}
+            whileHover={{ y: -4, rotate: -1 }}
+            whileTap={{ scale: 0.98 }}
+        >
             <div className="plant-card-image-container">
                 <img
                     src={plantImageUrl(plant.plant_id)}
@@ -46,7 +57,7 @@ function PlantCard({ plant, onOpen }: { plant: Plant; onOpen: (p: Plant) => void
                     <div className="plant-card-scientific">{plant.scientific_name}</div>
                 )}
             </div>
-        </button>
+        </motion.button>
     );
 }
 
@@ -124,9 +135,7 @@ function PlantModal({ plant, onClose }: { plant: Plant; onClose: () => void }) {
                     </div>
 
                     <button onClick={onClose} className="modal-close" aria-label="Close">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <path d="M18 6L6 18M6 6l12 12" />
-                        </svg>
+                        <X size={16} aria-hidden="true" />
                     </button>
                 </div>
 
@@ -237,9 +246,7 @@ export default function PlantsBrowse() {
                         <label className="search-label">Find a plant</label>
                         <div className="search-input-container">
                             <span className="search-icon">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                    <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
-                                </svg>
+                                <Search size={16} aria-hidden="true" />
                             </span>
                             <input
                                 className="search-input"
@@ -253,9 +260,7 @@ export default function PlantsBrowse() {
                                     onClick={() => setQ("")}
                                     aria-label="Clear search"
                                 >
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
-                                        <path d="M18 6L6 18M6 6l12 12" />
-                                    </svg>
+                                    <X size={12} strokeWidth={3} aria-hidden="true" />
                                 </button>
                             )}
                         </div>
@@ -278,33 +283,20 @@ export default function PlantsBrowse() {
                 {!loading && !error && (
                     <>
                         <div className="pod-toolbar">
-                            <div className="pod-filter" role="group" aria-label="Show">
-                                <button
-                                    className={`pod-filter-btn ${group === null ? "active" : ""}`}
-                                    aria-pressed={group === null}
-                                    onClick={() => setGroup(null)}
-                                >
-                                    All
-                                </button>
-                                {GROUPS.map((g) => (
-                                    <button
-                                        key={g.key}
-                                        className={`pod-filter-btn ${group === g.key ? "active" : ""}`}
-                                        aria-pressed={group === g.key}
-                                        onClick={() => setGroup(g.key)}
-                                    >
-                                        {g.label}
-                                    </button>
-                                ))}
-                            </div>
+                            <FilterPills
+                                name="plant-group"
+                                options={[{ value: null, label: "All" }, ...GROUPS.map((g) => ({ value: g.key, label: g.label }))]}
+                                value={group}
+                                onChange={setGroup}
+                            />
                         </div>
 
                         {sections.map((g) => (
                             <section key={g.key} className="plant-group" aria-labelledby={`group-${g.key}`}>
                                 <h2 id={`group-${g.key}`} className="plant-group-title">{g.label}</h2>
                                 <div className="plants-grid">
-                                    {g.plants.map((p) => (
-                                        <PlantCard key={p.plant_id} plant={p} onOpen={openPlant} />
+                                    {g.plants.map((p, i) => (
+                                        <PlantCard key={p.plant_id} plant={p} index={i} onOpen={openPlant} />
                                     ))}
                                 </div>
                             </section>
@@ -315,9 +307,7 @@ export default function PlantsBrowse() {
                 {!loading && !error && visible.length === 0 && (
                     <div className="plants-empty">
                         <div className="empty-icon">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                            </svg>
+                            <Sprout size={48} strokeWidth={1.5} aria-hidden="true" />
                         </div>
                         <h3>No plants found</h3>
                         <p>Try a different search term or browse all plants.</p>

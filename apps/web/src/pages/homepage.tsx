@@ -4,6 +4,10 @@ import PlantSearch from "../components/PlantSearch";
 import { usePlants } from "../hooks/usePlants";
 import { usePodSearch } from "../hooks/usePodSearch";
 import { getPodsForPlant, type PlantPod } from "../lib/podsApi";
+import { motion } from "motion/react";
+import { staggerItem, staggerList } from "../lib/motion";
+import CropStrip from "../components/ui/CropStrip";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 import "./homepage.css";
 
 type HomePageProps = {
@@ -22,6 +26,7 @@ function CropRow() {
     const { plants } = usePlants();
     const byId = new Map(plants.map((p) => [p.plant_id, p]));
     const crops = FEATURED_CROPS.map((id) => byId.get(id)).filter((p) => p !== undefined);
+    const wide = useMediaQuery("(min-width: 900px)");
 
     return (
         <section className="home-section home-crops" aria-labelledby="home-crops-title">
@@ -32,18 +37,22 @@ function CropRow() {
                         All crops
                     </Link>
                 </div>
-                <ul className="crop-row">
-                    {crops.map((p) => (
-                        <li key={p.plant_id}>
-                            <Link to={`/plants?plant=${p.plant_id}`} className="crop-tile">
-                                <span className="crop-tile-image">
-                                    <img src={`/plants/${p.plant_id}.png`} alt="" loading="lazy" />
-                                </span>
-                                <span className="crop-tile-name">{p.common_name}</span>
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
+                {wide ? (
+                    <CropStrip crops={crops} />
+                ) : (
+                    <motion.ul className="crop-row" {...staggerList}>
+                        {crops.map((p) => (
+                            <motion.li key={p.plant_id} variants={staggerItem}>
+                                <Link to={`/plants?plant=${p.plant_id}`} className="crop-tile">
+                                    <span className="crop-tile-image">
+                                        <img src={`/plants/${p.plant_id}.png`} alt="" loading="lazy" />
+                                    </span>
+                                    <span className="crop-tile-name">{p.common_name}</span>
+                                </Link>
+                            </motion.li>
+                        ))}
+                    </motion.ul>
+                )}
             </div>
         </section>
     );
@@ -72,14 +81,14 @@ function ExamplePlant() {
                     <h2 id="home-example-title">Tomato</h2>
                     <p className="example-count">Pests and diseases that attack it include:</p>
                     {pods && pods.length > 0 && (
-                        <ul className="example-list">
+                        <motion.ul className="example-list" {...staggerList}>
                             {pods.slice(0, 6).map((pod) => (
-                                <li key={pod.pest_disease_id}>
+                                <motion.li key={pod.pest_disease_id} variants={staggerItem}>
                                     <PodBadge type={pod.type} />
                                     <span>{pod.name}</span>
-                                </li>
+                                </motion.li>
                             ))}
-                        </ul>
+                        </motion.ul>
                     )}
                     <Link to={`/plants?plant=${EXAMPLE_PLANT}`} className="home-button home-button-light">
                         Open tomato
@@ -102,9 +111,9 @@ function Widespread() {
                         All pests &amp; diseases
                     </Link>
                 </div>
-                <ul className="widespread-grid">
+                <motion.ul className="widespread-grid" {...staggerList}>
                     {data?.items.map((pod) => (
-                        <li key={pod.pest_disease_id}>
+                        <motion.li key={pod.pest_disease_id} variants={staggerItem}>
                             <Link
                                 to={`/pests?q=${encodeURIComponent(pod.scientific_name || pod.name)}`}
                                 className="widespread-card"
@@ -115,9 +124,9 @@ function Widespread() {
                                     {pod.hosts.length} of our crops
                                 </span>
                             </Link>
-                        </li>
+                        </motion.li>
                     ))}
-                </ul>
+                </motion.ul>
             </div>
         </section>
     );

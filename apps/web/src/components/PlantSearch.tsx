@@ -1,3 +1,4 @@
+import { Search } from "lucide-react";
 import { useId, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { usePlants } from "../hooks/usePlants";
@@ -51,10 +52,7 @@ export default function PlantSearch() {
                 Look up a plant
             </label>
             <div className="plant-search-field">
-                <svg className="plant-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8" />
-                    <path d="m21 21-4.35-4.35" />
-                </svg>
+                <Search className="plant-search-icon" size={20} aria-hidden="true" />
                 <input
                     id={`${listId}-input`}
                     className="plant-search-input"

@@ -1,3 +1,6 @@
+import { Search, X } from "lucide-react";
+import { motion } from "motion/react";
+import FilterPills from "../components/ui/FilterPills";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Modal from "../components/Modal";
@@ -24,12 +27,20 @@ function TypePill({ type }: { type: PodType }) {
     return <span className={`pod-type pod-type-${type}`}>{type === "pest" ? "Pest" : "Disease"}</span>;
 }
 
-function PodCard({ pod, onOpen }: { pod: Pod; onOpen: (p: Pod) => void }) {
+function PodCard({ pod, index, onOpen }: { pod: Pod; index: number; onOpen: (p: Pod) => void }) {
     const shown = pod.hosts.slice(0, CHIPS_ON_CARD);
     const more = pod.hosts.length - shown.length;
 
     return (
-        <button className="pod-card" onClick={() => onOpen(pod)}>
+        <motion.button
+            className="pod-card"
+            onClick={() => onOpen(pod)}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: Math.min(index % PAGE_SIZE, 12) * 0.03 }}
+            whileHover={{ y: -4, rotate: -1 }}
+            whileTap={{ scale: 0.98 }}
+        >
             <div className="pod-card-top">
                 <TypePill type={pod.type} />
                 {pod.organism_group && <span className="pod-group">{pod.organism_group}</span>}
@@ -51,7 +62,7 @@ function PodCard({ pod, onOpen }: { pod: Pod; onOpen: (p: Pod) => void }) {
             ) : (
                 <div className="pod-card-nohost">None of our plants listed as host</div>
             )}
-        </button>
+        </motion.button>
     );
 }
 
@@ -89,9 +100,7 @@ function PodModal({ pod, onClose }: { pod: Pod; onClose: () => void }) {
                     {pod.name_de && <div className="pod-modal-de">German: {pod.name_de}</div>}
                 </div>
                 <button onClick={onClose} className="modal-close" aria-label="Close">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M18 6L6 18M6 6l12 12" />
-                    </svg>
+                    <X size={16} aria-hidden="true" />
                 </button>
             </div>
 
@@ -151,9 +160,7 @@ export default function PestsBrowse() {
                         <label className="search-label" htmlFor="pod-search">Find a pest or disease</label>
                         <div className="search-input-container">
                             <span className="search-icon">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                    <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
-                                </svg>
+                                <Search size={16} aria-hidden="true" />
                             </span>
                             <input
                                 id="pod-search"
@@ -164,9 +171,7 @@ export default function PestsBrowse() {
                             />
                             {q && (
                                 <button className="search-clear" onClick={() => updateParam("q", null)} aria-label="Clear search">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
-                                        <path d="M18 6L6 18M6 6l12 12" />
-                                    </svg>
+                                    <X size={12} strokeWidth={3} aria-hidden="true" />
                                 </button>
                             )}
                         </div>
@@ -174,18 +179,12 @@ export default function PestsBrowse() {
                 </header>
 
                 <div className="pod-toolbar">
-                    <div className="pod-filter" role="group" aria-label="Show">
-                        {TYPE_FILTERS.map((f) => (
-                            <button
-                                key={f.label}
-                                className={`pod-filter-btn ${type === f.value ? "active" : ""}`}
-                                aria-pressed={type === f.value}
-                                onClick={() => updateParam("type", f.value)}
-                            >
-                                {f.label}
-                            </button>
-                        ))}
-                    </div>
+                    <FilterPills
+                        name="pod-type"
+                        options={TYPE_FILTERS}
+                        value={type}
+                        onChange={(v) => updateParam("type", v)}
+                    />
                     {data && (
                         <p className="pod-count" aria-live="polite">
                             {total === 0
@@ -210,8 +209,8 @@ export default function PestsBrowse() {
 
                 {items.length > 0 && (
                     <div className={`pod-grid ${loading ? "is-stale" : ""}`}>
-                        {items.map((pod) => (
-                            <PodCard key={pod.pest_disease_id} pod={pod} onOpen={setSelected} />
+                        {items.map((pod, i) => (
+                            <PodCard key={pod.pest_disease_id} pod={pod} index={i} onOpen={setSelected} />
                         ))}
                     </div>
                 )}

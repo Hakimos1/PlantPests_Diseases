@@ -1,4 +1,6 @@
+import { Info } from "lucide-react";
 import { useState } from "react";
+import ScoreRing from "../ui/ScoreRing";
 import type { DiagnosisState } from "../../types/diagnosis";
 import type { DiagnoseOut, DiagnoseMatch } from "../../lib/diagnoseApi";
 import DiseaseDetailModal from "./DiseaseDetailModal";
@@ -10,19 +12,8 @@ type Props = {
 };
 
 
-function LikelihoodBar({ value }: { value: number }) {
-    const pct = Math.max(0, Math.min(100, Math.round(value * 100)));
-    return (
-        <div className="likelihood-container">
-            <div className="likelihood-header">
-                <span className="likelihood-label">Match score</span>
-                <span className="likelihood-value">{pct}%</span>
-            </div>
-            <div className="likelihood-bar">
-                <div className="likelihood-fill" style={{ width: `${pct}%` }} />
-            </div>
-        </div>
-    );
+function LikelihoodBar({ value, size }: { value: number; size?: number }) {
+    return <ScoreRing value={value} size={size} />;
 }
 
 function Chip({ label, value }: { label: string; value: string }) {
@@ -135,7 +126,7 @@ export default function DiagnosisPreview({ value, result }: Props) {
                                 )}
                             </div>
 
-                            <LikelihoodBar value={result.matches[0].likelihood ?? 0} />
+                            <LikelihoodBar value={result.matches[0].likelihood ?? 0} size={76} />
 
                             {(result.matches[0].why_symptom?.length ?? 0) > 0 && (
                                 <div className="why-match">
@@ -162,10 +153,7 @@ export default function DiagnosisPreview({ value, result }: Props) {
                                 className="btn-view-details"
                                 onClick={() => setSelectedDisease(result.matches[0])}
                             >
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                    <circle cx="12" cy="12" r="10" />
-                                    <path d="M12 16v-4M12 8h.01" />
-                                </svg>
+                                <Info aria-hidden="true" />
                                 View details
                             </button>
                         </div>
@@ -214,10 +202,7 @@ export default function DiagnosisPreview({ value, result }: Props) {
                                     className="btn-view-details"
                                     onClick={() => setSelectedDisease(m)}
                                 >
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                        <circle cx="12" cy="12" r="10" />
-                                        <path d="M12 16v-4M12 8h.01" />
-                                    </svg>
+                                    <Info aria-hidden="true" />
                                     View details
                                 </button>
                             </div>

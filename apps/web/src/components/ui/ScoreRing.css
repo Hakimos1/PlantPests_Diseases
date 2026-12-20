@@ -1,0 +1,70 @@
+.score-ring {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 1.125rem;
+}
+
+.score-ring-dial {
+    position: relative;
+    flex: none;
+}
+
+.score-ring-dial svg {
+    display: block;
+    transform: rotate(-90deg);
+}
+
+.score-ring-track {
+    fill: none;
+    stroke: var(--color-leaf-soft);
+}
+
+.score-ring-fill {
+    fill: none;
+    stroke: var(--color-leaf);
+    stroke-linecap: round;
+}
+
+.score-ring-value {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: var(--color-leaf-darker);
+    font-variant-numeric: tabular-nums;
+}
+
+.score-ring-pct {
+    font-size: 0.6em;
+    margin-left: 0.05em;
+}
+
+.score-ring-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+}
+
+.roll-number {
+    display: inline-flex;
+}
+
+.roll-digit {
+    display: inline-block;
+    height: 1.1em;
+    overflow: hidden;
+    line-height: 1.1;
+}
+
+.roll-digit-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.roll-digit-column span {
+    height: 1.1em;
+    text-align: center;
+}

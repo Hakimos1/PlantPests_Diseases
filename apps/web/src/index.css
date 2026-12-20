@@ -357,3 +357,42 @@ select {
     background: var(--color-berry);
     color: #ffffff;
 }
+
+/* dialogs open as a bottom sheet on phones (see Modal.tsx) */
+.is-sheet {
+  align-items: flex-end !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.modal-sheet {
+  width: 100% !important;
+  max-width: none !important;
+  max-height: 88vh !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  border-radius: 1.75rem 1.75rem 0 0 !important;
+  animation: none !important;
+}
+
+.modal-sheet-handle {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  height: 2rem;
+  margin-bottom: -0.5rem;
+  touch-action: none;
+  cursor: grab;
+}
+
+.modal-sheet-handle span {
+  width: 2.75rem;
+  height: 0.3rem;
+  margin-top: 0.6rem;
+  border-radius: 1rem;
+  background: var(--color-leaf-soft);
+}

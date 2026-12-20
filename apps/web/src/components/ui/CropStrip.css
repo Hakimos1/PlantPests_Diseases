@@ -1,0 +1,93 @@
+.crop-strip {
+    display: flex;
+    gap: 0.75rem;
+    height: 360px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.crop-strip-item {
+    flex: 1 1 0;
+    min-width: 0;
+    border-radius: 2rem;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.crop-strip-item:nth-child(even) {
+    background: var(--color-leaf-pale);
+}
+
+.crop-strip-link {
+    position: relative;
+    display: block;
+    height: 100%;
+    color: var(--color-leaf-darker);
+    text-decoration: none;
+}
+
+.crop-strip-link:focus-visible {
+    outline: 3px solid var(--color-leaf-dark);
+    outline-offset: -3px;
+    border-radius: 2rem;
+}
+
+.crop-strip-image {
+    position: absolute;
+    top: 1.5rem;
+    left: 50%;
+    width: min(220px, 80%);
+    height: 55%;
+    margin-left: calc(min(220px, 80%) / -2);
+    object-fit: contain;
+}
+
+.crop-strip-name-vertical {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+    font-weight: 800;
+    font-size: 1rem;
+    transition: opacity 0.2s ease;
+}
+
+.crop-strip-item.is-open .crop-strip-name-vertical {
+    opacity: 0;
+}
+
+.crop-strip-caption {
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    pointer-events: none;
+}
+
+.crop-strip-name {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.crop-strip-sci {
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+
+.crop-strip-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.6rem;
+    font-weight: 700;
+    color: var(--color-leaf);
+    white-space: nowrap;
+}

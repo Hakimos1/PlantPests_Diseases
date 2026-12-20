@@ -1,5 +1,9 @@
+import { Check, CircleAlert, Eye, FileText, MapPin, Palette, Printer, Star, Tag, X } from "lucide-react";
 import type { DiagnoseMatch } from "../../lib/diagnoseApi";
+import { useState } from "react";
 import Modal from "../Modal";
+import PodPlaceholder from "../ui/PodPlaceholder";
+import ScoreRing from "../ui/ScoreRing";
 
 type Props = {
     match: DiagnoseMatch;
@@ -8,6 +12,8 @@ type Props = {
 
 export default function DiseaseDetailModal({ match, onClose }: Props) {
     const confidence = Math.round((match.likelihood ?? 0) * 100);
+    const [imageFailed, setImageFailed] = useState(false);
+    const showImage = Boolean(match.image_url) && !imageFailed;
 
     // Get user keywords for highlighting
     const userText = match.score_breakdown?.user_text || "";
@@ -50,20 +56,20 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
             labelledBy="disease-modal-title"
         >
                 <button className="disease-modal-close" onClick={onClose} aria-label="Close">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M18 6L6 18M6 6l12 12" />
-                    </svg>
+                    <X size={24} aria-hidden="true" />
                 </button>
 
                 <div className="disease-modal-header">
                     <div className="disease-modal-image">
-                        <img
-                            src={match.image_url || "/diseases/placeholder.svg"}
-                            alt={match.name}
-                            onError={(e) => {
-                                e.currentTarget.src = "/diseases/placeholder.svg";
-                            }}
-                        />
+                        {showImage ? (
+                            <img
+                                src={match.image_url ?? undefined}
+                                alt={match.name}
+                                onError={() => setImageFailed(true)}
+                            />
+                        ) : (
+                            <PodPlaceholder type={match.type} />
+                        )}
                     </div>
                     <div className="disease-modal-title-section">
                         <span className={`disease-type-badge ${match.type?.toLowerCase()}`}>
@@ -80,16 +86,7 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
                 </div>
 
                 <div className="disease-modal-confidence">
-                    <div className="disease-modal-confidence-header">
-                        <span>Match score</span>
-                        <span className="disease-modal-confidence-value">{confidence}%</span>
-                    </div>
-                    <div className="disease-modal-confidence-bar">
-                        <div
-                            className="disease-modal-confidence-fill"
-                            style={{ width: `${confidence}%` }}
-                        />
-                    </div>
+                    <ScoreRing value={match.likelihood ?? 0} size={64} />
                 </div>
 
                 <div className="disease-modal-body">
@@ -102,7 +99,7 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
                                 {match.score_breakdown.text_match > 0 && (
                                     <div className="score-factor">
                                         <span className="score-factor-icon">
-                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14,2 14,8 20,8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg>
+                                            <FileText size={18} aria-hidden="true" />
                                         </span>
                                         <span className="score-factor-text">
                                             <strong>Your description</strong> shares words with its symptoms
@@ -113,7 +110,7 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
                                 {match.score_breakdown.location_match > 0 && match.score_breakdown.user_location && (
                                     <div className="score-factor">
                                         <span className="score-factor-icon">
-                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                                            <MapPin size={18} aria-hidden="true" />
                                         </span>
                                         <span className="score-factor-text">
                                             Location <span className="highlight">{match.score_breakdown.user_location}</span> matches known symptoms
@@ -124,7 +121,7 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
                                 {match.score_breakdown.color_match > 0 && match.score_breakdown.user_color && (
                                     <div className="score-factor">
                                         <span className="score-factor-icon">
-                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="13.5" cy="6.5" r="2.5" /><circle cx="19" cy="17" r="2.5" /><circle cx="5" cy="17" r="2.5" /><path d="M13.5 9a8.5 8.5 0 1 0 0 7" /></svg>
+                                            <Palette size={18} aria-hidden="true" />
                                         </span>
                                         <span className="score-factor-text">
                                             Color <span className="highlight">{match.score_breakdown.user_color}</span> is a known indicator
@@ -135,7 +132,7 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
                                 {match.score_breakdown.appearance_match > 0 && (
                                     <div className="score-factor">
                                         <span className="score-factor-icon">
-                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
+                                            <Eye size={18} aria-hidden="true" />
                                         </span>
                                         <span className="score-factor-text">
                                             <strong>Appearance</strong> matches typical presentation
@@ -146,7 +143,7 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
                                 {match.score_breakdown.type_match > 0 && match.score_breakdown.user_type && (
                                     <div className="score-factor">
                                         <span className="score-factor-icon">
-                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" /><line x1="7" y1="7" x2="7.01" y2="7" /></svg>
+                                            <Tag size={18} aria-hidden="true" />
                                         </span>
                                         <span className="score-factor-text">
                                             Type <span className="highlight">{match.score_breakdown.user_type}</span> confirmed
@@ -157,7 +154,7 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
                                 {match.score_breakdown.combo_bonus > 0 && (
                                     <div className="score-factor combo" title="Bonus points when both location and color match the disease profile">
                                         <span className="score-factor-icon">
-                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" /></svg>
+                                            <Star size={18} aria-hidden="true" />
                                         </span>
                                         <span className="score-factor-text">
                                             <strong>Location and color</strong> both match
@@ -186,11 +183,7 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
                             <ul>
                                 {match.all_symptoms.map((symptom, i) => (
                                     <li key={i}>
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                            <circle cx="12" cy="12" r="10" />
-                                            <line x1="12" y1="8" x2="12" y2="12" />
-                                            <line x1="12" y1="16" x2="12.01" y2="16" />
-                                        </svg>
+                                        <CircleAlert size={16} aria-hidden="true" />
                                         {symptom}
                                     </li>
                                 ))}
@@ -205,9 +198,7 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
                             <ul>
                                 {match.why_symptom.map((symptom, i) => (
                                     <li key={i}>
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                            <polyline points="20 6 9 17 4 12" />
-                                        </svg>
+                                        <Check size={16} aria-hidden="true" />
                                         {highlightKeywords(symptom)}
                                     </li>
                                 ))}
@@ -235,11 +226,7 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
 
                 <div className="disease-modal-footer">
                     <button className="disease-modal-btn secondary" onClick={() => window.print()}>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <polyline points="6 9 6 2 18 2 18 9" />
-                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-                            <rect x="6" y="14" width="12" height="8" />
-                        </svg>
+                        <Printer size={16} aria-hidden="true" />
                         Print
                     </button>
                     <button className="disease-modal-btn" onClick={onClose}>

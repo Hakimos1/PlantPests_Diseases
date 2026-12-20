@@ -12,6 +12,8 @@
   "dependencies": {
     "@react-types/shared": "^3.32.1",
     "@tailwindcss/vite": "^4.1.18",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "react-router-dom": "^7.10.1",

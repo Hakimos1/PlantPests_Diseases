@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { MotionConfig } from "motion/react";
 import Header from "./components/header";
 import HomePage from "./pages/homepage";
 
@@ -10,6 +11,7 @@ const BrowsePests = lazy(() => import("./pages/pests"));
 
 export default function App() {
     return (
+        <MotionConfig reducedMotion="user">
         <BrowserRouter>
             <Header />
             <Suspense fallback={<div className="page-loading" role="status">Loading…</div>}>
@@ -21,5 +23,6 @@ export default function App() {
                 </Routes>
             </Suspense>
         </BrowserRouter>
+        </MotionConfig>
     );
 }

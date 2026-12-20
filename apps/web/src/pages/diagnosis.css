@@ -495,43 +495,11 @@ section.diagnosis-preview-card {
     color: var(--color-text-secondary);
 }
 
-/* likelihood bar */
-.likelihood-container {
-    margin-top: 1.125rem;
-}
 
-.likelihood-header {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.8125rem;
-    color: var(--color-text-secondary);
-    margin-bottom: 0.5rem;
-}
 
-.likelihood-label {
-    font-weight: 600;
-}
 
-.likelihood-value {
-    font-weight: 700;
-    color: var(--color-leaf-dark);
-}
 
-.likelihood-bar {
-    height: 12px;
-    background: rgba(45, 101, 54, 0.15);
-    border-radius: var(--radius-pill);
-    overflow: hidden;
-    box-shadow: none;
-}
 
-.likelihood-fill {
-    height: 100%;
-    background: #2f7d3a;
-    border-radius: var(--radius-pill);
-    transition: width 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
-    box-shadow: none;
-}
 
 /* why match section */
 .why-match {
@@ -1115,32 +1083,9 @@ section.diagnosis-preview-card {
     border-bottom: 1px solid rgba(45, 101, 54, 0.1);
 }
 
-.disease-modal-confidence-header {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.875rem;
-    margin-bottom: 0.5rem;
-    color: var(--color-text-secondary);
-}
 
-.disease-modal-confidence-value {
-    font-weight: 700;
-    color: var(--color-leaf-dark);
-}
 
-.disease-modal-confidence-bar {
-    height: 10px;
-    background: rgba(45, 101, 54, 0.15);
-    border-radius: var(--radius-pill);
-    overflow: hidden;
-}
 
-.disease-modal-confidence-fill {
-    height: 100%;
-    background: #2f7d3a;
-    border-radius: var(--radius-pill);
-    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
 
 .disease-modal-body {
     padding: 1.5rem;
@@ -1504,4 +1449,7 @@ section.diagnosis-preview-card {
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--color-leaf-dark);
+}
+.disease-modal-confidence .score-ring {
+    margin-top: 0;
 }

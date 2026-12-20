@@ -30,11 +30,6 @@
     font: inherit;
     color: inherit;
     cursor: pointer;
-    transition: transform var(--transition-bounce);
-}
-
-.pod-card:hover {
-    transform: translateY(-4px) rotate(-1deg);
 }
 
 .pod-card:focus-visible {

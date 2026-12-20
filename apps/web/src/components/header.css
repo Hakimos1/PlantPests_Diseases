@@ -102,8 +102,7 @@
     color: var(--color-leaf-darker);
 }
 
-.nav-link.active:not(.nav-primary)::after {
-    content: '';
+.nav-bar {
     position: absolute;
     left: 1.25rem;
     right: 1.25rem;
@@ -166,7 +165,7 @@
         font-size: 0.9rem;
     }
 
-    .nav-link.active:not(.nav-primary)::after {
+    .nav-bar {
         left: 0.8rem;
         right: 0.8rem;
     }
@@ -177,5 +176,26 @@
 
     .nav-label-short {
         display: inline;
+    }
+}
+
+@media (max-width: 380px) {
+    .header-brand {
+        padding: 0.4rem;
+    }
+
+    .nav-link {
+        padding: 0.65rem 0.55rem;
+        font-size: 0.85rem;
+    }
+
+    .nav-bar {
+        left: 0.55rem;
+        right: 0.55rem;
+    }
+
+    .site-search-btn {
+        width: 2.25rem;
+        height: 2.25rem;
     }
 }
