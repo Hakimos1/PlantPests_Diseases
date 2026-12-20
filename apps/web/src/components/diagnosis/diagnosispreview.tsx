@@ -15,7 +15,7 @@ function LikelihoodBar({ value }: { value: number }) {
     return (
         <div className="likelihood-container">
             <div className="likelihood-header">
-                <span className="likelihood-label">Confidence level</span>
+                <span className="likelihood-label">Match score</span>
                 <span className="likelihood-value">{pct}%</span>
             </div>
             <div className="likelihood-bar">
@@ -157,10 +157,6 @@ export default function DiagnosisPreview({ value, result }: Props) {
                                 />
                             )}
 
-                            {result.matches[0].description && (
-                                <p className="result-description">{result.matches[0].description}</p>
-                            )}
-
                             <button
                                 type="button"
                                 className="btn-view-details"
@@ -170,7 +166,7 @@ export default function DiagnosisPreview({ value, result }: Props) {
                                     <circle cx="12" cy="12" r="10" />
                                     <path d="M12 16v-4M12 8h.01" />
                                 </svg>
-                                View Details
+                                View details
                             </button>
                         </div>
 
@@ -188,9 +184,6 @@ export default function DiagnosisPreview({ value, result }: Props) {
                                             {m.type}
                                             {m.scientific_name && <> · <em>{m.scientific_name}</em></>}
                                         </div>
-                                    </div>
-                                    <div className="result-likelihood-badge">
-                                        {Math.round((m.likelihood ?? 0) * 100)}%
                                     </div>
                                 </div>
 
@@ -225,7 +218,7 @@ export default function DiagnosisPreview({ value, result }: Props) {
                                         <circle cx="12" cy="12" r="10" />
                                         <path d="M12 16v-4M12 8h.01" />
                                     </svg>
-                                    View Details
+                                    View details
                                 </button>
                             </div>
                         ))}

@@ -31,31 +31,15 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
         });
     };
 
-    // Generate "Why" summary based on matching symptoms
+    // Plain summary for matches without a score breakdown.
     const generateWhySummary = (): string => {
-        const symptomCount = match.why_symptom?.length ?? 0;
-
-        // Confidence-based language
-        let confidenceText = "";
-        if (confidence >= 80) {
-            confidenceText = "We're highly confident";
-        } else if (confidence >= 60) {
-            confidenceText = "There's a strong indication";
-        } else if (confidence >= 40) {
-            confidenceText = "Based on the available symptoms, it's possible";
-        } else {
-            confidenceText = "While less certain, it's worth considering";
+        const symptoms = match.why_symptom ?? [];
+        if (symptoms.length === 0) {
+            return `Your description didn't match a listed symptom of ${match.name}.`;
         }
-
-        // Build the why explanation
-        if (symptomCount === 0) {
-            return `${confidenceText} that this could be ${match.name}, a ${match.type?.toLowerCase() || 'condition'} that commonly affects plants with similar characteristics to yours.`;
-        }
-
-        const symptomSummary = match.why_symptom!.slice(0, 3).join(', ');
-        const moreSymptoms = symptomCount > 3 ? ` and ${symptomCount - 3} more related symptoms` : '';
-
-        return `${confidenceText} this is ${match.name} because your plant shows: ${symptomSummary}${moreSymptoms}. Our analysis matched ${symptomCount} symptom${symptomCount > 1 ? 's' : ''} from our database with a ${confidence}% confidence score.`;
+        const shown = symptoms.slice(0, 3).join(", ");
+        const more = symptoms.length > 3 ? ` and ${symptoms.length - 3} more` : "";
+        return `Your description matches ${symptoms.length} listed symptom${symptoms.length > 1 ? "s" : ""} of ${match.name}: ${shown}${more}.`;
     };
 
     return (
@@ -97,7 +81,7 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
 
                 <div className="disease-modal-confidence">
                     <div className="disease-modal-confidence-header">
-                        <span>Match Confidence</span>
+                        <span>Match score</span>
                         <span className="disease-modal-confidence-value">{confidence}%</span>
                     </div>
                     <div className="disease-modal-confidence-bar">
@@ -109,14 +93,11 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
                 </div>
 
                 <div className="disease-modal-body">
-                    <h3>Why we think it's {match.name}</h3>
+                    <h3>How the score adds up</h3>
 
                     {/* Score Breakdown Visual */}
                     {match.score_breakdown && (
                         <div className="score-breakdown">
-                            <div className="score-breakdown-intro">
-                                Our diagnosis algorithm analyzed your inputs and found these matches:
-                            </div>
                             <div className="score-factors">
                                 {match.score_breakdown.text_match > 0 && (
                                     <div className="score-factor">
@@ -124,7 +105,7 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
                                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14,2 14,8 20,8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg>
                                         </span>
                                         <span className="score-factor-text">
-                                            <strong>Symptom description</strong> matched keywords in our database
+                                            <strong>Your description</strong> shares words with its symptoms
                                         </span>
                                         <span className="score-factor-value">+{Math.round(match.score_breakdown.text_match * 100)}%</span>
                                     </div>
@@ -179,14 +160,14 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
                                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" /></svg>
                                         </span>
                                         <span className="score-factor-text">
-                                            <strong>Combo bonus:</strong> location + color both match!
+                                            <strong>Location and color</strong> both match
                                         </span>
                                         <span className="score-factor-value">+{Math.round(match.score_breakdown.combo_bonus * 100)}%</span>
                                     </div>
                                 )}
                             </div>
                             <div className="score-total">
-                                <span>Total Confidence</span>
+                                <span>Match score</span>
                                 <span className="score-total-value">{confidence}%</span>
                             </div>
                         </div>
@@ -201,10 +182,7 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
                     {/* ALL symptoms - describes the disease */}
                     {match.all_symptoms && match.all_symptoms.length > 0 && (
                         <div className="disease-modal-all-symptoms">
-                            <h4>Typical Symptoms of {match.name}</h4>
-                            <p className="symptoms-intro">
-                                This {match.type?.toLowerCase()} typically presents with:
-                            </p>
+                            <h4>Known symptoms</h4>
                             <ul>
                                 {match.all_symptoms.map((symptom, i) => (
                                     <li key={i}>
@@ -223,10 +201,7 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
                     {/* Matched symptoms - why we think it's a match */}
                     {match.why_symptom && match.why_symptom.length > 0 && (
                         <div className="disease-modal-symptoms matched">
-                            <h4>Why We Think It's a Match</h4>
-                            <p className="symptoms-intro">
-                                Your description matched these symptoms in our database:
-                            </p>
+                            <h4>Symptoms you described</h4>
                             <ul>
                                 {match.why_symptom.map((symptom, i) => (
                                     <li key={i}>
@@ -242,7 +217,7 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
 
                     {match.measures && match.measures.length > 0 && (
                         <div className="disease-modal-treatments">
-                            <h4>Recommended Treatments</h4>
+                            <h4>Recommended care steps</h4>
                             <div className="disease-modal-treatment-list">
                                 {match.measures.map((measure) => (
                                     <div key={measure.measure_id} className="disease-modal-treatment">

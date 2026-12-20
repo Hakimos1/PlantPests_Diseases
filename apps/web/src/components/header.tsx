@@ -1,13 +1,9 @@
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import './header.css';
 
 const navClass = ({ isActive }: { isActive: boolean }) => `nav-link ${isActive ? 'active' : ''}`;
 
 export default function Header() {
-    const navigate = useNavigate();
-    const location = useLocation();
-    const isHome = location.pathname === '/';
-
     return (
         <header className="header">
             <div className="header-inner">
@@ -31,14 +27,16 @@ export default function Header() {
                 </Link>
 
                 <nav className="header-nav" aria-label="Main">
-                    <NavLink to="/" end className={navClass}>
+                    <NavLink to="/" end className={({ isActive }) => `${navClass({ isActive })} nav-home`}>
                         Home
                     </NavLink>
                     <NavLink to="/plants" className={navClass}>
-                        Browse Plants
+                        <span className="nav-label-long">Browse Plants</span>
+                        <span className="nav-label-short">Plants</span>
                     </NavLink>
                     <NavLink to="/pests" className={navClass}>
-                        Pests &amp; Diseases
+                        <span className="nav-label-long">Pests &amp; Diseases</span>
+                        <span className="nav-label-short">Pests</span>
                     </NavLink>
                     <NavLink
                         to="/diagnosis"
@@ -48,15 +46,6 @@ export default function Header() {
                     </NavLink>
                 </nav>
 
-                {!isHome && (
-                    <button
-                        className="header-back"
-                        onClick={() => navigate(-1)}
-                        aria-label="Go back"
-                    >
-                        Back
-                    </button>
-                )}
             </div>
         </header>
     );

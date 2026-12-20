@@ -338,3 +338,22 @@ select {
   color: var(--color-text-muted);
 }
 
+
+/* Pest / Disease badge, used on the plants and pests pages */
+.pod-type {
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.pod-type-pest {
+    background: #ffffff;
+    color: var(--color-berry);
+    box-shadow: inset 0 0 0 1.5px var(--color-berry);
+}
+
+.pod-type-disease {
+    background: var(--color-berry);
+    color: #ffffff;
+}

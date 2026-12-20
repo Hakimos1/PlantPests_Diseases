@@ -38,3 +38,22 @@ export async function searchPods(
     }
     return (await res.json()) as PodSearchResult;
 }
+
+export type PlantPod = {
+    pest_disease_id: number;
+    name: string;
+    scientific_name?: string | null;
+    type: PodType;
+    host_class?: string | null;
+};
+
+// All pests and diseases listed for one plant, major hosts first.
+export async function getPodsForPlant(plantId: number, signal?: AbortSignal): Promise<PlantPod[]> {
+    const url = new URL(`${API_BASE}/pestordisease`);
+    url.searchParams.set("plant_id", String(plantId));
+    const res = await fetch(url.toString(), { signal });
+    if (!res.ok) {
+        throw new Error(`Failed to load pests and diseases: ${res.status}`);
+    }
+    return (await res.json()) as PlantPod[];
+}

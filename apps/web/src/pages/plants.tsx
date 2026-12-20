@@ -1,8 +1,9 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Modal from "../components/Modal";
 import { usePlants } from "../hooks/usePlants";
 import type { Plant } from "../lib/plantsApi";
+import { getPodsForPlant, type PlantPod } from "../lib/podsApi";
 import "./plants.css";
 
 function plantImageUrl(id: number) {
@@ -11,6 +12,19 @@ function plantImageUrl(id: number) {
 
 function hideBrokenImage(e: React.SyntheticEvent<HTMLImageElement>) {
     e.currentTarget.style.visibility = "hidden";
+}
+
+// Crop groups for the filter and the headings; plant_type values come from the database.
+const GROUPS = [
+    { key: "fruit", label: "Fruit", types: ["fruit"] },
+    { key: "vegetables", label: "Vegetables", types: ["root vegetable", "bulb vegetable", "fruit vegetable", "leafy vegetable"] },
+    { key: "cereals", label: "Cereals", types: ["cereal", "pseudo-cereal"] },
+    { key: "legumes", label: "Legumes", types: ["legume"] },
+    { key: "other", label: "Oil & drinks", types: ["oil crop", "beverage crop"] },
+] as const;
+
+function groupOf(plant: Plant) {
+    return GROUPS.find((g) => (g.types as readonly string[]).includes(plant.plant_type ?? ""))?.key ?? "other";
 }
 
 function PlantCard({ plant, onOpen }: { plant: Plant; onOpen: (p: Plant) => void }) {
@@ -31,11 +45,67 @@ function PlantCard({ plant, onOpen }: { plant: Plant; onOpen: (p: Plant) => void
                 {plant.scientific_name && (
                     <div className="plant-card-scientific">{plant.scientific_name}</div>
                 )}
-                {plant.plant_type && (
-                    <div className="plant-card-badge">{plant.plant_type}</div>
-                )}
             </div>
         </button>
+    );
+}
+
+
+type PodsState = { plantId: number | null; pods: PlantPod[]; error: boolean };
+
+function PlantPods({ plant }: { plant: Plant }) {
+    const [state, setState] = useState<PodsState>({ plantId: null, pods: [], error: false });
+
+    useEffect(() => {
+        const controller = new AbortController();
+        getPodsForPlant(plant.plant_id, controller.signal)
+            .then((pods) => setState({ plantId: plant.plant_id, pods, error: false }))
+            .catch((err) => {
+                if (controller.signal.aborted) return;
+                console.error(err);
+                setState({ plantId: plant.plant_id, pods: [], error: true });
+            });
+        return () => controller.abort();
+    }, [plant.plant_id]);
+
+    if (state.plantId !== plant.plant_id) {
+        return <p className="plant-pods-note" role="status">Loading pests and diseases…</p>;
+    }
+    if (state.error) {
+        return <p className="plant-pods-note">Couldn't load pests and diseases right now.</p>;
+    }
+    if (state.pods.length === 0) {
+        return <p className="plant-pods-note">No pests or diseases listed for {plant.common_name} yet.</p>;
+    }
+
+    const pests = state.pods.filter((p) => p.type === "pest").length;
+    const diseases = state.pods.length - pests;
+
+    return (
+        <section className="plant-pods" aria-labelledby="plant-pods-title">
+            <h3 id="plant-pods-title" className="plant-pods-title">
+                Pests &amp; diseases
+                <span className="plant-pods-count">
+                    {pests} {pests === 1 ? "pest" : "pests"}, {diseases} {diseases === 1 ? "disease" : "diseases"}
+                </span>
+            </h3>
+            <ul className="plant-pods-list">
+                {state.pods.map((pod) => (
+                    <li key={pod.pest_disease_id}>
+                        <Link
+                            className="plant-pod-row"
+                            to={`/pests?q=${encodeURIComponent(pod.scientific_name || pod.name)}`}
+                        >
+                            <span className={`pod-type pod-type-${pod.type}`}>
+                                {pod.type === "pest" ? "Pest" : "Disease"}
+                            </span>
+                            <span className="plant-pod-name">{pod.name}</span>
+                            {pod.host_class === "Major host" && <span className="plant-pod-major">major host</span>}
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+        </section>
     );
 }
 
@@ -60,7 +130,7 @@ function PlantModal({ plant, onClose }: { plant: Plant; onClose: () => void }) {
                     </button>
                 </div>
 
-                <div className="modal-image-container">
+                <div className="modal-image-container modal-image-container-small">
                     <img
                         src={plantImageUrl(plant.plant_id)}
                         alt={plant.common_name}
@@ -68,6 +138,8 @@ function PlantModal({ plant, onClose }: { plant: Plant; onClose: () => void }) {
                         onError={hideBrokenImage}
                     />
                 </div>
+
+                <PlantPods plant={plant} />
 
                 <div className="modal-actions">
                     <Link
@@ -99,6 +171,25 @@ export default function PlantsBrowse() {
                 (p.scientific_name ?? "").toLowerCase().includes(needle),
         );
     }, [allPlants, q]);
+
+    const groupParam = searchParams.get("group");
+    const group = GROUPS.some((g) => g.key === groupParam) ? groupParam : null;
+    const visible = group ? plants.filter((p) => groupOf(p) === group) : plants;
+    const sections = GROUPS.map((g) => ({ ...g, plants: visible.filter((p) => groupOf(p) === g.key) })).filter(
+        (g) => g.plants.length > 0,
+    );
+
+    function setGroup(value: string | null) {
+        setSearchParams(
+            (prev) => {
+                const next = new URLSearchParams(prev);
+                if (value) next.set("group", value);
+                else next.delete("group");
+                return next;
+            },
+            { replace: true },
+        );
+    }
 
     const selected = allPlants.find((p) => p.plant_id === selectedId) ?? null;
 
@@ -138,7 +229,7 @@ export default function PlantsBrowse() {
                     <div>
                         <h1>Plants</h1>
                         <p className="plants-subtitle">
-                            {allPlants.length || "All"} crops. Open one to see which pests and diseases attack it.
+                            Open a crop to see which pests and diseases attack it.
                         </p>
                     </div>
 
@@ -185,18 +276,43 @@ export default function PlantsBrowse() {
                 )}
 
                 {!loading && !error && (
-                    <div className="plants-grid">
-                        {plants.map((p) => (
-                            <PlantCard
-                                key={p.plant_id}
-                                plant={p}
-                                onOpen={openPlant}
-                            />
+                    <>
+                        <div className="pod-toolbar">
+                            <div className="pod-filter" role="group" aria-label="Show">
+                                <button
+                                    className={`pod-filter-btn ${group === null ? "active" : ""}`}
+                                    aria-pressed={group === null}
+                                    onClick={() => setGroup(null)}
+                                >
+                                    All
+                                </button>
+                                {GROUPS.map((g) => (
+                                    <button
+                                        key={g.key}
+                                        className={`pod-filter-btn ${group === g.key ? "active" : ""}`}
+                                        aria-pressed={group === g.key}
+                                        onClick={() => setGroup(g.key)}
+                                    >
+                                        {g.label}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        {sections.map((g) => (
+                            <section key={g.key} className="plant-group" aria-labelledby={`group-${g.key}`}>
+                                <h2 id={`group-${g.key}`} className="plant-group-title">{g.label}</h2>
+                                <div className="plants-grid">
+                                    {g.plants.map((p) => (
+                                        <PlantCard key={p.plant_id} plant={p} onOpen={openPlant} />
+                                    ))}
+                                </div>
+                            </section>
                         ))}
-                    </div>
+                    </>
                 )}
 
-                {!loading && !error && plants.length === 0 && (
+                {!loading && !error && visible.length === 0 && (
                     <div className="plants-empty">
                         <div className="empty-icon">
                             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">

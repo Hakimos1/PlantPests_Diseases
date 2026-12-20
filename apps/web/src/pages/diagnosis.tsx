@@ -15,7 +15,8 @@ export default function Diagnosis() {
         return {
             plantId: Number.isInteger(linkedPlant) && linkedPlant > 0 ? linkedPlant : null,
             plant_label: "",
-            symptomsText: "",
+            // the start page can hand over a first description with ?text=
+            symptomsText: searchParams.get("text") ?? "",
             location: null,
             appearance: null,
             color: null,

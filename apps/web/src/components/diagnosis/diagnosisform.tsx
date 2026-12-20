@@ -109,13 +109,12 @@ export default function DiagnosisForm({ value, onChange, onResult }: Props) {
                         value={value.symptomsText}
                         onChange={(e) => update("symptomsText", e.target.value)}
                     />
-                    <p className="form-hint">Say where on the plant it is, what colour it has, and how it is spreading.</p>
+                    <p className="form-hint">Say where on the plant it is, what color it has, and how it is spreading.</p>
                 </div>
 
                 {/* Quick Filters - simplified, removed appearance */}
                 <div className="quick-filters">
-                    <div className="quick-filters-title">Quick filters (optional)</div>
-                    <p className="quick-filters-subtitle">These help narrow down the possibilities</p>
+                    <div className="quick-filters-title">Filters (optional)</div>
 
                     <div className="quick-filters-grid">
                         <div>

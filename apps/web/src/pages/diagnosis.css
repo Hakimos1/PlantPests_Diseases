@@ -5,14 +5,18 @@
     padding: 6rem 1.5rem 3rem;
     position: relative;
     overflow: hidden;
-    background: url('../assets/diagnosis-bg.jpg') center center / cover no-repeat fixed;
+    background: var(--color-bg-primary);
 }
 
+/* the start page's leaf photo as a band behind the title; the cards overlap its lower edge */
 .diagnosis-page::before {
     content: '';
     position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
+    inset: 0 0 auto;
+    height: 440px;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url('../assets/hero-bg.jpg') center 30% / cover no-repeat;
     pointer-events: none;
 }
 

@@ -60,7 +60,7 @@ export default function PlantSearch() {
                     className="plant-search-input"
                     type="search"
                     autoComplete="off"
-                    placeholder={plants.length ? `Search ${plants.length} plants, e.g. tomato` : "Search plants, e.g. tomato"}
+                    placeholder="Search plants, e.g. tomato"
                     value={query}
                     onChange={(e) => {
                         setQuery(e.target.value);
