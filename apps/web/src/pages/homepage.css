@@ -91,7 +91,7 @@ body,
 }
 
 .btn-primary {
-    background: #2c7536;
+    background: var(--color-fill);
     border: none;
     color: white;
     font-weight: 700;
@@ -172,7 +172,7 @@ body,
     padding: 0.9rem 1.75rem;
     border: none;
     border-radius: var(--radius-xl);
-    background: var(--color-leaf);
+    background: var(--color-fill);
     color: #ffffff;
     font: inherit;
     font-size: 1.05rem;
@@ -188,7 +188,7 @@ body,
 
 .home-button-light {
     background: #ffffff;
-    color: var(--color-leaf-darker);
+    color: #0d2622;
 }
 
 /* crops */
@@ -222,7 +222,6 @@ body,
     place-items: center;
     width: 100%;
     aspect-ratio: 1;
-    background: #ffffff;
     border-radius: 50%;
     transition: transform var(--transition-bounce);
 }
@@ -239,7 +238,7 @@ body,
 
 /* tomato example: the one dark section */
 .home-example {
-    background: var(--color-leaf-darker);
+    background: var(--color-fill-deep);
     color: #ffffff;
 }
 
@@ -266,7 +265,7 @@ body,
     position: absolute;
     inset: 8%;
     border-radius: 50%;
-    background: var(--color-leaf-dark);
+    background: var(--color-fill-dark);
 }
 
 .example-photo img {
@@ -317,34 +316,37 @@ body,
 
 /* most widespread */
 .home-widespread {
-    background: #ffffff;
+    background: var(--color-surface);
 }
 
-.widespread-grid {
+.widespread-list {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem;
 }
 
-.widespread-card {
+.widespread-list li + li {
+    border-top: 1px solid var(--color-border);
+}
+
+.widespread-row {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.6rem;
-    height: 100%;
-    padding: 1.5rem;
-    border-radius: 2rem;
-    background: var(--card-tint);
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    padding: 1.1rem 0.5rem;
     color: var(--card-ink);
     text-decoration: none;
-    transition: transform var(--transition-bounce);
 }
 
-.widespread-card:hover {
-    transform: translateY(-4px) rotate(-1deg);
+.widespread-row .pod-type {
+    width: 5rem;
+    text-align: center;
+}
+
+.widespread-row:hover .widespread-name {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
 
 .widespread-name {
@@ -354,8 +356,8 @@ body,
 }
 
 .widespread-hosts {
-    margin-top: auto;
-    font-size: 0.95rem;
+    margin-left: auto;
+    font-size: 1rem;
     color: var(--color-text-muted);
 }
 
@@ -375,7 +377,7 @@ body,
     display: grid;
     gap: 0.75rem;
     padding: 1.75rem;
-    background: #ffffff;
+    background: var(--color-surface);
     border-radius: 2rem;
 }
 
@@ -392,7 +394,7 @@ body,
     font: inherit;
     font-size: 1.05rem;
     resize: vertical;
-    background: #ffffff;
+    background: var(--color-surface);
 }
 
 .try-form textarea:focus-visible {
@@ -409,10 +411,6 @@ body,
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    .widespread-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .home-example-grid,
     .home-try-grid {
         grid-template-columns: 1fr;
@@ -420,6 +418,17 @@ body,
 }
 
 @media (max-width: 640px) {
+    .widespread-row {
+        display: grid;
+        grid-template-columns: 5rem minmax(0, 1fr);
+        padding-inline: 0;
+    }
+
+    .widespread-hosts {
+        grid-column: 2;
+        margin-left: 0;
+    }
+
     .hero {
         padding: 5rem 1.25rem 2rem;
         background-attachment: scroll;
@@ -446,10 +455,6 @@ body,
         font-size: 0.9rem;
     }
 
-    .widespread-card {
-        padding: 1.15rem 1.25rem;
-    }
-
     .example-photo {
         max-width: 280px;
     }
@@ -459,18 +464,6 @@ body,
 .btn-primary:hover,
 .btn-secondary:hover {
     color: white;
-}
-
-.hero-source {
-    margin: 0;
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.75);
-}
-
-.hero-source a {
-    color: white;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
 }
 
 @media (prefers-reduced-motion: reduce) {

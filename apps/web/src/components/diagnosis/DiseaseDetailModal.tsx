@@ -1,7 +1,8 @@
-import { Check, CircleAlert, Eye, FileText, MapPin, Palette, Printer, Star, Tag, X } from "lucide-react";
+import { CircleAlert, Eye, FileText, MapPin, Palette, Printer, Star, Tag, X } from "lucide-react";
 import type { DiagnoseMatch } from "../../lib/diagnoseApi";
 import { useState } from "react";
 import Modal from "../Modal";
+import DrawnCheck from "../ui/DrawnCheck";
 import PodPlaceholder from "../ui/PodPlaceholder";
 import ScoreRing from "../ui/ScoreRing";
 
@@ -72,13 +73,13 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
                         )}
                     </div>
                     <div className="disease-modal-title-section">
-                        <span className={`disease-type-badge ${match.type?.toLowerCase()}`}>
-                            {match.type}
-                        </span>
                         <h2 id="disease-modal-title" className="disease-modal-title">{match.name}</h2>
                         {match.scientific_name && (
                             <p className="disease-modal-scientific"><em>{match.scientific_name}</em></p>
                         )}
+                        <span className={`disease-type-badge ${match.type?.toLowerCase()}`}>
+                            {match.type}
+                        </span>
                         {match.description && (
                             <p className="disease-modal-description">{match.description}</p>
                         )}
@@ -198,7 +199,7 @@ export default function DiseaseDetailModal({ match, onClose }: Props) {
                             <ul>
                                 {match.why_symptom.map((symptom, i) => (
                                     <li key={i}>
-                                        <Check size={16} aria-hidden="true" />
+                                        <DrawnCheck delay={0.25 + i * 0.15} />
                                         {highlightKeywords(symptom)}
                                     </li>
                                 ))}

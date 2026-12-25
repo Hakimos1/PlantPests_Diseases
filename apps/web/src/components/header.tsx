@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { motion } from 'motion/react';
 import SiteSearch from './SiteSearch';
+import ThemeToggle from './ThemeToggle';
 import './header.css';
 
 const navClass = ({ isActive }: { isActive: boolean }) => `nav-link ${isActive ? 'active' : ''}`;
@@ -39,7 +40,7 @@ export default function Header() {
                                 fill="currentColor"
                                 d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16Z"
                             />
-                            <path d="M5 19 14 10" stroke="white" strokeWidth="1.6" strokeLinecap="round" />
+                            <path d="M5 19 14 10" stroke="var(--color-surface)" strokeWidth="1.6" strokeLinecap="round" />
                         </svg>
                     </span>
                     <span className="brand-text">PlantCare</span>
@@ -47,6 +48,7 @@ export default function Header() {
 
                 <nav className="header-nav" aria-label="Main">
                     <SiteSearch />
+                    <ThemeToggle />
                     <NavLink to="/" end className={({ isActive }) => `${navClass({ isActive })} nav-home`}>
                         {withBar('Home')}
                     </NavLink>

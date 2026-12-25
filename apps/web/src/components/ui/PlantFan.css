@@ -1,0 +1,37 @@
+.plant-fan {
+    flex: none;
+    display: inline-flex;
+}
+
+.plant-fan-item {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid var(--color-leaf-soft);
+    overflow: hidden;
+    transition: margin var(--transition-bounce);
+}
+
+.plant-fan-item + .plant-fan-item {
+    margin-left: -1rem;
+}
+
+.plant-fan-item img {
+    width: 76%;
+    height: 76%;
+    object-fit: contain;
+}
+
+button:hover > * > .plant-fan > .plant-fan-item + .plant-fan-item,
+button:focus-visible > * > .plant-fan > .plant-fan-item + .plant-fan-item {
+    margin-left: 0.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .plant-fan-item {
+        transition: none;
+    }
+}

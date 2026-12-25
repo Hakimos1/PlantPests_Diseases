@@ -4,7 +4,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
 import type { Plant } from "../../lib/plantsApi";
 import { plantImageSrc } from "../../lib/plantImage";
 import "./CropStrip.css";
@@ -50,9 +49,7 @@ export default function CropStrip({ crops }: { crops: Plant[] }) {
                             >
                                 <span className="crop-strip-name">{p.common_name}</span>
                                 {p.scientific_name && <em className="crop-strip-sci">{p.scientific_name}</em>}
-                                <span className="crop-strip-cta">
-                                    Pests &amp; diseases <ArrowRight size={16} aria-hidden="true" />
-                                </span>
+                                <span className="crop-strip-cta">Pests &amp; diseases</span>
                             </motion.span>
                         </Link>
                     </motion.li>

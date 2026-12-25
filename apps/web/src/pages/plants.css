@@ -5,7 +5,7 @@
     padding: 6rem 1.5rem 3rem;
     position: relative;
     overflow: hidden;
-    background: #f4f9f5;
+    background: var(--color-bg-page);
 }
 
 .plants-container {
@@ -90,9 +90,9 @@
 .search-input {
     width: 100%;
     padding: 0.95rem 2.75rem 0.95rem 3rem;
-    border: 2px solid rgba(45, 101, 54, 0.2);
+    border: 2px solid color-mix(in srgb, var(--color-leaf) 20%, transparent);
     border-radius: var(--radius-lg);
-    background: #ffffff;
+    background: var(--color-surface);
     font-size: 0.9375rem;
     font-weight: 500;
     color: var(--color-text-primary);
@@ -108,7 +108,7 @@
 .search-input:focus {
     outline: none;
     border-color: var(--color-leaf);
-    box-shadow: 0 0 0 5px rgba(45, 101, 54, 0.15);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-leaf) 15%, transparent);
 }
 
 .search-clear {
@@ -118,7 +118,7 @@
     height: 26px;
     padding: 0;
     border: none;
-    background: rgba(45, 101, 54, 0.12);
+    background: color-mix(in srgb, var(--color-leaf) 12%, transparent);
     border-radius: 50%;
     color: var(--color-leaf-dark);
     cursor: pointer;
@@ -133,7 +133,7 @@
 }
 
 .search-clear:hover {
-    background: rgba(45, 101, 54, 0.2);
+    background: color-mix(in srgb, var(--color-leaf) 20%, transparent);
     transform: none;
     box-shadow: none;
 }
@@ -152,7 +152,7 @@
     display: inline-flex;
     gap: 0.375rem;
     padding: 0.375rem;
-    background: #ffffff;
+    background: var(--color-surface);
     border-radius: var(--radius-pill);
 }
 
@@ -170,6 +170,8 @@
 }
 
 .pod-filter-btn:hover {
+    transform: none;
+    box-shadow: none;
     background: var(--color-leaf-pale);
 }
 
@@ -185,7 +187,7 @@
     position: absolute;
     inset: 0;
     border-radius: var(--radius-pill);
-    background: var(--color-leaf-dark);
+    background: var(--color-fill-dark);
 }
 
 .pod-filter-label {
@@ -234,7 +236,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #ffffff;
     border-radius: 50% 50% 1.5rem 1.5rem / 40% 40% 1.5rem 1.5rem;
     margin-bottom: 1rem;
 }
@@ -268,16 +269,6 @@
     margin: 0.15rem 0 0;
 }
 
-.plant-card-badge {
-    display: inline-block;
-    padding: 0.3rem 0.8rem;
-    background: #ffffff;
-    border-radius: var(--radius-pill);
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--card-ink);
-}
-
 /* loading state */
 .plants-loading {
     display: flex;
@@ -292,7 +283,7 @@
 .loading-spinner {
     width: 28px;
     height: 28px;
-    border: 3px solid rgba(45, 101, 54, 0.2);
+    border: 3px solid color-mix(in srgb, var(--color-leaf) 20%, transparent);
     border-top-color: var(--color-leaf);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
@@ -314,7 +305,7 @@
     background: rgba(251, 113, 133, 0.1);
     border: 2px solid rgba(251, 113, 133, 0.25);
     border-radius: var(--radius-lg);
-    color: #be123c;
+    color: var(--color-error);
     font-weight: 600;
 }
 
@@ -352,7 +343,6 @@
     justify-content: center;
     padding: 1.25rem;
     background: rgba(0, 0, 0, 0.5);
-    animation: fadeIn 0.25s ease forwards;
 }
 
 @keyframes fadeIn {
@@ -375,19 +365,6 @@
     border-radius: 2.25rem;
     padding: 1.75rem;
     box-shadow: 0 28px 56px rgba(0, 0, 0, 0.2), 0 14px 28px rgba(0, 0, 0, 0.1);
-    animation: modalSlideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-@keyframes modalSlideUp {
-    from {
-        opacity: 0;
-        transform: translateY(35px) scale(0.95);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
 }
 
 .modal-header {
@@ -413,13 +390,9 @@
 }
 
 .modal-badge {
-    display: inline-block;
-    padding: 0.3rem 0.8rem;
-    background: #ffffff;
-    border-radius: var(--radius-pill);
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--card-ink);
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+    text-transform: capitalize;
 }
 
 .modal-close {
@@ -428,7 +401,7 @@
     height: 40px;
     padding: 0;
     border: none;
-    background: #ffffff;
+    background: var(--color-surface);
     border-radius: 50%;
     color: var(--color-text-secondary);
     cursor: pointer;
@@ -443,15 +416,14 @@
 }
 
 .modal-close:hover {
-    background: rgba(122, 191, 131, 0.12);
-    border-color: rgba(122, 191, 131, 0.35);
+    background: color-mix(in srgb, var(--color-leaf) 12%, transparent);
+    border-color: color-mix(in srgb, var(--color-leaf) 35%, transparent);
     transform: none;
     box-shadow: none;
 }
 
 .modal-image-container {
     padding: 2.25rem;
-    background: #ffffff;
     border-radius: 50% 50% 1.75rem 1.75rem / 35% 35% 1.75rem 1.75rem;
     display: flex;
     align-items: center;
@@ -485,19 +457,11 @@
 }
 
 .modal-action-primary {
-    background: #2c7536;
+    background: var(--color-fill);
     color: white;
     box-shadow: none;
     position: relative;
     overflow: hidden;
-}
-
-.modal-action-primary::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: none;
-    pointer-events: none;
 }
 
 .modal-action-primary:hover {
@@ -542,7 +506,7 @@
     padding: 0.4rem;
     max-height: 15rem;
     overflow-y: auto;
-    background: #ffffff;
+    background: var(--color-surface);
     border-radius: 1.25rem;
 }
 

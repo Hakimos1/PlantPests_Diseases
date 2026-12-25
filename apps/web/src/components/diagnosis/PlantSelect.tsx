@@ -124,7 +124,7 @@ export default function PlantSelect({ plants, loading, selectedId, onSelect }: P
                             <div
                                 className="plant-select-option"
                                 onClick={handleClear}
-                                style={{ borderBottom: "1px solid rgba(45, 101, 54, 0.1)" }}
+                                style={{ borderBottom: "1px solid var(--color-border)" }}
                             >
                                 <span style={{ opacity: 0.6 }}>✕ Clear selection</span>
                             </div>

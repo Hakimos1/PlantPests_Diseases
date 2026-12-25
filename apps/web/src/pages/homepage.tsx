@@ -4,8 +4,6 @@ import PlantSearch from "../components/PlantSearch";
 import { usePlants } from "../hooks/usePlants";
 import { usePodSearch } from "../hooks/usePodSearch";
 import { getPodsForPlant, type PlantPod } from "../lib/podsApi";
-import { motion } from "motion/react";
-import { staggerItem, staggerList } from "../lib/motion";
 import CropStrip from "../components/ui/CropStrip";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { plantImageSrc } from "../lib/plantImage";
@@ -41,18 +39,18 @@ function CropRow() {
                 {wide ? (
                     <CropStrip crops={crops} />
                 ) : (
-                    <motion.ul className="crop-row" {...staggerList}>
+                    <ul className="crop-row">
                         {crops.map((p) => (
-                            <motion.li key={p.plant_id} variants={staggerItem}>
+                            <li key={p.plant_id}>
                                 <Link to={`/plants?plant=${p.plant_id}`} className="crop-tile">
-                                    <span className="crop-tile-image">
+                                    <span className="crop-tile-image photo-bubble">
                                         <img src={plantImageSrc(p)} alt="" loading="lazy" />
                                     </span>
                                     <span className="crop-tile-name">{p.common_name}</span>
                                 </Link>
-                            </motion.li>
+                            </li>
                         ))}
-                    </motion.ul>
+                    </ul>
                 )}
             </div>
         </section>
@@ -84,14 +82,14 @@ function ExamplePlant() {
                     <h2 id="home-example-title">Tomato</h2>
                     <p className="example-count">Pests and diseases that attack it include:</p>
                     {pods && pods.length > 0 && (
-                        <motion.ul className="example-list" {...staggerList}>
+                        <ul className="example-list">
                             {pods.slice(0, 6).map((pod) => (
-                                <motion.li key={pod.pest_disease_id} variants={staggerItem}>
+                                <li key={pod.pest_disease_id}>
                                     <PodBadge type={pod.type} />
                                     <span>{pod.name}</span>
-                                </motion.li>
+                                </li>
                             ))}
-                        </motion.ul>
+                        </ul>
                     )}
                     <Link to={`/plants?plant=${EXAMPLE_PLANT}`} className="home-button home-button-light">
                         Open tomato
@@ -114,12 +112,12 @@ function Widespread() {
                         All pests &amp; diseases
                     </Link>
                 </div>
-                <motion.ul className="widespread-grid" {...staggerList}>
+                <ul className="widespread-list">
                     {data?.items.map((pod) => (
-                        <motion.li key={pod.pest_disease_id} variants={staggerItem}>
+                        <li key={pod.pest_disease_id}>
                             <Link
                                 to={`/pests?q=${encodeURIComponent(pod.scientific_name || pod.name)}`}
-                                className="widespread-card"
+                                className="widespread-row"
                             >
                                 <PodBadge type={pod.type} />
                                 <span className="widespread-name">{pod.name}</span>
@@ -127,9 +125,9 @@ function Widespread() {
                                     {pod.hosts.length} of our crops
                                 </span>
                             </Link>
-                        </motion.li>
+                        </li>
                     ))}
-                </motion.ul>
+                </ul>
             </div>
         </section>
     );

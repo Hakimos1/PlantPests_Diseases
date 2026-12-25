@@ -30,7 +30,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 0.85rem;
-    background: white;
+    background: var(--color-surface);
     border: 1px solid var(--color-leaf-soft);
     color: var(--color-leaf);
     box-shadow: 0 4px 10px rgba(13, 38, 34, 0.08);

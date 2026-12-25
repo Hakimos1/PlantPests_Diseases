@@ -1,5 +1,5 @@
 import { Search, Sprout, X } from "lucide-react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import FilterPills from "../components/ui/FilterPills";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -24,18 +24,29 @@ function groupOf(plant: Plant) {
     return GROUPS.find((g) => (g.types as readonly string[]).includes(plant.plant_type ?? ""))?.key ?? "other";
 }
 
-function PlantCard({ plant, index, onOpen }: { plant: Plant; index: number; onOpen: (p: Plant) => void }) {
+type PlantCardProps = {
+    plant: Plant;
+    index: number;
+    onOpen: (p: Plant) => void;
+    ref?: React.Ref<HTMLButtonElement>;
+};
+
+// popLayout needs the ref to take a card out of the grid while it fades
+function PlantCard({ plant, index, onOpen, ref }: PlantCardProps) {
     return (
         <motion.button
+            ref={ref}
             onClick={() => onOpen(plant)}
             className="plant-card"
+            layout="position"
+            exit={{ opacity: 0, scale: 0.95 }}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: Math.min(index, 12) * 0.03 }}
             whileHover={{ y: -4, rotate: -1 }}
             whileTap={{ scale: 0.98 }}
         >
-            <div className="plant-card-image-container">
+            <div className="plant-card-image-container photo-bubble">
                 <img
                     src={plantImageSrc(plant)}
                     alt={plant.common_name}
@@ -133,7 +144,7 @@ function PlantModal({ plant, onClose }: { plant: Plant; onClose: () => void }) {
                     </button>
                 </div>
 
-                <div className="modal-image-container modal-image-container-small">
+                <div className="modal-image-container modal-image-container-small photo-bubble">
                     <img
                         src={plantImageSrc(plant)}
                         alt={plant.common_name}
@@ -302,9 +313,11 @@ export default function PlantsBrowse() {
                             <section key={g.key} className="plant-group" aria-labelledby={`group-${g.key}`}>
                                 <h2 id={`group-${g.key}`} className="plant-group-title">{g.label}</h2>
                                 <div className="plants-grid">
-                                    {g.plants.map((p, i) => (
-                                        <PlantCard key={p.plant_id} plant={p} index={i} onOpen={openPlant} />
-                                    ))}
+                                    <AnimatePresence mode="popLayout">
+                                        {g.plants.map((p, i) => (
+                                            <PlantCard key={p.plant_id} plant={p} index={i} onOpen={openPlant} />
+                                        ))}
+                                    </AnimatePresence>
                                 </div>
                             </section>
                         ))}
@@ -321,9 +334,9 @@ export default function PlantsBrowse() {
                     </div>
                 )}
 
-                {selected && (
-                    <PlantModal plant={selected} onClose={closePlant} />
-                )}
+                <AnimatePresence>
+                    {selected && <PlantModal plant={selected} onClose={closePlant} />}
+                </AnimatePresence>
             </div>
         </main>
     );

@@ -1,4 +1,5 @@
 import { Info } from "lucide-react";
+import { AnimatePresence } from "motion/react";
 import { useState } from "react";
 import ScoreRing from "../ui/ScoreRing";
 import type { DiagnosisState } from "../../types/diagnosis";
@@ -17,26 +18,15 @@ function LikelihoodBar({ value, size }: { value: number; size?: number }) {
     return <ScoreRing value={value} size={size} />;
 }
 
-function Chip({ label, value }: { label: string; value: string }) {
-    return (
-        <div className="filter-chip">
-            <span className="filter-chip-label">{label}:</span>
-            <span className="filter-chip-value">{value}</span>
-        </div>
-    );
-}
-
-function MeasureChips({ titles }: { titles: { measure_id: number; title: string }[] }) {
+function MeasureList({ titles }: { titles: { measure_id: number; title: string }[] }) {
     return (
         <div className="measures-section">
             <div className="measures-title">Recommended care steps</div>
-            <div className="measures-chips">
+            <ul className="measures-list">
                 {titles.slice(0, 6).map((meas) => (
-                    <span key={meas.measure_id} className="measure-chip" title={meas.title}>
-                        {meas.title}
-                    </span>
+                    <li key={meas.measure_id}>{meas.title}</li>
                 ))}
-            </div>
+            </ul>
         </div>
     );
 }
@@ -58,7 +48,7 @@ export default function DiagnosisPreview({ value, result }: Props) {
 
             <div className={selectedPlant ? "plant-hero" : "plant-hero plant-hero-empty"}>
                 {value.plantId && (
-                    <div className="plant-image-container">
+                    <div className="plant-image-container photo-bubble">
                         <img
                             key={value.plantId}
                             src={plantImageSrc(plant)}
@@ -71,7 +61,6 @@ export default function DiagnosisPreview({ value, result }: Props) {
                 )}
 
                 <div className="plant-info">
-                    <div className="plant-info-label">Selected plant</div>
                     {selectedPlant ? (
                         <div className="plant-info-name">{plantName || "Plant selected"}</div>
                     ) : (
@@ -79,19 +68,6 @@ export default function DiagnosisPreview({ value, result }: Props) {
                     )}
                 </div>
             </div>
-
-            <div className="filter-chips">
-                <Chip label="Location" value={value.location ?? "Any"} />
-                <Chip label="Color" value={value.color ?? "Any"} />
-                <Chip label="Type" value={value.issueType ?? "Any"} />
-            </div>
-
-            {value.symptomsText && (
-                <div className="symptoms-box">
-                    <div className="symptoms-label">Your observations</div>
-                    <p className="symptoms-text">{value.symptomsText}</p>
-                </div>
-            )}
 
             <div className="results-section" style={{ marginTop: '1.5rem' }}>
                 <div className="results-header">
@@ -115,13 +91,11 @@ export default function DiagnosisPreview({ value, result }: Props) {
                     <div className="results-list">
                         {/* Top Match */}
                         <div className="result-card-top">
-                            <div className="result-badge-top">Best match</div>
-
                             <h3 className="result-name">{result.matches[0].name}</h3>
                             <div className="result-meta">
                                 {result.matches[0].type}
                                 {result.matches[0].scientific_name && (
-                                    <> · <em>{result.matches[0].scientific_name}</em></>
+                                    <>, <em>{result.matches[0].scientific_name}</em></>
                                 )}
                             </div>
 
@@ -139,7 +113,7 @@ export default function DiagnosisPreview({ value, result }: Props) {
                             )}
 
                             {(result.matches[0].measures?.length ?? 0) > 0 && (
-                                <MeasureChips
+                                <MeasureList
                                     titles={result.matches[0].measures!.map((x) => ({
                                         measure_id: x.measure_id,
                                         title: x.title,
@@ -169,7 +143,7 @@ export default function DiagnosisPreview({ value, result }: Props) {
                                         <h4 className="result-name-small">{m.name}</h4>
                                         <div className="result-meta">
                                             {m.type}
-                                            {m.scientific_name && <> · <em>{m.scientific_name}</em></>}
+                                            {m.scientific_name && <>, <em>{m.scientific_name}</em></>}
                                         </div>
                                     </div>
                                 </div>
@@ -177,7 +151,7 @@ export default function DiagnosisPreview({ value, result }: Props) {
                                 <LikelihoodBar value={m.likelihood ?? 0} />
 
                                 {(m.why_symptom?.length ?? 0) > 0 && (
-                                    <div className="why-match why-match-compact">
+                                    <div className="why-match">
                                         <div className="why-match-title">Why this matches</div>
                                         <ul className="why-match-list">
                                             {m.why_symptom!.slice(0, 2).map((s, i) => (
@@ -188,7 +162,7 @@ export default function DiagnosisPreview({ value, result }: Props) {
                                 )}
 
                                 {(m.measures?.length ?? 0) > 0 && (
-                                    <MeasureChips
+                                    <MeasureList
                                         titles={m.measures!.map((x) => ({
                                             measure_id: x.measure_id,
                                             title: x.title,
@@ -210,12 +184,14 @@ export default function DiagnosisPreview({ value, result }: Props) {
                 )}
             </div>
 
-            {selectedDisease && (
-                <DiseaseDetailModal
-                    match={selectedDisease}
-                    onClose={() => setSelectedDisease(null)}
-                />
-            )}
+            <AnimatePresence>
+                {selectedDisease && (
+                    <DiseaseDetailModal
+                        match={selectedDisease}
+                        onClose={() => setSelectedDisease(null)}
+                    />
+                )}
+            </AnimatePresence>
         </section>
     );
 }

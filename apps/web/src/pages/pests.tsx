@@ -1,18 +1,22 @@
 import { Search, X } from "lucide-react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import FilterPills from "../components/ui/FilterPills";
+import PlantFan from "../components/ui/PlantFan";
+import { RollingNumber } from "../components/ui/ScoreRing";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Modal from "../components/Modal";
 import PodMediaBlock from "../components/PodMediaBlock";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
+import { usePlants } from "../hooks/usePlants";
 import { usePodSearch } from "../hooks/usePodSearch";
+import type { Plant } from "../lib/plantsApi";
 import type { Pod, PodHost, PodType } from "../lib/podsApi";
 import "./plants.css";
 import "./pests.css";
 
 const PAGE_SIZE = 24;
-const CHIPS_ON_CARD = 4;
+const HOSTS_IN_ROW = 3;
 
 const TYPE_FILTERS: { value: PodType | null; label: string }[] = [
     { value: null, label: "All" },
@@ -28,42 +32,43 @@ function TypePill({ type }: { type: PodType }) {
     return <span className={`pod-type pod-type-${type}`}>{type === "pest" ? "Pest" : "Disease"}</span>;
 }
 
-function PodCard({ pod, index, onOpen }: { pod: Pod; index: number; onOpen: (p: Pod) => void }) {
-    const shown = pod.hosts.slice(0, CHIPS_ON_CARD);
+type PodRowProps = {
+    pod: Pod;
+    index: number;
+    plantsById: Map<number, Plant>;
+    onOpen: (p: Pod) => void;
+};
+
+function PodRow({ pod, index, plantsById, onOpen }: PodRowProps) {
+    const firstHosts = pod.hosts.slice(0, HOSTS_IN_ROW);
+    const shown = firstHosts.map((h) => h.common_name);
+    const photos = firstHosts.map((h) => plantsById.get(h.plant_id)).filter((p) => p !== undefined);
     const more = pod.hosts.length - shown.length;
 
     return (
-        <motion.button
-            className="pod-card"
-            onClick={() => onOpen(pod)}
-            initial={{ opacity: 0, y: 16 }}
+        <motion.li
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: Math.min(index % PAGE_SIZE, 12) * 0.03 }}
-            whileHover={{ y: -4, rotate: -1 }}
-            whileTap={{ scale: 0.98 }}
+            transition={{ duration: 0.3, delay: Math.min(index % PAGE_SIZE, 12) * 0.02 }}
         >
-            <div className="pod-card-top">
+            <button className="pod-row" onClick={() => onOpen(pod)}>
                 <TypePill type={pod.type} />
-                {pod.organism_group && <span className="pod-group">{pod.organism_group}</span>}
-            </div>
-            <div className="pod-card-name">{pod.name}</div>
-            {pod.scientific_name && pod.scientific_name !== pod.name && (
-                <div className="pod-card-scientific">{pod.scientific_name}</div>
-            )}
-
-            {pod.hosts.length > 0 ? (
-                <div className="pod-card-hosts">
-                    {shown.map((h) => (
-                        <span key={h.plant_id} className="host-chip">
-                            {h.common_name}
-                        </span>
-                    ))}
-                    {more > 0 && <span className="host-chip host-chip-more">+{more}</span>}
-                </div>
-            ) : (
-                <div className="pod-card-nohost">None of our plants listed as host</div>
-            )}
-        </motion.button>
+                <span className="pod-row-main">
+                    <span className="pod-row-name">{pod.name}</span>
+                    {pod.scientific_name && pod.scientific_name !== pod.name && (
+                        <span className="pod-row-scientific">{pod.scientific_name}</span>
+                    )}
+                </span>
+                <span className="pod-row-hosts">
+                    {photos.length > 0 && <PlantFan plants={photos} />}
+                    <span>
+                        {shown.length > 0
+                            ? `${shown.join(", ")}${more > 0 ? ` and ${more} more` : ""}`
+                            : "None of our plants"}
+                    </span>
+                </span>
+            </button>
+        </motion.li>
     );
 }
 
@@ -92,13 +97,13 @@ function PodModal({ pod, onClose }: { pod: Pod; onClose: () => void }) {
         <Modal onClose={onClose} backdropClassName="modal-overlay" className="modal-card pod-modal" labelledBy="pod-modal-title">
             <div className="modal-header">
                 <div>
+                    <h2 id="pod-modal-title" className="modal-title">{pod.name}</h2>
+                    {pod.scientific_name && <div className="modal-scientific">{pod.scientific_name}</div>}
+                    {pod.name_de && <div className="pod-modal-de">German: {pod.name_de}</div>}
                     <div className="pod-card-top">
                         <TypePill type={pod.type} />
                         {pod.organism_group && <span className="pod-group">{pod.organism_group}</span>}
                     </div>
-                    <h2 id="pod-modal-title" className="modal-title">{pod.name}</h2>
-                    {pod.scientific_name && <div className="modal-scientific">{pod.scientific_name}</div>}
-                    {pod.name_de && <div className="pod-modal-de">German: {pod.name_de}</div>}
                 </div>
                 <button onClick={onClose} className="modal-close" aria-label="Close">
                     <X size={16} aria-hidden="true" />
@@ -129,6 +134,8 @@ export default function PestsBrowse() {
 
     const [limit, setLimit] = useState(PAGE_SIZE);
     const [selected, setSelected] = useState<Pod | null>(null);
+    const { plants } = usePlants();
+    const plantsById = new Map(plants.map((p) => [p.plant_id, p]));
     const debouncedQ = useDebouncedValue(q);
     const { data, loading, error } = usePodSearch({ query: debouncedQ, type, limit });
 
@@ -190,9 +197,15 @@ export default function PestsBrowse() {
                     />
                     {data && (
                         <p className="pod-count" aria-live="polite">
-                            {total === 0
-                                ? "No matches"
-                                : `${total} ${total === 1 ? "match" : "matches"}${q ? "" : ", most widespread first"}`}
+                            {total === 0 ? (
+                                "No matches"
+                            ) : (
+                                <>
+                                    <span className="sr-only">{total}</span>
+                                    <RollingNumber value={total} /> {total === 1 ? "match" : "matches"}
+                                    {q ? "" : ", most widespread first"}
+                                </>
+                            )}
                         </p>
                     )}
                 </div>
@@ -211,11 +224,17 @@ export default function PestsBrowse() {
                 )}
 
                 {items.length > 0 && (
-                    <div className={`pod-grid ${loading ? "is-stale" : ""}`}>
+                    <ul className={`pod-list ${loading ? "is-stale" : ""}`}>
                         {items.map((pod, i) => (
-                            <PodCard key={pod.pest_disease_id} pod={pod} index={i} onOpen={setSelected} />
+                            <PodRow
+                                key={pod.pest_disease_id}
+                                pod={pod}
+                                index={i}
+                                plantsById={plantsById}
+                                onOpen={setSelected}
+                            />
                         ))}
-                    </div>
+                    </ul>
                 )}
 
                 {data && total === 0 && !loading && (
@@ -233,7 +252,9 @@ export default function PestsBrowse() {
                     </div>
                 )}
 
-                {selected && <PodModal pod={selected} onClose={() => setSelected(null)} />}
+                <AnimatePresence>
+                    {selected && <PodModal pod={selected} onClose={() => setSelected(null)} />}
+                </AnimatePresence>
             </div>
         </main>
     );

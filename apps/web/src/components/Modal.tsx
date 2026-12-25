@@ -19,6 +19,7 @@ type Props = {
  * backdrop, locks page scroll and returns focus to where it came from.
  * On phones it opens as a sheet from the bottom that can be dragged down to close
  * (the drawer pattern from https://21st.dev/@wensity/components/drawer).
+ * Wrap it in <AnimatePresence> so it can animate out when it closes.
  */
 export default function Modal({ onClose, backdropClassName, className, labelledBy, children }: Props) {
     const dialogRef = useRef<HTMLDivElement>(null);
@@ -53,7 +54,14 @@ export default function Modal({ onClose, backdropClassName, className, labelledB
     }
 
     return createPortal(
-        <div className={`${backdropClassName} ${sheet ? "is-sheet" : ""}`} onClick={onClose}>
+        <motion.div
+            className={`${backdropClassName} ${sheet ? "is-sheet" : ""}`}
+            onClick={onClose}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+        >
             {sheet ? (
                 <motion.div
                     ref={dialogRef}
@@ -65,6 +73,7 @@ export default function Modal({ onClose, backdropClassName, className, labelledB
                     onClick={(e) => e.stopPropagation()}
                     initial={{ y: "100%" }}
                     animate={{ y: 0 }}
+                    exit={{ y: "100%" }}
                     transition={{ type: "spring", stiffness: 380, damping: 38 }}
                     drag="y"
                     dragControls={drag}
@@ -86,7 +95,7 @@ export default function Modal({ onClose, backdropClassName, className, labelledB
                     {children}
                 </motion.div>
             ) : (
-                <div
+                <motion.div
                     ref={dialogRef}
                     className={className}
                     role="dialog"
@@ -94,11 +103,15 @@ export default function Modal({ onClose, backdropClassName, className, labelledB
                     aria-labelledby={labelledBy}
                     tabIndex={-1}
                     onClick={(e) => e.stopPropagation()}
+                    initial={{ y: 24, scale: 0.97 }}
+                    animate={{ y: 0, scale: 1 }}
+                    exit={{ y: 12, scale: 0.98 }}
+                    transition={{ duration: 0.25, ease: "easeOut" }}
                 >
                     {children}
-                </div>
+                </motion.div>
             )}
-        </div>,
+        </motion.div>,
         document.body,
     );
 }
